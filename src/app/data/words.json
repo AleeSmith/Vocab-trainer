@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "deck": "Core Vocabulary",
+    "en": "abandon",
+    "az": "tərk etmək",
+    "options": ["tərk etmək", "qəbul etmək", "gizlətmək", "təmir etmək"]
+  },
+  {
+    "id": 2,
+    "deck": "Core Vocabulary",
+    "en": "reluctant",
+    "az": "istəksiz, tərəddüdlü",
+    "options": ["həvəsli", "istəksiz, tərəddüdlü", "sürətli", "aydın"]
+  },
+  {
+    "id": 3,
+    "deck": "Core Vocabulary",
+    "en": "enhance",
+    "az": "artırmaq, yaxşılaşdırmaq",
+    "options": ["azaltmaq", "pozmaq", "artırmaq, yaxşılaşdırmaq", "təxirə salmaq"]
+  },
+  {
+    "id": 4,
+    "deck": "Core Vocabulary",
+    "en": "inevitable",
+    "az": "qaçılmaz",
+    "options": ["qaçılmaz", "təsadüfi", "zəif", "müvəqqəti"]
+  },
+  {
+    "id": 5,
+    "deck": "Academic & Reading",
+    "en": "ambiguous",
+    "az": "müəmmalı, ikimənalı",
+    "options": ["dəqiq", "müəmmalı, ikimənalı", "sadə", "qısa"]
+  },
+  {
+    "id": 6,
+    "deck": "Academic & Reading",
+    "en": "consolidate",
+    "az": "birləşdirmək, möhkəmləndirmək",
+    "options": ["parçalamaq", "birləşdirmək, möhkəmləndirmək", "unutmaq", "gecikdirmək"]
+  }
+]
