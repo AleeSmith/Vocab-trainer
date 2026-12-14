@@ -1,44 +1,6494 @@
 [
   {
     "id": 1,
-    "deck": "Core Vocabulary",
-    "en": "abandon",
-    "az": "tərk etmək",
-    "options": ["tərk etmək", "qəbul etmək", "gizlətmək", "təmir etmək"]
+    "deck": "Adjectives 1-50",
+    "en": "long",
+    "az": "uzun",
+    "options": [
+      "bəzəkli",
+      "uzun",
+      "dəbdən düşmüş",
+      "boş, vakant"
+    ]
   },
   {
     "id": 2,
-    "deck": "Core Vocabulary",
-    "en": "reluctant",
-    "az": "istəksiz, tərəddüdlü",
-    "options": ["həvəsli", "istəksiz, tərəddüdlü", "sürətli", "aydın"]
+    "deck": "Adjectives 1-50",
+    "en": "tall",
+    "az": "uca, ucaboy",
+    "options": [
+      "həqiqi",
+      "görkəmli",
+      "əla",
+      "uca, ucaboy"
+    ]
   },
   {
     "id": 3,
-    "deck": "Core Vocabulary",
-    "en": "enhance",
-    "az": "artırmaq, yaxşılaşdırmaq",
-    "options": ["azaltmaq", "pozmaq", "artırmaq, yaxşılaşdırmaq", "təxirə salmaq"]
+    "deck": "Adjectives 1-50",
+    "en": "big",
+    "az": "böyük",
+    "options": [
+      "böyük",
+      "dəyərli",
+      "zorakı, amansız",
+      "dəyişkən"
+    ]
   },
   {
     "id": 4,
-    "deck": "Core Vocabulary",
-    "en": "inevitable",
-    "az": "qaçılmaz",
-    "options": ["qaçılmaz", "təsadüfi", "zəif", "müvəqqəti"]
+    "deck": "Adjectives 1-50",
+    "en": "wide",
+    "az": "iri, enli",
+    "options": [
+      "mənfi",
+      "sevincli",
+      "ölü",
+      "iri, enli"
+    ]
   },
   {
     "id": 5,
-    "deck": "Academic & Reading",
-    "en": "ambiguous",
-    "az": "müəmmalı, ikimənalı",
-    "options": ["dəqiq", "müəmmalı, ikimənalı", "sadə", "qısa"]
+    "deck": "Adjectives 1-50",
+    "en": "low",
+    "az": "alçaq, aşağı",
+    "options": [
+      "alçaq, aşağı",
+      "dumanlı",
+      "maliyyəyə aid",
+      "vicdanlı"
+    ]
   },
   {
     "id": 6,
-    "deck": "Academic & Reading",
-    "en": "consolidate",
-    "az": "birləşdirmək, möhkəmləndirmək",
-    "options": ["parçalamaq", "birləşdirmək, möhkəmləndirmək", "unutmaq", "gecikdirmək"]
+    "deck": "Adjectives 1-50",
+    "en": "beautiful",
+    "az": "qəşəng, gözəl",
+    "options": [
+      "sərin",
+      "qəşəng, gözəl",
+      "yaralı",
+      "tənha, yalnız"
+    ]
+  },
+  {
+    "id": 7,
+    "deck": "Adjectives 1-50",
+    "en": "nice",
+    "az": "gözəl",
+    "options": [
+      "eleqant",
+      "parlaq",
+      "gözəl",
+      "dinc, sülh şəraitində"
+    ]
+  },
+  {
+    "id": 8,
+    "deck": "Adjectives 1-50",
+    "en": "pretty",
+    "az": "qəşəng",
+    "options": [
+      "gərgin, əsəbi",
+      "qəşəng",
+      "çirklənmiş",
+      "zərif, yaxşı, yumşaq bişmiş"
+    ]
+  },
+  {
+    "id": 9,
+    "deck": "Adjectives 1-50",
+    "en": "naughty",
+    "az": "dəcəl",
+    "options": [
+      "zəhmət tələb edən",
+      "isti, ilıq",
+      "dəcəl",
+      "tünd, qara"
+    ]
+  },
+  {
+    "id": 10,
+    "deck": "Adjectives 1-50",
+    "en": "thin",
+    "az": "arıq, nazik",
+    "options": [
+      "arıq, nazik",
+      "həmişəyaşıl",
+      "quraq",
+      "yumoristik"
+    ]
+  },
+  {
+    "id": 11,
+    "deck": "Adjectives 1-50",
+    "en": "thick",
+    "az": "qalın, yoğun, kök",
+    "options": [
+      "yumşaq",
+      "zərif, yaxşı, yumşaq bişmiş",
+      "çox",
+      "qalın, yoğun, kök"
+    ]
+  },
+  {
+    "id": 12,
+    "deck": "Adjectives 1-50",
+    "en": "funny",
+    "az": "gülməli, məzəli",
+    "options": [
+      "alçaq, aşağı",
+      "boşanmış",
+      "lovğa",
+      "gülməli, məzəli"
+    ]
+  },
+  {
+    "id": 13,
+    "deck": "Adjectives 1-50",
+    "en": "rude",
+    "az": "kobud",
+    "options": [
+      "qüvvətli",
+      "kobud",
+      "pis, bərbad",
+      "realistik"
+    ]
+  },
+  {
+    "id": 14,
+    "deck": "Adjectives 1-50",
+    "en": "intelligent",
+    "az": "dərrakəli",
+    "options": [
+      "incə, zərif, arıq",
+      "küt",
+      "dözülməz",
+      "dərrakəli"
+    ]
+  },
+  {
+    "id": 15,
+    "deck": "Adjectives 1-50",
+    "en": "lazy",
+    "az": "tənbəl",
+    "options": [
+      "boş, azad, bekar, subay, pulsuz",
+      "təcrübəsiz",
+      "isti, ilıq",
+      "tənbəl"
+    ]
+  },
+  {
+    "id": 16,
+    "deck": "Adjectives 1-50",
+    "en": "idle",
+    "az": "tənbəl, avara",
+    "options": [
+      "səlis",
+      "nəhəng, div",
+      "tənbəl, avara",
+      "yastı"
+    ]
+  },
+  {
+    "id": 17,
+    "deck": "Adjectives 1-50",
+    "en": "impolite",
+    "az": "nəzakətsiz",
+    "options": [
+      "məmnun",
+      "qeyri-müəyyən",
+      "utanmış",
+      "nəzakətsiz"
+    ]
+  },
+  {
+    "id": 18,
+    "deck": "Adjectives 1-50",
+    "en": "polite",
+    "az": "nəzakətli",
+    "options": [
+      "nəzakətli",
+      "qanuni",
+      "gözəl",
+      "sıx, bərk"
+    ]
+  },
+  {
+    "id": 19,
+    "deck": "Adjectives 1-50",
+    "en": "perfect",
+    "az": "əla, gözəl",
+    "options": [
+      "sadə",
+      "milli",
+      "əla, gözəl",
+      "əcnəbi"
+    ]
+  },
+  {
+    "id": 20,
+    "deck": "Adjectives 1-50",
+    "en": "successful",
+    "az": "müvəffəqiyyətli",
+    "options": [
+      "kar",
+      "zərif, yaxşı, yumşaq bişmiş",
+      "müvəffəqiyyətli",
+      "görkəmli"
+    ]
+  },
+  {
+    "id": 21,
+    "deck": "Adjectives 1-50",
+    "en": "selfish",
+    "az": "eqoist",
+    "options": [
+      "dəqiq",
+      "inandırıcı",
+      "eqoist",
+      "iqtisadi"
+    ]
+  },
+  {
+    "id": 22,
+    "deck": "Adjectives 1-50",
+    "en": "unfriendly",
+    "az": "kobud, qeyri-səmimi",
+    "options": [
+      "kobud, qeyri-səmimi",
+      "qara dərili",
+      "səmimi",
+      "həssas"
+    ]
+  },
+  {
+    "id": 23,
+    "deck": "Adjectives 1-50",
+    "en": "friendly",
+    "az": "səmimi, mehriban",
+    "options": [
+      "passiv",
+      "çalışqan",
+      "səmimi, mehriban",
+      "isti"
+    ]
+  },
+  {
+    "id": 24,
+    "deck": "Adjectives 1-50",
+    "en": "short",
+    "az": "qısa, alçaq",
+    "options": [
+      "qısa, alçaq",
+      "nəhəng, böyük",
+      "şifahi",
+      "nəzakətli"
+    ]
+  },
+  {
+    "id": 25,
+    "deck": "Adjectives 1-50",
+    "en": "fat",
+    "az": "kök, şişman",
+    "options": [
+      "mavi gözlü",
+      "qədim, köhnə, yaşlı",
+      "kök, şişman",
+      "davamedici"
+    ]
+  },
+  {
+    "id": 26,
+    "deck": "Adjectives 1-50",
+    "en": "attractive",
+    "az": "cəlbedici",
+    "options": [
+      "ağıllı",
+      "cəlbedici",
+      "məşğul",
+      "yaxşı təhsilli"
+    ]
+  },
+  {
+    "id": 27,
+    "deck": "Adjectives 1-50",
+    "en": "charming",
+    "az": "cəlbedici",
+    "options": [
+      "cəlbedici",
+      "gözlənilməz",
+      "önəmli, vacib",
+      "minnətdar"
+    ]
+  },
+  {
+    "id": 28,
+    "deck": "Adjectives 1-50",
+    "en": "lovely",
+    "az": "sevimli",
+    "options": [
+      "sevimli",
+      "lovğa",
+      "nəhəng, div",
+      "bağlı"
+    ]
+  },
+  {
+    "id": 29,
+    "deck": "Adjectives 1-50",
+    "en": "blue-eyed",
+    "az": "mavi gözlü",
+    "options": [
+      "qorxulu",
+      "evsiz",
+      "mavi gözlü",
+      "əcnəbi"
+    ]
+  },
+  {
+    "id": 30,
+    "deck": "Adjectives 1-50",
+    "en": "stout",
+    "az": "kök, şişman",
+    "options": [
+      "azad olunmuş",
+      "ziyansız",
+      "bağlı",
+      "kök, şişman"
+    ]
+  },
+  {
+    "id": 31,
+    "deck": "Adjectives 1-50",
+    "en": "plump",
+    "az": "kök, şişman",
+    "options": [
+      "qəmgin",
+      "kök, şişman",
+      "yaxşı təhsilli",
+      "şoka salıcı"
+    ]
+  },
+  {
+    "id": 32,
+    "deck": "Adjectives 1-50",
+    "en": "wise",
+    "az": "müdrik, ağıllı",
+    "options": [
+      "yaxın",
+      "fantastik",
+      "iri, enli",
+      "müdrik, ağıllı"
+    ]
+  },
+  {
+    "id": 33,
+    "deck": "Adjectives 1-50",
+    "en": "fair",
+    "az": "sarışın, vicdanlı",
+    "options": [
+      "taxta, taxtadan",
+      "görünən",
+      "sarışın, vicdanlı",
+      "əsas, başlıca"
+    ]
+  },
+  {
+    "id": 34,
+    "deck": "Adjectives 1-50",
+    "en": "good-looking",
+    "az": "yaraşıqlı",
+    "options": [
+      "tərk edilmiş",
+      "dondurucu",
+      "qidalı",
+      "yaraşıqlı"
+    ]
+  },
+  {
+    "id": 35,
+    "deck": "Adjectives 1-50",
+    "en": "handsome",
+    "az": "yaraşıqlı (kişi)",
+    "options": [
+      "sərin",
+      "yaraşıqlı (kişi)",
+      "məşhur",
+      "unudulmaz"
+    ]
+  },
+  {
+    "id": 36,
+    "deck": "Adjectives 1-50",
+    "en": "diligent",
+    "az": "çalışqan",
+    "options": [
+      "sürətli, cəld",
+      "məşhur",
+      "susamış",
+      "çalışqan"
+    ]
+  },
+  {
+    "id": 37,
+    "deck": "Adjectives 1-50",
+    "en": "hard-working",
+    "az": "çalışqan",
+    "options": [
+      "ailədə böyük",
+      "dəyərli",
+      "haqlı, sağ",
+      "çalışqan"
+    ]
+  },
+  {
+    "id": 38,
+    "deck": "Adjectives 1-50",
+    "en": "capable",
+    "az": "bacarıqlı",
+    "options": [
+      "çiskinli",
+      "palçıqlı",
+      "bacarıqlı",
+      "rahat, uyğun"
+    ]
+  },
+  {
+    "id": 39,
+    "deck": "Adjectives 1-50",
+    "en": "careful",
+    "az": "ehtiyatlı, diqqətli",
+    "options": [
+      "maraqlı",
+      "ehtiyatlı, diqqətli",
+      "ədalətsiz",
+      "açıq-aydın, aşkar"
+    ]
+  },
+  {
+    "id": 40,
+    "deck": "Adjectives 1-50",
+    "en": "careless",
+    "az": "qayğısız",
+    "options": [
+      "dahi",
+      "qızardılmış",
+      "qayğısız",
+      "qeyri-adi"
+    ]
+  },
+  {
+    "id": 41,
+    "deck": "Adjectives 1-50",
+    "en": "attentive",
+    "az": "diqqətli",
+    "options": [
+      "abırsız",
+      "təəccüblənmiş",
+      "diqqətli",
+      "möhtəşəm"
+    ]
+  },
+  {
+    "id": 42,
+    "deck": "Adjectives 1-50",
+    "en": "inattentive",
+    "az": "diqqətsiz",
+    "options": [
+      "kor",
+      "dairəvi",
+      "tünd, qara",
+      "diqqətsiz"
+    ]
+  },
+  {
+    "id": 43,
+    "deck": "Adjectives 1-50",
+    "en": "educated",
+    "az": "təhsilli",
+    "options": [
+      "maliyyəyə aid",
+      "yaxşı balanslaşdırılmış",
+      "təhsilli",
+      "məşğul"
+    ]
+  },
+  {
+    "id": 44,
+    "deck": "Adjectives 1-50",
+    "en": "talented",
+    "az": "istedadlı",
+    "options": [
+      "dar",
+      "istedadlı",
+      "əqli",
+      "yerli"
+    ]
+  },
+  {
+    "id": 45,
+    "deck": "Adjectives 1-50",
+    "en": "inexperienced",
+    "az": "təcrübəsiz",
+    "options": [
+      "hirsli",
+      "təcrübəsiz",
+      "təhsillə bağlı",
+      "ac"
+    ]
+  },
+  {
+    "id": 46,
+    "deck": "Adjectives 1-50",
+    "en": "experienced",
+    "az": "təcrübəli",
+    "options": [
+      "narahat",
+      "təcrübəli",
+      "şəxsi, özəl",
+      "buludsuz"
+    ]
+  },
+  {
+    "id": 47,
+    "deck": "Adjectives 1-50",
+    "en": "qualified",
+    "az": "ixtisaslı",
+    "options": [
+      "pis",
+      "qəribə",
+      "ixtisaslı",
+      "dözülməz"
+    ]
+  },
+  {
+    "id": 48,
+    "deck": "Adjectives 1-50",
+    "en": "famous",
+    "az": "məşhur",
+    "options": [
+      "məşhur",
+      "həftəlik",
+      "sadiq",
+      "münasib"
+    ]
+  },
+  {
+    "id": 49,
+    "deck": "Adjectives 1-50",
+    "en": "popular",
+    "az": "məşhur",
+    "options": [
+      "bacarıqlı",
+      "qidalı",
+      "qorxusuz",
+      "məşhur"
+    ]
+  },
+  {
+    "id": 50,
+    "deck": "Adjectives 1-50",
+    "en": "nervous",
+    "az": "gərgin, əsəbi",
+    "options": [
+      "gərgin, əsəbi",
+      "həyəcanlı",
+      "narazı",
+      "ictimai"
+    ]
+  },
+  {
+    "id": 51,
+    "deck": "Adjectives 51-100",
+    "en": "calm",
+    "az": "sakit",
+    "options": [
+      "olmayan, iştirak etməyən",
+      "sakit",
+      "yaxşı təhsilli",
+      "şirin"
+    ]
+  },
+  {
+    "id": 52,
+    "deck": "Adjectives 51-100",
+    "en": "proud",
+    "az": "qürurlu",
+    "options": [
+      "qanunsuz",
+      "qürurlu",
+      "qara dərili",
+      "uzun"
+    ]
+  },
+  {
+    "id": 53,
+    "deck": "Adjectives 51-100",
+    "en": "dry",
+    "az": "quru",
+    "options": [
+      "quru",
+      "ikidilli",
+      "uca, ucaboy",
+      "müdrik, ağıllı"
+    ]
+  },
+  {
+    "id": 54,
+    "deck": "Adjectives 51-100",
+    "en": "arid",
+    "az": "quraq",
+    "options": [
+      "çətin",
+      "qəribə",
+      "alçaq, aşağı",
+      "quraq"
+    ]
+  },
+  {
+    "id": 55,
+    "deck": "Adjectives 51-100",
+    "en": "wet",
+    "az": "nəm, yaş",
+    "options": [
+      "nəm, yaş",
+      "daşına bilən",
+      "düz, birbaşa",
+      "qədim"
+    ]
+  },
+  {
+    "id": 56,
+    "deck": "Adjectives 51-100",
+    "en": "humid",
+    "az": "nəm, rütubətli",
+    "options": [
+      "canlı, diri",
+      "nəm, rütubətli",
+      "qaynadılmış",
+      "nəzakətli"
+    ]
+  },
+  {
+    "id": 57,
+    "deck": "Adjectives 51-100",
+    "en": "damp",
+    "az": "nəm, rütubətli",
+    "options": [
+      "nəm, rütubətli",
+      "kimyəvi",
+      "yaraşıqlı",
+      "zorakı, amansız"
+    ]
+  },
+  {
+    "id": 58,
+    "deck": "Adjectives 51-100",
+    "en": "dirty",
+    "az": "çirkli",
+    "options": [
+      "çirkli",
+      "təhlükəli",
+      "cavan, gənc",
+      "iyrənc"
+    ]
+  },
+  {
+    "id": 59,
+    "deck": "Adjectives 51-100",
+    "en": "hospitable",
+    "az": "qonaqpərvər",
+    "options": [
+      "qorxusuz",
+      "dahi",
+      "sıx, bərk",
+      "qonaqpərvər"
+    ]
+  },
+  {
+    "id": 60,
+    "deck": "Adjectives 51-100",
+    "en": "torn",
+    "az": "cıırıq, cırılmış",
+    "options": [
+      "təbii",
+      "heyrətəmiz",
+      "cıırıq, cırılmış",
+      "ucsuz-bucaqsız"
+    ]
+  },
+  {
+    "id": 61,
+    "deck": "Adjectives 51-100",
+    "en": "clean",
+    "az": "təmiz",
+    "options": [
+      "maraqsız",
+      "təmiz",
+      "turş",
+      "dondurucu"
+    ]
+  },
+  {
+    "id": 62,
+    "deck": "Adjectives 51-100",
+    "en": "fresh",
+    "az": "təzə, tər",
+    "options": [
+      "ümidsiz",
+      "kobud, qeyri-səmimi",
+      "əmin",
+      "təzə, tər"
+    ]
+  },
+  {
+    "id": 63,
+    "deck": "Adjectives 51-100",
+    "en": "bitter",
+    "az": "acı",
+    "options": [
+      "qadağan olunmuş",
+      "təsirli",
+      "yaxşı bişmiş",
+      "acı"
+    ]
+  },
+  {
+    "id": 64,
+    "deck": "Adjectives 51-100",
+    "en": "sour",
+    "az": "turş",
+    "options": [
+      "yaraşıqlı (kişi)",
+      "qəribə",
+      "turş",
+      "dəhşətli"
+    ]
+  },
+  {
+    "id": 65,
+    "deck": "Adjectives 51-100",
+    "en": "tasty",
+    "az": "dadlı",
+    "options": [
+      "məmnun",
+      "doğma",
+      "dadlı",
+      "sərin"
+    ]
+  },
+  {
+    "id": 66,
+    "deck": "Adjectives 51-100",
+    "en": "delicious",
+    "az": "dadlı",
+    "options": [
+      "dadlı",
+      "yanlış",
+      "boş, azad, bekar, subay, pulsuz",
+      "yuxusuz"
+    ]
+  },
+  {
+    "id": 67,
+    "deck": "Adjectives 51-100",
+    "en": "various",
+    "az": "müxtəlif, fərqli",
+    "options": [
+      "kar",
+      "çirkli",
+      "quraq",
+      "müxtəlif, fərqli"
+    ]
+  },
+  {
+    "id": 68,
+    "deck": "Adjectives 51-100",
+    "en": "different",
+    "az": "müxtəlif",
+    "options": [
+      "təmiz, səliqəli",
+      "çətin, ağır",
+      "müxtəlif",
+      "ağır"
+    ]
+  },
+  {
+    "id": 69,
+    "deck": "Adjectives 51-100",
+    "en": "dishonest",
+    "az": "vicdansız",
+    "options": [
+      "ikidilli",
+      "keçmiş, sabiq",
+      "dəyərli",
+      "vicdansız"
+    ]
+  },
+  {
+    "id": 70,
+    "deck": "Adjectives 51-100",
+    "en": "honest",
+    "az": "vicdanlı",
+    "options": [
+      "vicdanlı",
+      "zəhərli",
+      "ac",
+      "beynəlxalq"
+    ]
+  },
+  {
+    "id": 71,
+    "deck": "Adjectives 51-100",
+    "en": "legal",
+    "az": "qanuni",
+    "options": [
+      "qanuni",
+      "müvəffəqiyyətli",
+      "deyingən",
+      "sərt, bərk"
+    ]
+  },
+  {
+    "id": 72,
+    "deck": "Adjectives 51-100",
+    "en": "illegal",
+    "az": "qanunsuz",
+    "options": [
+      "əyləncəli",
+      "arıq, incə",
+      "qanunsuz",
+      "yaxşı bişmiş"
+    ]
+  },
+  {
+    "id": 73,
+    "deck": "Adjectives 51-100",
+    "en": "regular",
+    "az": "qaydalı",
+    "options": [
+      "təhlükəsiz",
+      "çətin",
+      "qaydalı",
+      "acgöz"
+    ]
+  },
+  {
+    "id": 74,
+    "deck": "Adjectives 51-100",
+    "en": "irregular",
+    "az": "qaydasız",
+    "options": [
+      "məşhur",
+      "təhsilli",
+      "keçəl",
+      "qaydasız"
+    ]
+  },
+  {
+    "id": 75,
+    "deck": "Adjectives 51-100",
+    "en": "harmless",
+    "az": "ziyansız",
+    "options": [
+      "yaxşı balanslaşdırılmış",
+      "sevincli",
+      "qaydasız",
+      "ziyansız"
+    ]
+  },
+  {
+    "id": 76,
+    "deck": "Adjectives 51-100",
+    "en": "heartless",
+    "az": "ürəksiz",
+    "options": [
+      "əsas, başlıca",
+      "ürəksiz",
+      "əlverişli",
+      "tutqun, qaraqabaq"
+    ]
+  },
+  {
+    "id": 77,
+    "deck": "Adjectives 51-100",
+    "en": "useless",
+    "az": "faydasız",
+    "options": [
+      "balaca",
+      "faydasız",
+      "ciddi",
+      "qüvvətli"
+    ]
+  },
+  {
+    "id": 78,
+    "deck": "Adjectives 51-100",
+    "en": "painless",
+    "az": "ağrısız",
+    "options": [
+      "yumru, şişman",
+      "şüurlu, dərrakəli",
+      "hiyləgər",
+      "ağrısız"
+    ]
+  },
+  {
+    "id": 79,
+    "deck": "Adjectives 51-100",
+    "en": "fearless",
+    "az": "qorxusuz",
+    "options": [
+      "evli",
+      "sayıla bilən",
+      "qorxusuz",
+      "söhbətcil"
+    ]
+  },
+  {
+    "id": 80,
+    "deck": "Adjectives 51-100",
+    "en": "thankful",
+    "az": "minnətdar",
+    "options": [
+      "xarici",
+      "önəmli",
+      "minnətdar",
+      "nəzakətsiz"
+    ]
+  },
+  {
+    "id": 81,
+    "deck": "Adjectives 51-100",
+    "en": "homeless",
+    "az": "evsiz",
+    "options": [
+      "subay, tək",
+      "məşhur",
+      "evsiz",
+      "təvazökar"
+    ]
+  },
+  {
+    "id": 82,
+    "deck": "Adjectives 51-100",
+    "en": "fruitful",
+    "az": "bəhrəli",
+    "options": [
+      "bəhrəli",
+      "şübhəli",
+      "baha, əziz",
+      "susamış"
+    ]
+  },
+  {
+    "id": 83,
+    "deck": "Adjectives 51-100",
+    "en": "envious",
+    "az": "paxıl",
+    "options": [
+      "sayıla bilən",
+      "paxıl",
+      "vacib, lazımi",
+      "narahat"
+    ]
+  },
+  {
+    "id": 84,
+    "deck": "Adjectives 51-100",
+    "en": "grateful",
+    "az": "minnətdar",
+    "options": [
+      "tarixi",
+      "minnətdar",
+      "yorucu",
+      "cansız"
+    ]
+  },
+  {
+    "id": 85,
+    "deck": "Adjectives 51-100",
+    "en": "hopeless",
+    "az": "ümidsiz",
+    "options": [
+      "varlı, zəngin",
+      "rahatsız, dincliyi olmayan",
+      "ümidsiz",
+      "ac"
+    ]
+  },
+  {
+    "id": 86,
+    "deck": "Adjectives 51-100",
+    "en": "lifeless",
+    "az": "cansız",
+    "options": [
+      "saf, pak",
+      "sadiq, vəfalı",
+      "cansız",
+      "səliqəsiz"
+    ]
+  },
+  {
+    "id": 87,
+    "deck": "Adjectives 51-100",
+    "en": "helpful",
+    "az": "köməkcit",
+    "options": [
+      "yeməli",
+      "diqqətli",
+      "dəyişkən",
+      "köməkcit"
+    ]
+  },
+  {
+    "id": 88,
+    "deck": "Adjectives 51-100",
+    "en": "kind-hearted",
+    "az": "mehriban",
+    "options": [
+      "dini",
+      "uzun",
+      "inkişaf edən",
+      "mehriban"
+    ]
+  },
+  {
+    "id": 89,
+    "deck": "Adjectives 51-100",
+    "en": "truthful",
+    "az": "doğrucul",
+    "options": [
+      "əlçatan",
+      "doğrucul",
+      "tufanlı",
+      "dini"
+    ]
+  },
+  {
+    "id": 90,
+    "deck": "Adjectives 51-100",
+    "en": "frank",
+    "az": "səmimi",
+    "options": [
+      "qəşəng, gözəl",
+      "səmimi",
+      "qonaqpərvər",
+      "nəzakətli"
+    ]
+  },
+  {
+    "id": 91,
+    "deck": "Adjectives 51-100",
+    "en": "peace-loving",
+    "az": "sülhsevər",
+    "options": [
+      "sülhsevər",
+      "müvəqqəti",
+      "təhlükəsiz",
+      "ləkəli"
+    ]
+  },
+  {
+    "id": 92,
+    "deck": "Adjectives 51-100",
+    "en": "important",
+    "az": "önəmli, vacib",
+    "options": [
+      "ümumi",
+      "önəmli, vacib",
+      "həftəlik",
+      "yerli"
+    ]
+  },
+  {
+    "id": 93,
+    "deck": "Adjectives 51-100",
+    "en": "snowy",
+    "az": "qarlı",
+    "options": [
+      "ağrısız",
+      "depresiyaya düşmüş",
+      "müsbət",
+      "qarlı"
+    ]
+  },
+  {
+    "id": 94,
+    "deck": "Adjectives 51-100",
+    "en": "sunny",
+    "az": "günəşli",
+    "options": [
+      "günəşli",
+      "dəbli",
+      "ağrısız",
+      "bəhrəli"
+    ]
+  },
+  {
+    "id": 95,
+    "deck": "Adjectives 51-100",
+    "en": "rainy",
+    "az": "yağışlı",
+    "options": [
+      "dayaz",
+      "xoşbəxt",
+      "yağışlı",
+      "şifahi"
+    ]
+  },
+  {
+    "id": 96,
+    "deck": "Adjectives 51-100",
+    "en": "frosty",
+    "az": "şaxtalı",
+    "options": [
+      "paxıl",
+      "şaxtalı",
+      "qətiyyətli",
+      "qəşəng"
+    ]
+  },
+  {
+    "id": 97,
+    "deck": "Adjectives 51-100",
+    "en": "stormy",
+    "az": "tufanlı",
+    "options": [
+      "birləşmiş",
+      "rahatsız, dincliyi olmayan",
+      "tufanlı",
+      "isti, ilıq"
+    ]
+  },
+  {
+    "id": 98,
+    "deck": "Adjectives 51-100",
+    "en": "foggy",
+    "az": "dumanlı",
+    "options": [
+      "qədim, antik",
+      "dumanlı",
+      "müvəffəqiyyətli",
+      "dinc, sülh şəraitində"
+    ]
+  },
+  {
+    "id": 99,
+    "deck": "Adjectives 51-100",
+    "en": "misty",
+    "az": "çiskinli",
+    "options": [
+      "sıx",
+      "şirəli",
+      "çiskinli",
+      "mərkəzi"
+    ]
+  },
+  {
+    "id": 100,
+    "deck": "Adjectives 51-100",
+    "en": "windy",
+    "az": "küləkli",
+    "options": [
+      "safeh, ağılsız",
+      "qəribə",
+      "dayaz",
+      "küləkli"
+    ]
+  },
+  {
+    "id": 101,
+    "deck": "Adjectives 101-150",
+    "en": "cloudless",
+    "az": "buludsuz",
+    "options": [
+      "təcavüzkar",
+      "buludsuz",
+      "razı",
+      "cahil"
+    ]
+  },
+  {
+    "id": 102,
+    "deck": "Adjectives 101-150",
+    "en": "bright",
+    "az": "parlaq",
+    "options": [
+      "cansız",
+      "parlaq",
+      "paslı",
+      "ənənəvi"
+    ]
+  },
+  {
+    "id": 103,
+    "deck": "Adjectives 101-150",
+    "en": "cheerful",
+    "az": "şən",
+    "options": [
+      "eybəcər, kifir",
+      "şən",
+      "inkişaf edən",
+      "şifahi"
+    ]
+  },
+  {
+    "id": 104,
+    "deck": "Adjectives 101-150",
+    "en": "merry",
+    "az": "şad, şən",
+    "options": [
+      "turş",
+      "tam",
+      "şad, şən",
+      "yastı"
+    ]
+  },
+  {
+    "id": 105,
+    "deck": "Adjectives 101-150",
+    "en": "happy",
+    "az": "xoşbəxt",
+    "options": [
+      "maraqsız, cansıxıcı",
+      "xoşbəxt",
+      "sürüşkən",
+      "daşına bilən"
+    ]
+  },
+  {
+    "id": 106,
+    "deck": "Adjectives 101-150",
+    "en": "joyful",
+    "az": "sevincli",
+    "options": [
+      "şirəli",
+      "abırsız",
+      "əlçatan",
+      "sevincli"
+    ]
+  },
+  {
+    "id": 107,
+    "deck": "Adjectives 101-150",
+    "en": "joyous",
+    "az": "şən",
+    "options": [
+      "çox",
+      "ənənəvi",
+      "çalışqan",
+      "şən"
+    ]
+  },
+  {
+    "id": 108,
+    "deck": "Adjectives 101-150",
+    "en": "strong",
+    "az": "güclü",
+    "options": [
+      "güclü",
+      "yaraşıqlı",
+      "gəlirli, mənfəətli",
+      "cahil"
+    ]
+  },
+  {
+    "id": 109,
+    "deck": "Adjectives 101-150",
+    "en": "mighty",
+    "az": "güclü",
+    "options": [
+      "güclü",
+      "gündəlik",
+      "təbii",
+      "əcnəbi"
+    ]
+  },
+  {
+    "id": 110,
+    "deck": "Adjectives 101-150",
+    "en": "powerful",
+    "az": "qüvvətli",
+    "options": [
+      "cəsarətli",
+      "qüvvətli",
+      "batıq, içiboş",
+      "gözəl"
+    ]
+  },
+  {
+    "id": 111,
+    "deck": "Adjectives 101-150",
+    "en": "weak",
+    "az": "zəif",
+    "options": [
+      "rəsmi",
+      "ziyansız",
+      "zəif",
+      "qəşəng"
+    ]
+  },
+  {
+    "id": 112,
+    "deck": "Adjectives 101-150",
+    "en": "busy",
+    "az": "məşğul",
+    "options": [
+      "erkən",
+      "enlikürək",
+      "eybəcər, kifir",
+      "məşğul"
+    ]
+  },
+  {
+    "id": 113,
+    "deck": "Adjectives 101-150",
+    "en": "noble",
+    "az": "alicənab",
+    "options": [
+      "ziyansız",
+      "alicənab",
+      "qalın, yoğun, kök",
+      "faydalı"
+    ]
+  },
+  {
+    "id": 114,
+    "deck": "Adjectives 101-150",
+    "en": "greedy",
+    "az": "acgöz",
+    "options": [
+      "acgöz",
+      "incə, zərif, arıq",
+      "əla",
+      "ucuz"
+    ]
+  },
+  {
+    "id": 115,
+    "deck": "Adjectives 101-150",
+    "en": "brave",
+    "az": "cəsur",
+    "options": [
+      "cəsur",
+      "qeyri-müəyyən",
+      "axmaq",
+      "ziyansız"
+    ]
+  },
+  {
+    "id": 116,
+    "deck": "Adjectives 101-150",
+    "en": "courageous",
+    "az": "cəsarətli",
+    "options": [
+      "ac",
+      "cəsarətli",
+      "birləşmiş",
+      "duzlu"
+    ]
+  },
+  {
+    "id": 117,
+    "deck": "Adjectives 101-150",
+    "en": "serious",
+    "az": "ciddi",
+    "options": [
+      "acgöz",
+      "tutqun, qaraqabaq",
+      "ciddi",
+      "iti, kəskin"
+    ]
+  },
+  {
+    "id": 118,
+    "deck": "Adjectives 101-150",
+    "en": "strict",
+    "az": "ciddi",
+    "options": [
+      "subay, tək",
+      "istedadlı",
+      "ciddi",
+      "yaraşıqlı (kişi)"
+    ]
+  },
+  {
+    "id": 119,
+    "deck": "Adjectives 101-150",
+    "en": "shy",
+    "az": "utancaq",
+    "options": [
+      "utancaq",
+      "gərgin, əsəbi",
+      "cahil",
+      "passiv"
+    ]
+  },
+  {
+    "id": 120,
+    "deck": "Adjectives 101-150",
+    "en": "stupid",
+    "az": "axmaq",
+    "options": [
+      "axmaq",
+      "cahil",
+      "ziyansız",
+      "lal"
+    ]
+  },
+  {
+    "id": 121,
+    "deck": "Adjectives 101-150",
+    "en": "silly",
+    "az": "axmaq",
+    "options": [
+      "axmaq",
+      "eybəcər, kifir",
+      "dəyişkən",
+      "sobada bişmiş"
+    ]
+  },
+  {
+    "id": 122,
+    "deck": "Adjectives 101-150",
+    "en": "foolish",
+    "az": "safeh, ağılsız",
+    "options": [
+      "şəxsi, özəl",
+      "safeh, ağılsız",
+      "sirli",
+      "kənd təsərrüfatına aid olan"
+    ]
+  },
+  {
+    "id": 123,
+    "deck": "Adjectives 101-150",
+    "en": "healthy",
+    "az": "sağlam",
+    "options": [
+      "sürətli, cəld",
+      "arıq, nazik",
+      "həftəlik",
+      "sağlam"
+    ]
+  },
+  {
+    "id": 124,
+    "deck": "Adjectives 101-150",
+    "en": "talkative",
+    "az": "söhbətcil",
+    "options": [
+      "kimyəvi",
+      "söhbətcil",
+      "müdrik, ağıllı",
+      "zövqlü"
+    ]
+  },
+  {
+    "id": 125,
+    "deck": "Adjectives 101-150",
+    "en": "tidy",
+    "az": "təmiz, səliqəli",
+    "options": [
+      "şən",
+      "təmiz, səliqəli",
+      "faydasız",
+      "qeyri-müəyyən"
+    ]
+  },
+  {
+    "id": 126,
+    "deck": "Adjectives 101-150",
+    "en": "untidy",
+    "az": "səliqəsiz",
+    "options": [
+      "səliqəsiz",
+      "gərgin, əsəbi",
+      "yuxulu",
+      "cıırıq, cırılmış"
+    ]
+  },
+  {
+    "id": 127,
+    "deck": "Adjectives 101-150",
+    "en": "cruel",
+    "az": "qəddar, kobud",
+    "options": [
+      "şifahi",
+      "buzlu",
+      "məşğul",
+      "qəddar, kobud"
+    ]
+  },
+  {
+    "id": 128,
+    "deck": "Adjectives 101-150",
+    "en": "wonderful",
+    "az": "əla, gözəl",
+    "options": [
+      "əla, gözəl",
+      "əvvəlki",
+      "qorxudulmuş",
+      "diqqətli"
+    ]
+  },
+  {
+    "id": 129,
+    "deck": "Adjectives 101-150",
+    "en": "fine",
+    "az": "qəşəng, gözəl",
+    "options": [
+      "qəşəng, gözəl",
+      "boş, vakant",
+      "müdrik, ağıllı",
+      "ağır"
+    ]
+  },
+  {
+    "id": 130,
+    "deck": "Adjectives 101-150",
+    "en": "awful",
+    "az": "pis, bərbad",
+    "options": [
+      "pis, bərbad",
+      "ləkəli",
+      "kasıb, yoxsul",
+      "qeyri - adi"
+    ]
+  },
+  {
+    "id": 131,
+    "deck": "Adjectives 101-150",
+    "en": "terrible",
+    "az": "dəhşətli",
+    "options": [
+      "dəhşətli",
+      "işsiz",
+      "dadlı",
+      "geniş"
+    ]
+  },
+  {
+    "id": 132,
+    "deck": "Adjectives 101-150",
+    "en": "splendid",
+    "az": "parlaq, möhtəşəm",
+    "options": [
+      "kasıb, yoxsul",
+      "parlaq, möhtəşəm",
+      "qəddar, kobud",
+      "ixtisaslı"
+    ]
+  },
+  {
+    "id": 133,
+    "deck": "Adjectives 101-150",
+    "en": "broad-shouldered",
+    "az": "enlikürək",
+    "options": [
+      "bacarıqlı, çalışqan",
+      "münasib",
+      "uğurlu, şanslı",
+      "enlikürək"
+    ]
+  },
+  {
+    "id": 134,
+    "deck": "Adjectives 101-150",
+    "en": "right",
+    "az": "haqlı, sağ",
+    "options": [
+      "utancaq",
+      "haqlı, sağ",
+      "yaraşıqlı",
+      "tənbəl"
+    ]
+  },
+  {
+    "id": 135,
+    "deck": "Adjectives 101-150",
+    "en": "correct",
+    "az": "doğru, düzgün",
+    "options": [
+      "doğru, düzgün",
+      "qızıl",
+      "ac",
+      "kənd təsərrüfatına aid olan"
+    ]
+  },
+  {
+    "id": 136,
+    "deck": "Adjectives 101-150",
+    "en": "wrong",
+    "az": "yanlış",
+    "options": [
+      "yanlış",
+      "boş, azad, bekar, subay, pulsuz",
+      "ənənəvi",
+      "cəld"
+    ]
+  },
+  {
+    "id": 137,
+    "deck": "Adjectives 101-150",
+    "en": "pleasant",
+    "az": "xoş",
+    "options": [
+      "təhsilli",
+      "yüklənə bilən",
+      "safeh, ağılsız",
+      "xoş"
+    ]
+  },
+  {
+    "id": 138,
+    "deck": "Adjectives 101-150",
+    "en": "blind",
+    "az": "kor",
+    "options": [
+      "küləkli",
+      "kor",
+      "keçmiş, sabiq",
+      "yağışlı"
+    ]
+  },
+  {
+    "id": 139,
+    "deck": "Adjectives 101-150",
+    "en": "deaf",
+    "az": "kar",
+    "options": [
+      "kar",
+      "əla",
+      "şəxsi, özəl",
+      "buruq"
+    ]
+  },
+  {
+    "id": 140,
+    "deck": "Adjectives 101-150",
+    "en": "dumb",
+    "az": "lal",
+    "options": [
+      "qalın, yoğun, kök",
+      "incə, zərif, arıq",
+      "lal",
+      "şirəli"
+    ]
+  },
+  {
+    "id": 141,
+    "deck": "Adjectives 101-150",
+    "en": "absent-minded",
+    "az": "huşsuz",
+    "options": [
+      "sabit, dəyişməz",
+      "canlı, diri",
+      "huşsuz",
+      "iyrənc"
+    ]
+  },
+  {
+    "id": 142,
+    "deck": "Adjectives 101-150",
+    "en": "salty",
+    "az": "duzlu",
+    "options": [
+      "pis, bərbad",
+      "duzlu",
+      "cari, hazırkı",
+      "mülayim"
+    ]
+  },
+  {
+    "id": 143,
+    "deck": "Adjectives 101-150",
+    "en": "sleepy",
+    "az": "yuxulu",
+    "options": [
+      "faydalı",
+      "əyləncəli",
+      "canı sıxılmış",
+      "yuxulu"
+    ]
+  },
+  {
+    "id": 144,
+    "deck": "Adjectives 101-150",
+    "en": "sleepless",
+    "az": "yuxusuz",
+    "options": [
+      "ayrı",
+      "itaətkar",
+      "yuxusuz",
+      "tənha, yalnız"
+    ]
+  },
+  {
+    "id": 145,
+    "deck": "Adjectives 101-150",
+    "en": "peaceful",
+    "az": "dinc, sülh şəraitində",
+    "options": [
+      "hörmətli",
+      "evsiz",
+      "sınıq, qırıq",
+      "dinc, sülh şəraitində"
+    ]
+  },
+  {
+    "id": 146,
+    "deck": "Adjectives 101-150",
+    "en": "quiet",
+    "az": "sakit",
+    "options": [
+      "çalışqan",
+      "sakit",
+      "sərt, bərk",
+      "qəmgin"
+    ]
+  },
+  {
+    "id": 147,
+    "deck": "Adjectives 101-150",
+    "en": "straight",
+    "az": "düz, birbaşa",
+    "options": [
+      "cıırıq, cırılmış",
+      "düz, birbaşa",
+      "sabit, dəyişməz",
+      "boş, azad, bekar, subay, pulsuz"
+    ]
+  },
+  {
+    "id": 148,
+    "deck": "Adjectives 101-150",
+    "en": "direct (ly)",
+    "az": "düz, birbaşa",
+    "options": [
+      "canlı, diri",
+      "önəmli",
+      "qalın, yoğun, kök",
+      "düz, birbaşa"
+    ]
+  },
+  {
+    "id": 149,
+    "deck": "Adjectives 101-150",
+    "en": "quick",
+    "az": "cəld",
+    "options": [
+      "qəddar, kobud",
+      "cəld",
+      "dərrakəli",
+      "depresiyaya düşmüş"
+    ]
+  },
+  {
+    "id": 150,
+    "deck": "Adjectives 101-150",
+    "en": "lonely",
+    "az": "tənha, yalnız",
+    "options": [
+      "yumşaq",
+      "tənha, yalnız",
+      "qalın, yoğun, kök",
+      "pis, bərbad"
+    ]
+  },
+  {
+    "id": 151,
+    "deck": "Adjectives 151-200",
+    "en": "resolute",
+    "az": "qətiyyətli",
+    "options": [
+      "acgöz",
+      "sıx",
+      "məsuliyyətsiz",
+      "qətiyyətli"
+    ]
+  },
+  {
+    "id": 152,
+    "deck": "Adjectives 151-200",
+    "en": "obedient",
+    "az": "itaətkar",
+    "options": [
+      "itaətkar",
+      "müdrik, ağıllı",
+      "bacarıqsız",
+      "ucsuz-bucaqsız"
+    ]
+  },
+  {
+    "id": 153,
+    "deck": "Adjectives 151-200",
+    "en": "positive",
+    "az": "müsbət",
+    "options": [
+      "səliqəli",
+      "müsbət",
+      "dəhşətli",
+      "sabit, dəyişməz"
+    ]
+  },
+  {
+    "id": 154,
+    "deck": "Adjectives 151-200",
+    "en": "negative",
+    "az": "mənfi",
+    "options": [
+      "mənfi",
+      "şoka düşmüş",
+      "zəhərli",
+      "sərt, bərk"
+    ]
+  },
+  {
+    "id": 155,
+    "deck": "Adjectives 151-200",
+    "en": "respected",
+    "az": "hörmətli",
+    "options": [
+      "hörmətli",
+      "yerli",
+      "nəm, yaş",
+      "tufanlı"
+    ]
+  },
+  {
+    "id": 156,
+    "deck": "Adjectives 151-200",
+    "en": "well-known",
+    "az": "tanınmış",
+    "options": [
+      "qəfil, ani",
+      "özünə güvənən",
+      "tanınmış",
+      "rəsmi"
+    ]
+  },
+  {
+    "id": 157,
+    "deck": "Adjectives 151-200",
+    "en": "necessary",
+    "az": "vacib, lazımi",
+    "options": [
+      "mehriban",
+      "vacib, lazımi",
+      "bağlı",
+      "dadsız"
+    ]
+  },
+  {
+    "id": 158,
+    "deck": "Adjectives 151-200",
+    "en": "strange",
+    "az": "qəribə",
+    "options": [
+      "qəfil, ani",
+      "qayalı",
+      "bişməmiş",
+      "qəribə"
+    ]
+  },
+  {
+    "id": 159,
+    "deck": "Adjectives 151-200",
+    "en": "pleased",
+    "az": "məmnun",
+    "options": [
+      "məmnun",
+      "tənbəl",
+      "nəzakətsiz",
+      "dəcəl"
+    ]
+  },
+  {
+    "id": 160,
+    "deck": "Adjectives 151-200",
+    "en": "sure",
+    "az": "əmin",
+    "options": [
+      "tənbəl, avara",
+      "vicdansız",
+      "əmin",
+      "qonşuluqdakı"
+    ]
+  },
+  {
+    "id": 161,
+    "deck": "Adjectives 151-200",
+    "en": "certain",
+    "az": "əmin, müəyyən",
+    "options": [
+      "əqli",
+      "yeməli",
+      "gözəl",
+      "əmin, müəyyən"
+    ]
+  },
+  {
+    "id": 162,
+    "deck": "Adjectives 151-200",
+    "en": "silent",
+    "az": "sakit",
+    "options": [
+      "sakit",
+      "əlverişli",
+      "məsləhətli",
+      "evli"
+    ]
+  },
+  {
+    "id": 163,
+    "deck": "Adjectives 151-200",
+    "en": "angry",
+    "az": "hirsli",
+    "options": [
+      "hirsli",
+      "qonşuluqdakı",
+      "hiyləgər",
+      "əla"
+    ]
+  },
+  {
+    "id": 164,
+    "deck": "Adjectives 151-200",
+    "en": "fast",
+    "az": "sürətli, cəld",
+    "options": [
+      "paxıl",
+      "duzlu",
+      "qadağan olunmuş",
+      "sürətli, cəld"
+    ]
+  },
+  {
+    "id": 165,
+    "deck": "Adjectives 151-200",
+    "en": "contemporary",
+    "az": "müasir",
+    "options": [
+      "fəal",
+      "müasir",
+      "ölü",
+      "canlı, diri"
+    ]
+  },
+  {
+    "id": 166,
+    "deck": "Adjectives 151-200",
+    "en": "modern",
+    "az": "müasir",
+    "options": [
+      "qeyri-adi",
+      "faydasız",
+      "müasir",
+      "önəmli, vacib"
+    ]
+  },
+  {
+    "id": 167,
+    "deck": "Adjectives 151-200",
+    "en": "old",
+    "az": "qədim, köhnə, yaşlı",
+    "options": [
+      "qədim, köhnə, yaşlı",
+      "çiskinli",
+      "iyrənc",
+      "ciddi"
+    ]
+  },
+  {
+    "id": 168,
+    "deck": "Adjectives 151-200",
+    "en": "ancient",
+    "az": "qədim",
+    "options": [
+      "qəbul edilən",
+      "şoka düşmüş",
+      "korlanmış",
+      "qədim"
+    ]
+  },
+  {
+    "id": 169,
+    "deck": "Adjectives 151-200",
+    "en": "native",
+    "az": "doğma",
+    "options": [
+      "açıq-aydın, aşkar",
+      "oxşar",
+      "doğma",
+      "möhtəşəm"
+    ]
+  },
+  {
+    "id": 170,
+    "deck": "Adjectives 151-200",
+    "en": "outstanding",
+    "az": "görkəmli",
+    "options": [
+      "cəlbedici",
+      "azad olunmuş",
+      "görkəmli",
+      "nadir"
+    ]
+  },
+  {
+    "id": 171,
+    "deck": "Adjectives 151-200",
+    "en": "hard",
+    "az": "çətin, ağır",
+    "options": [
+      "sayıla bilməyən",
+      "tənbəl",
+      "çətin, ağır",
+      "rahat, uyğun"
+    ]
+  },
+  {
+    "id": 172,
+    "deck": "Adjectives 151-200",
+    "en": "sad",
+    "az": "qəmgin",
+    "options": [
+      "qürurlu",
+      "qəmgin",
+      "zərif, incə",
+      "inkişaf etmiş"
+    ]
+  },
+  {
+    "id": 173,
+    "deck": "Adjectives 151-200",
+    "en": "boastful",
+    "az": "lovğa",
+    "options": [
+      "zövqlü",
+      "təcrübəli",
+      "lovğa",
+      "bacarıqlı, çalışqan"
+    ]
+  },
+  {
+    "id": 174,
+    "deck": "Adjectives 151-200",
+    "en": "gloomy",
+    "az": "tutqun, qaraqabaq",
+    "options": [
+      "müvəffəqiyyətli",
+      "tutqun, qaraqabaq",
+      "təlatümlü",
+      "qorxusuz"
+    ]
+  },
+  {
+    "id": 175,
+    "deck": "Adjectives 151-200",
+    "en": "honourable",
+    "az": "şərəfli",
+    "options": [
+      "şərəfli",
+      "qumlu",
+      "çiy",
+      "qaydasız"
+    ]
+  },
+  {
+    "id": 176,
+    "deck": "Adjectives 151-200",
+    "en": "coward",
+    "az": "qorxaq",
+    "options": [
+      "qorxaq",
+      "köməkcit",
+      "xoş",
+      "dayaz"
+    ]
+  },
+  {
+    "id": 177,
+    "deck": "Adjectives 151-200",
+    "en": "fearful",
+    "az": "qorxulu",
+    "options": [
+      "yumoristik",
+      "böyük, geniş",
+      "qorxulu",
+      "iri, enli"
+    ]
+  },
+  {
+    "id": 178,
+    "deck": "Adjectives 151-200",
+    "en": "personal",
+    "az": "şəxsi, özəl",
+    "options": [
+      "cəsur",
+      "şəxsi, özəl",
+      "inkişaf edən",
+      "acgöz"
+    ]
+  },
+  {
+    "id": 179,
+    "deck": "Adjectives 151-200",
+    "en": "valuable",
+    "az": "dəyərli",
+    "options": [
+      "qüvvətli",
+      "sobada bişmiş",
+      "dəyərli",
+      "vicdansız"
+    ]
+  },
+  {
+    "id": 180,
+    "deck": "Adjectives 151-200",
+    "en": "private",
+    "az": "özəl",
+    "options": [
+      "evli",
+      "etibarsız",
+      "özəl",
+      "nəm, yaş"
+    ]
+  },
+  {
+    "id": 181,
+    "deck": "Adjectives 151-200",
+    "en": "new",
+    "az": "yeni",
+    "options": [
+      "daşına bilən",
+      "eleqant",
+      "yeni",
+      "maraqsız"
+    ]
+  },
+  {
+    "id": 182,
+    "deck": "Adjectives 151-200",
+    "en": "poor",
+    "az": "kasıb, yoxsul",
+    "options": [
+      "kasıb, yoxsul",
+      "dinc, sülh şəraitində",
+      "qarşılıqlı",
+      "məyus olmuş"
+    ]
+  },
+  {
+    "id": 183,
+    "deck": "Adjectives 151-200",
+    "en": "rich",
+    "az": "varlı, zəngin",
+    "options": [
+      "varlı, zəngin",
+      "daxili",
+      "güclü",
+      "qızardılmış"
+    ]
+  },
+  {
+    "id": 184,
+    "deck": "Adjectives 151-200",
+    "en": "wealthy",
+    "az": "varlı, dövlətli",
+    "options": [
+      "dərin",
+      "səliqəsiz",
+      "ağrısız",
+      "varlı, dövlətli"
+    ]
+  },
+  {
+    "id": 185,
+    "deck": "Adjectives 151-200",
+    "en": "developed",
+    "az": "inkişaf etmiş",
+    "options": [
+      "zorakı, amansız",
+      "inkişaf etmiş",
+      "evsiz",
+      "quru"
+    ]
+  },
+  {
+    "id": 186,
+    "deck": "Adjectives 151-200",
+    "en": "dreary",
+    "az": "cansıxıcı, kədərli",
+    "options": [
+      "eybəcər, kifir",
+      "cansıxıcı, kədərli",
+      "işsiz",
+      "ehtiyatlı, diqqətli"
+    ]
+  },
+  {
+    "id": 187,
+    "deck": "Adjectives 151-200",
+    "en": "boring",
+    "az": "maraqsız, cansıxıcı",
+    "options": [
+      "maraqsız, cansıxıcı",
+      "yun, yundan hazırlanmış",
+      "müxtəlif, fərqli",
+      "iri, böyük"
+    ]
+  },
+  {
+    "id": 188,
+    "deck": "Adjectives 151-200",
+    "en": "dull",
+    "az": "maraqsız",
+    "options": [
+      "səmimi",
+      "maraqsız",
+      "keçmiş, sabiq",
+      "yeməli"
+    ]
+  },
+  {
+    "id": 189,
+    "deck": "Adjectives 151-200",
+    "en": "great",
+    "az": "böyük, əla",
+    "options": [
+      "böyük, əla",
+      "yeni",
+      "sarışın, vicdanlı",
+      "əsas, başlıca"
+    ]
+  },
+  {
+    "id": 190,
+    "deck": "Adjectives 151-200",
+    "en": "interesting",
+    "az": "maraqlı",
+    "options": [
+      "yerli",
+      "maraqlı",
+      "arıq, nazik",
+      "hər şeylə maraqlanan"
+    ]
+  },
+  {
+    "id": 191,
+    "deck": "Adjectives 151-200",
+    "en": "sharp",
+    "az": "iti, kəskin",
+    "options": [
+      "huşsuz",
+      "iti, kəskin",
+      "acgöz",
+      "eleqant"
+    ]
+  },
+  {
+    "id": 192,
+    "deck": "Adjectives 151-200",
+    "en": "excited",
+    "az": "həyəcanlı",
+    "options": [
+      "canı sıxılmış",
+      "həyəcanlı",
+      "dadsız",
+      "hiyləgər"
+    ]
+  },
+  {
+    "id": 193,
+    "deck": "Adjectives 151-200",
+    "en": "sincere",
+    "az": "səmimi",
+    "options": [
+      "səmimi",
+      "yuxusuz",
+      "əcnəbi",
+      "şifahi"
+    ]
+  },
+  {
+    "id": 194,
+    "deck": "Adjectives 151-200",
+    "en": "unkind",
+    "az": "kobud",
+    "options": [
+      "kobud",
+      "kasıb, yoxsul",
+      "təvazökar",
+      "sürüşkən"
+    ]
+  },
+  {
+    "id": 195,
+    "deck": "Adjectives 151-200",
+    "en": "easy",
+    "az": "asan",
+    "options": [
+      "geniş",
+      "təcrübəli",
+      "asan",
+      "unudulmaz"
+    ]
+  },
+  {
+    "id": 196,
+    "deck": "Adjectives 151-200",
+    "en": "heavy",
+    "az": "ağır",
+    "options": [
+      "çox",
+      "ağır",
+      "köməkcit",
+      "müxtəlif, fərqli"
+    ]
+  },
+  {
+    "id": 197,
+    "deck": "Adjectives 151-200",
+    "en": "light",
+    "az": "yüngül, işıqlı",
+    "options": [
+      "gündəlik",
+      "yüngül, işıqlı",
+      "canlı, diri",
+      "yerli"
+    ]
+  },
+  {
+    "id": 198,
+    "deck": "Adjectives 151-200",
+    "en": "dark",
+    "az": "tünd, qara",
+    "options": [
+      "sarışın saçlı",
+      "tünd, qara",
+      "haqlı, sağ",
+      "olmayan, iştirak etməyən"
+    ]
+  },
+  {
+    "id": 199,
+    "deck": "Adjectives 151-200",
+    "en": "close",
+    "az": "yaxın",
+    "options": [
+      "yüngül, işıqlı",
+      "tənbəl",
+      "düz, birbaşa",
+      "yaxın"
+    ]
+  },
+  {
+    "id": 200,
+    "deck": "Adjectives 151-200",
+    "en": "astonished",
+    "az": "təəccüblənmiş",
+    "options": [
+      "görkəmli",
+      "qətiyyətli",
+      "zərif, incə",
+      "təəccüblənmiş"
+    ]
+  },
+  {
+    "id": 201,
+    "deck": "Adjectives 201-250",
+    "en": "surprised",
+    "az": "təəccüblənmiş",
+    "options": [
+      "bərk",
+      "şoka salıcı",
+      "qarşılıqlı",
+      "təəccüblənmiş"
+    ]
+  },
+  {
+    "id": 202,
+    "deck": "Adjectives 201-250",
+    "en": "fried",
+    "az": "qızardılmış",
+    "options": [
+      "əla, gözəl",
+      "hiyləgər",
+      "qızardılmış",
+      "ölü"
+    ]
+  },
+  {
+    "id": 203,
+    "deck": "Adjectives 201-250",
+    "en": "sorry",
+    "az": "üzgün",
+    "options": [
+      "üzgün",
+      "nəhəng, div",
+      "istedadlı",
+      "şəxsi, özəl"
+    ]
+  },
+  {
+    "id": 204,
+    "deck": "Adjectives 201-250",
+    "en": "late",
+    "az": "gec",
+    "options": [
+      "hirsli",
+      "layiqli, dəyərli",
+      "çətin, ağır",
+      "gec"
+    ]
+  },
+  {
+    "id": 205,
+    "deck": "Adjectives 201-250",
+    "en": "cosy",
+    "az": "rahat",
+    "options": [
+      "qanunsuz",
+      "gec",
+      "rahat",
+      "incə, zərif, arıq"
+    ]
+  },
+  {
+    "id": 206,
+    "deck": "Adjectives 201-250",
+    "en": "comfortable",
+    "az": "rahat",
+    "options": [
+      "rahat",
+      "məsuliyyətli",
+      "qara dərili",
+      "qeyri-müəyyən"
+    ]
+  },
+  {
+    "id": 207,
+    "deck": "Adjectives 201-250",
+    "en": "gay",
+    "az": "şən",
+    "options": [
+      "şən",
+      "müxtəlif",
+      "məntiqi",
+      "ağıllı"
+    ]
+  },
+  {
+    "id": 208,
+    "deck": "Adjectives 201-250",
+    "en": "free",
+    "az": "boş, azad, bekar, subay, pulsuz",
+    "options": [
+      "ürəksiz",
+      "boş, azad, bekar, subay, pulsuz",
+      "sadə",
+      "küt"
+    ]
+  },
+  {
+    "id": 209,
+    "deck": "Adjectives 201-250",
+    "en": "permanent",
+    "az": "daimi",
+    "options": [
+      "daimi",
+      "balaca",
+      "hər şeylə maraqlanan",
+      "cəsarətli"
+    ]
+  },
+  {
+    "id": 210,
+    "deck": "Adjectives 201-250",
+    "en": "lucky",
+    "az": "uğurlu, şanslı",
+    "options": [
+      "realistik",
+      "ədalətsiz",
+      "uğurlu, şanslı",
+      "güclü"
+    ]
+  },
+  {
+    "id": 211,
+    "deck": "Adjectives 201-250",
+    "en": "thoughtful",
+    "az": "düşüncəli, fikirli",
+    "options": [
+      "əla",
+      "düşüncəli, fikirli",
+      "şoka salıcı",
+      "qorxusuz"
+    ]
+  },
+  {
+    "id": 212,
+    "deck": "Adjectives 201-250",
+    "en": "expensive",
+    "az": "baha, bahalı",
+    "options": [
+      "daimi",
+      "baha, bahalı",
+      "yaraşıqlı (kişi)",
+      "nəm, yaş"
+    ]
+  },
+  {
+    "id": 213,
+    "deck": "Adjectives 201-250",
+    "en": "dear",
+    "az": "baha, əziz",
+    "options": [
+      "isti",
+      "müəyyən",
+      "baha, əziz",
+      "enli"
+    ]
+  },
+  {
+    "id": 214,
+    "deck": "Adjectives 201-250",
+    "en": "cheap",
+    "az": "ucuz",
+    "options": [
+      "qaynadılmış",
+      "ucuz",
+      "dairəvi",
+      "təsirli"
+    ]
+  },
+  {
+    "id": 215,
+    "deck": "Adjectives 201-250",
+    "en": "similar",
+    "az": "oxşar",
+    "options": [
+      "oxşar",
+      "qəşəng",
+      "yun, yundan hazırlanmış",
+      "yumoristik"
+    ]
+  },
+  {
+    "id": 216,
+    "deck": "Adjectives 201-250",
+    "en": "alike",
+    "az": "oxşar",
+    "options": [
+      "erkən",
+      "oxşar",
+      "qaydasız",
+      "huşsuz"
+    ]
+  },
+  {
+    "id": 217,
+    "deck": "Adjectives 201-250",
+    "en": "same",
+    "az": "eyni",
+    "options": [
+      "məsuliyyətsiz",
+      "pis",
+      "hiyləgər",
+      "eyni"
+    ]
+  },
+  {
+    "id": 218,
+    "deck": "Adjectives 201-250",
+    "en": "difficult",
+    "az": "çətin",
+    "options": [
+      "subay, tək",
+      "tənha, yalnız",
+      "möhtəşəm",
+      "çətin"
+    ]
+  },
+  {
+    "id": 219,
+    "deck": "Adjectives 201-250",
+    "en": "simple",
+    "az": "sadə",
+    "options": [
+      "sadə",
+      "rahatlamış",
+      "beynəlxalq",
+      "sülhsevər"
+    ]
+  },
+  {
+    "id": 220,
+    "deck": "Adjectives 201-250",
+    "en": "severe",
+    "az": "sərt",
+    "options": [
+      "tərk edilmiş",
+      "cansız",
+      "sərt",
+      "qorxaq"
+    ]
+  },
+  {
+    "id": 221,
+    "deck": "Adjectives 201-250",
+    "en": "mild",
+    "az": "mülayim",
+    "options": [
+      "turş",
+      "doğru, düzgün",
+      "mülayim",
+      "dözülməz"
+    ]
+  },
+  {
+    "id": 222,
+    "deck": "Adjectives 201-250",
+    "en": "cool",
+    "az": "sərin",
+    "options": [
+      "qətiyyətli",
+      "sərin",
+      "eybəcər, kifir",
+      "buzlu"
+    ]
+  },
+  {
+    "id": 223,
+    "deck": "Adjectives 201-250",
+    "en": "cold",
+    "az": "soyuq",
+    "options": [
+      "soyuq",
+      "fərdi",
+      "beynəlxalq",
+      "sərt, nahamar"
+    ]
+  },
+  {
+    "id": 224,
+    "deck": "Adjectives 201-250",
+    "en": "warm",
+    "az": "isti, ilıq",
+    "options": [
+      "dərrakəli",
+      "isti, ilıq",
+      "bərabər",
+      "iri, enli"
+    ]
+  },
+  {
+    "id": 225,
+    "deck": "Adjectives 201-250",
+    "en": "hot",
+    "az": "isti",
+    "options": [
+      "inkişaf etmiş",
+      "maliyyəyə aid",
+      "uzun",
+      "isti"
+    ]
+  },
+  {
+    "id": 226,
+    "deck": "Adjectives 201-250",
+    "en": "noisy",
+    "az": "səs-küylü",
+    "options": [
+      "səs-küylü",
+      "həqiqi",
+      "gündəlik",
+      "beynəlxalq"
+    ]
+  },
+  {
+    "id": 227,
+    "deck": "Adjectives 201-250",
+    "en": "near",
+    "az": "yaxın",
+    "options": [
+      "yorucu",
+      "tənbəl",
+      "yaxın",
+      "düz, birbaşa"
+    ]
+  },
+  {
+    "id": 228,
+    "deck": "Adjectives 201-250",
+    "en": "far",
+    "az": "uzaq",
+    "options": [
+      "yerli",
+      "uzaq",
+      "baha, əziz",
+      "sərin"
+    ]
+  },
+  {
+    "id": 229,
+    "deck": "Adjectives 201-250",
+    "en": "remote",
+    "az": "uzaq",
+    "options": [
+      "qadağan olunmuş",
+      "uzaq",
+      "yaralı",
+      "korlanmış"
+    ]
+  },
+  {
+    "id": 230,
+    "deck": "Adjectives 201-250",
+    "en": "distant",
+    "az": "uzaq",
+    "options": [
+      "uzaq",
+      "iri, enli",
+      "çılpaq, yalın",
+      "şüurlu, dərrakəli"
+    ]
+  },
+  {
+    "id": 231,
+    "deck": "Adjectives 201-250",
+    "en": "anxious",
+    "az": "narahat",
+    "options": [
+      "realistik",
+      "yumru, şişman",
+      "narahat",
+      "sayıla bilən"
+    ]
+  },
+  {
+    "id": 232,
+    "deck": "Adjectives 201-250",
+    "en": "worried",
+    "az": "narahat",
+    "options": [
+      "erkən",
+      "çiy",
+      "narahat",
+      "bivəfa"
+    ]
+  },
+  {
+    "id": 233,
+    "deck": "Adjectives 201-250",
+    "en": "tired",
+    "az": "yorğun",
+    "options": [
+      "yorğun",
+      "qarşılıqlı",
+      "rahat, uyğun",
+      "daxili"
+    ]
+  },
+  {
+    "id": 234,
+    "deck": "Adjectives 201-250",
+    "en": "usual",
+    "az": "adi",
+    "options": [
+      "acgöz",
+      "arıq, incə",
+      "adi",
+      "gülməli, məzəli"
+    ]
+  },
+  {
+    "id": 235,
+    "deck": "Adjectives 201-250",
+    "en": "unusual",
+    "az": "qeyri-adi",
+    "options": [
+      "baha, bahalı",
+      "dərin",
+      "qeyri-adi",
+      "mövcud, əlçatan"
+    ]
+  },
+  {
+    "id": 236,
+    "deck": "Adjectives 201-250",
+    "en": "dangerous",
+    "az": "təhlükəli",
+    "options": [
+      "kar",
+      "çox",
+      "təhlükəli",
+      "şübhəli"
+    ]
+  },
+  {
+    "id": 237,
+    "deck": "Adjectives 201-250",
+    "en": "safe",
+    "az": "təhlükəsiz",
+    "options": [
+      "qəşəng, gözəl",
+      "narahat",
+      "qarlı",
+      "təhlükəsiz"
+    ]
+  },
+  {
+    "id": 238,
+    "deck": "Adjectives 201-250",
+    "en": "advisable",
+    "az": "məsləhətli",
+    "options": [
+      "önəmli",
+      "məsləhətli",
+      "bəhrəli",
+      "şirin"
+    ]
+  },
+  {
+    "id": 239,
+    "deck": "Adjectives 201-250",
+    "en": "internal",
+    "az": "daxili",
+    "options": [
+      "daxili",
+      "önəmli",
+      "layiqli, dəyərli",
+      "qədim"
+    ]
+  },
+  {
+    "id": 240,
+    "deck": "Adjectives 201-250",
+    "en": "foreign",
+    "az": "xarici",
+    "options": [
+      "nəhəng, böyük",
+      "xarici",
+      "pis, bərbad",
+      "xoş"
+    ]
+  },
+  {
+    "id": 241,
+    "deck": "Adjectives 201-250",
+    "en": "main",
+    "az": "əsas",
+    "options": [
+      "buzlu",
+      "əsas",
+      "nəhəng, div",
+      "arxayın, inamlı"
+    ]
+  },
+  {
+    "id": 242,
+    "deck": "Adjectives 201-250",
+    "en": "aggressive",
+    "az": "təcavüzkar",
+    "options": [
+      "təcavüzkar",
+      "passiv",
+      "yastı",
+      "daimi"
+    ]
+  },
+  {
+    "id": 243,
+    "deck": "Adjectives 201-250",
+    "en": "amusing",
+    "az": "əyləncəli",
+    "options": [
+      "düşüncəli, fikirli",
+      "ətraf mühitlə bağlı",
+      "əyləncəli",
+      "sarışın"
+    ]
+  },
+  {
+    "id": 244,
+    "deck": "Adjectives 201-250",
+    "en": "official",
+    "az": "rəsmi",
+    "options": [
+      "rəsmi",
+      "təzə, tər",
+      "paslı",
+      "dondurucu"
+    ]
+  },
+  {
+    "id": 245,
+    "deck": "Adjectives 201-250",
+    "en": "suitable",
+    "az": "uyğun, münasib",
+    "options": [
+      "uyğun, münasib",
+      "şəxsi, özəl",
+      "yaraşıqlı",
+      "sehirli"
+    ]
+  },
+  {
+    "id": 246,
+    "deck": "Adjectives 201-250",
+    "en": "unforgettable",
+    "az": "unudulmaz",
+    "options": [
+      "məyus",
+      "ənənəvi",
+      "müvəqqəti",
+      "unudulmaz"
+    ]
+  },
+  {
+    "id": 247,
+    "deck": "Adjectives 201-250",
+    "en": "muddy",
+    "az": "palçıqlı",
+    "options": [
+      "məsləhətli",
+      "sərt, bərk, kobud",
+      "palçıqlı",
+      "qürurlu"
+    ]
+  },
+  {
+    "id": 248,
+    "deck": "Adjectives 201-250",
+    "en": "true",
+    "az": "həqiqi",
+    "options": [
+      "qorxudulmuş",
+      "həftəlik",
+      "məmnun",
+      "həqiqi"
+    ]
+  },
+  {
+    "id": 249,
+    "deck": "Adjectives 201-250",
+    "en": "false",
+    "az": "yanlış",
+    "options": [
+      "haqlı, sağ",
+      "təhlükəli",
+      "yanlış",
+      "qəfil, ani"
+    ]
+  },
+  {
+    "id": 250,
+    "deck": "Adjectives 201-250",
+    "en": "sweet",
+    "az": "şirin",
+    "options": [
+      "sülhsevər",
+      "böyük",
+      "şirin",
+      "parlaq, möhtəşəm"
+    ]
+  },
+  {
+    "id": 251,
+    "deck": "Adjectives 251-300",
+    "en": "large",
+    "az": "geniş",
+    "options": [
+      "geniş",
+      "mədəni",
+      "ümumi",
+      "böyük, əla"
+    ]
+  },
+  {
+    "id": 252,
+    "deck": "Adjectives 251-300",
+    "en": "narrow",
+    "az": "dar",
+    "options": [
+      "səmimi, mehriban",
+      "əyləncəli",
+      "cəsarətli",
+      "dar"
+    ]
+  },
+  {
+    "id": 253,
+    "deck": "Adjectives 251-300",
+    "en": "dead",
+    "az": "ölü",
+    "options": [
+      "çiy",
+      "uyğun, münasib",
+      "qayalı",
+      "ölü"
+    ]
+  },
+  {
+    "id": 254,
+    "deck": "Adjectives 251-300",
+    "en": "alive",
+    "az": "canlı, diri",
+    "options": [
+      "huşsuz",
+      "içməli",
+      "sevincli",
+      "canlı, diri"
+    ]
+  },
+  {
+    "id": 255,
+    "deck": "Adjectives 251-300",
+    "en": "asleep",
+    "az": "yuxulu",
+    "options": [
+      "zərif, incə",
+      "yuxulu",
+      "dəqiq",
+      "cıırıq, cırılmış"
+    ]
+  },
+  {
+    "id": 256,
+    "deck": "Adjectives 251-300",
+    "en": "awake",
+    "az": "oyaq",
+    "options": [
+      "oyaq",
+      "qədim, köhnə, yaşlı",
+      "bərabər",
+      "təcavüzkar"
+    ]
+  },
+  {
+    "id": 257,
+    "deck": "Adjectives 251-300",
+    "en": "wounded",
+    "az": "yaralı",
+    "options": [
+      "yaralı",
+      "zövqlü",
+      "ayrı",
+      "cahil"
+    ]
+  },
+  {
+    "id": 258,
+    "deck": "Adjectives 251-300",
+    "en": "injured",
+    "az": "yaralı",
+    "options": [
+      "yaralı",
+      "tutqun, qaraqabaq",
+      "maraqlı",
+      "sadə"
+    ]
+  },
+  {
+    "id": 259,
+    "deck": "Adjectives 251-300",
+    "en": "deep",
+    "az": "dərin",
+    "options": [
+      "dərin",
+      "ləkəli",
+      "incə, zərif, arıq",
+      "arıq, incə"
+    ]
+  },
+  {
+    "id": 260,
+    "deck": "Adjectives 251-300",
+    "en": "shallow",
+    "az": "dayaz",
+    "options": [
+      "müdrik, ağıllı",
+      "balaca",
+      "dayaz",
+      "qızardılmış"
+    ]
+  },
+  {
+    "id": 261,
+    "deck": "Adjectives 251-300",
+    "en": "tiny",
+    "az": "xırda, balaca",
+    "options": [
+      "nəhəng, div",
+      "bəhrəli",
+      "qonşuluqdakı",
+      "xırda, balaca"
+    ]
+  },
+  {
+    "id": 262,
+    "deck": "Adjectives 251-300",
+    "en": "small",
+    "az": "balaca",
+    "options": [
+      "gündəlik",
+      "tənbəl, avara",
+      "daşına bilən",
+      "balaca"
+    ]
+  },
+  {
+    "id": 263,
+    "deck": "Adjectives 251-300",
+    "en": "giant",
+    "az": "nəhəng, div",
+    "options": [
+      "nəhəng, div",
+      "məyus olmuş",
+      "arıq, nazik",
+      "vəhşi"
+    ]
+  },
+  {
+    "id": 264,
+    "deck": "Adjectives 251-300",
+    "en": "enormous",
+    "az": "nəhəng, böyük",
+    "options": [
+      "xırda, balaca",
+      "qəzəbli",
+      "kənd təsərrüfatına aid olan",
+      "nəhəng, böyük"
+    ]
+  },
+  {
+    "id": 265,
+    "deck": "Adjectives 251-300",
+    "en": "huge",
+    "az": "iri, böyük",
+    "options": [
+      "görünən",
+      "iri, böyük",
+      "sağlam",
+      "fantastik"
+    ]
+  },
+  {
+    "id": 266,
+    "deck": "Adjectives 251-300",
+    "en": "ashamed",
+    "az": "utanmış",
+    "options": [
+      "utanmış",
+      "təcavüzkar",
+      "söhbətcil",
+      "arıq, incə"
+    ]
+  },
+  {
+    "id": 267,
+    "deck": "Adjectives 251-300",
+    "en": "afraid",
+    "az": "qorxmuş",
+    "options": [
+      "qorxmuş",
+      "hörmətli",
+      "yüklənə bilən",
+      "sadiq, vəfalı"
+    ]
+  },
+  {
+    "id": 268,
+    "deck": "Adjectives 251-300",
+    "en": "frightened",
+    "az": "qorxudulmuş",
+    "options": [
+      "qorxudulmuş",
+      "susamış",
+      "yerli",
+      "kor"
+    ]
+  },
+  {
+    "id": 269,
+    "deck": "Adjectives 251-300",
+    "en": "displeased",
+    "az": "narazı",
+    "options": [
+      "səliqəli",
+      "narazı",
+      "rahatlamış",
+      "şən"
+    ]
+  },
+  {
+    "id": 270,
+    "deck": "Adjectives 251-300",
+    "en": "final",
+    "az": "son",
+    "options": [
+      "sarışın, vicdanlı",
+      "bağlı",
+      "huşsuz",
+      "son"
+    ]
+  },
+  {
+    "id": 271,
+    "deck": "Adjectives 251-300",
+    "en": "penniless",
+    "az": "qəpiksiz",
+    "options": [
+      "rahatsız, dincliyi olmayan",
+      "ağıllı",
+      "beynəlxalq",
+      "qəpiksiz"
+    ]
+  },
+  {
+    "id": 272,
+    "deck": "Adjectives 251-300",
+    "en": "unhealthy",
+    "az": "xəstə",
+    "options": [
+      "sülhsevər",
+      "yaraşıqlı",
+      "xəstə",
+      "təcili"
+    ]
+  },
+  {
+    "id": 273,
+    "deck": "Adjectives 251-300",
+    "en": "jobless",
+    "az": "işsiz",
+    "options": [
+      "cari, hazırkı",
+      "işsiz",
+      "kök, şişman",
+      "qeyri-adi"
+    ]
+  },
+  {
+    "id": 274,
+    "deck": "Adjectives 251-300",
+    "en": "moneyless",
+    "az": "pulsuz",
+    "options": [
+      "səliqəli",
+      "təhsillə bağlı",
+      "turş",
+      "pulsuz"
+    ]
+  },
+  {
+    "id": 275,
+    "deck": "Adjectives 251-300",
+    "en": "separately",
+    "az": "ayrı",
+    "options": [
+      "mənfi",
+      "şübhəli",
+      "isti",
+      "ayrı"
+    ]
+  },
+  {
+    "id": 276,
+    "deck": "Adjectives 251-300",
+    "en": "tight",
+    "az": "sıx, bərk",
+    "options": [
+      "doğrucul",
+      "yumşaq",
+      "sıx, bərk",
+      "zərif, yaxşı, yumşaq bişmiş"
+    ]
+  },
+  {
+    "id": 277,
+    "deck": "Adjectives 251-300",
+    "en": "passive",
+    "az": "passiv",
+    "options": [
+      "ürəksiz",
+      "səs-küylü",
+      "passiv",
+      "yüngül, işıqlı"
+    ]
+  },
+  {
+    "id": 278,
+    "deck": "Adjectives 251-300",
+    "en": "active",
+    "az": "fəal",
+    "options": [
+      "qısqanc",
+      "inanılmaz",
+      "fəal",
+      "qorxmuş"
+    ]
+  },
+  {
+    "id": 279,
+    "deck": "Adjectives 251-300",
+    "en": "doubtful",
+    "az": "şübhəli",
+    "options": [
+      "çiskinli",
+      "düşüncəli, fikirli",
+      "şübhəli",
+      "pis, bərbad"
+    ]
+  },
+  {
+    "id": 280,
+    "deck": "Adjectives 251-300",
+    "en": "saint",
+    "az": "müqəddəs",
+    "options": [
+      "tarixi",
+      "müqəddəs",
+      "böyük, əla",
+      "şad, şən"
+    ]
+  },
+  {
+    "id": 281,
+    "deck": "Adjectives 251-300",
+    "en": "sacred",
+    "az": "müqəddəs",
+    "options": [
+      "subay, tək",
+      "vicdanlı",
+      "müqəddəs",
+      "boş, vakant"
+    ]
+  },
+  {
+    "id": 282,
+    "deck": "Adjectives 251-300",
+    "en": "holy",
+    "az": "müqəddəs",
+    "options": [
+      "həssas",
+      "yaraşıqlı (kişi)",
+      "əvvəlki",
+      "müqəddəs"
+    ]
+  },
+  {
+    "id": 283,
+    "deck": "Adjectives 251-300",
+    "en": "scared",
+    "az": "qorxmuş",
+    "options": [
+      "layiqli, dəyərli",
+      "sirli",
+      "qorxmuş",
+      "məşğul"
+    ]
+  },
+  {
+    "id": 284,
+    "deck": "Adjectives 251-300",
+    "en": "local",
+    "az": "yerli",
+    "options": [
+      "bacarıqlı, çalışqan",
+      "duzlu",
+      "tünd, qara",
+      "yerli"
+    ]
+  },
+  {
+    "id": 285,
+    "deck": "Adjectives 251-300",
+    "en": "international",
+    "az": "beynəlxalq",
+    "options": [
+      "beynəlxalq",
+      "qəddar, kobud",
+      "içməli",
+      "müqəddəs"
+    ]
+  },
+  {
+    "id": 286,
+    "deck": "Adjectives 251-300",
+    "en": "foreign",
+    "az": "əcnəbi",
+    "options": [
+      "əcnəbi",
+      "isti",
+      "boş, sıx olmayan",
+      "boş, asudə"
+    ]
+  },
+  {
+    "id": 287,
+    "deck": "Adjectives 251-300",
+    "en": "industrious",
+    "az": "bacarıqlı, çalışqan",
+    "options": [
+      "qəbul edilən",
+      "çətin",
+      "bacarıqlı, çalışqan",
+      "etibarlı"
+    ]
+  },
+  {
+    "id": 288,
+    "deck": "Adjectives 251-300",
+    "en": "responsible",
+    "az": "məsuliyyətli",
+    "options": [
+      "yaraşıqlı (kişi)",
+      "məsuliyyətli",
+      "dahi",
+      "qeyri-müəyyən"
+    ]
+  },
+  {
+    "id": 289,
+    "deck": "Adjectives 251-300",
+    "en": "irresponsible",
+    "az": "məsuliyyətsiz",
+    "options": [
+      "çirkli",
+      "dinc, sülh şəraitində",
+      "məsuliyyətsiz",
+      "əlçatan"
+    ]
+  },
+  {
+    "id": 290,
+    "deck": "Adjectives 251-300",
+    "en": "agricultural",
+    "az": "kənd təsərrüfatına aid olan",
+    "options": [
+      "ağır",
+      "taxta, taxtadan",
+      "kənd təsərrüfatına aid olan",
+      "haqlı, sağ"
+    ]
+  },
+  {
+    "id": 291,
+    "deck": "Adjectives 251-300",
+    "en": "cultural",
+    "az": "mədəni",
+    "options": [
+      "mədəni",
+      "qısa, müxtəsər",
+      "inandırıcı",
+      "bacarıqlı"
+    ]
+  },
+  {
+    "id": 292,
+    "deck": "Adjectives 251-300",
+    "en": "economic",
+    "az": "iqtisadi",
+    "options": [
+      "iqtisadi",
+      "hiyləgər",
+      "dərrakəli",
+      "tənbəl"
+    ]
+  },
+  {
+    "id": 293,
+    "deck": "Adjectives 251-300",
+    "en": "political",
+    "az": "siyasi",
+    "options": [
+      "münasib",
+      "bəzəkli",
+      "siyasi",
+      "həftəlik"
+    ]
+  },
+  {
+    "id": 294,
+    "deck": "Adjectives 251-300",
+    "en": "progressive",
+    "az": "davamedici",
+    "options": [
+      "qəmgin",
+      "təcrübəsiz",
+      "vicdanlı",
+      "davamedici"
+    ]
+  },
+  {
+    "id": 295,
+    "deck": "Adjectives 251-300",
+    "en": "daily",
+    "az": "gündəlik",
+    "options": [
+      "soyuq",
+      "gündəlik",
+      "korlanmış",
+      "faydasız"
+    ]
+  },
+  {
+    "id": 296,
+    "deck": "Adjectives 251-300",
+    "en": "fair-haired",
+    "az": "sarışın saçlı",
+    "options": [
+      "isti, ilıq",
+      "müqəddəs",
+      "buludsuz",
+      "sarışın saçlı"
+    ]
+  },
+  {
+    "id": 297,
+    "deck": "Adjectives 251-300",
+    "en": "blond",
+    "az": "sarışın",
+    "options": [
+      "çiy",
+      "sərt, nahamar",
+      "rahatlamış",
+      "sarışın"
+    ]
+  },
+  {
+    "id": 298,
+    "deck": "Adjectives 251-300",
+    "en": "faithful",
+    "az": "sadiq, vəfalı",
+    "options": [
+      "sadiq, vəfalı",
+      "eybəcər, kifir",
+      "orta yaşlı",
+      "çiçəklənən"
+    ]
+  },
+  {
+    "id": 299,
+    "deck": "Adjectives 251-300",
+    "en": "unfaithful",
+    "az": "bivəfa",
+    "options": [
+      "tam",
+      "bivəfa",
+      "ucuz",
+      "çox"
+    ]
+  },
+  {
+    "id": 300,
+    "deck": "Adjectives 251-300",
+    "en": "devoted",
+    "az": "sadiq",
+    "options": [
+      "sərt, bərk",
+      "qəfil, ani",
+      "sadiq",
+      "çiy"
+    ]
+  },
+  {
+    "id": 301,
+    "deck": "Adjectives 301-350",
+    "en": "national",
+    "az": "milli",
+    "options": [
+      "milli",
+      "qədim, antik",
+      "görkəmli",
+      "sakit"
+    ]
+  },
+  {
+    "id": 302,
+    "deck": "Adjectives 301-350",
+    "en": "natural",
+    "az": "təbii",
+    "options": [
+      "kök, şişman",
+      "sərt, bərk, kobud",
+      "evsiz",
+      "təbii"
+    ]
+  },
+  {
+    "id": 303,
+    "deck": "Adjectives 301-350",
+    "en": "historical",
+    "az": "tarixi",
+    "options": [
+      "tarixi",
+      "yuxusuz",
+      "uca, ucaboy",
+      "rahat, uyğun"
+    ]
+  },
+  {
+    "id": 304,
+    "deck": "Adjectives 301-350",
+    "en": "historic",
+    "az": "tarixi",
+    "options": [
+      "davamedici",
+      "tarixi",
+      "dayaz",
+      "rahatsız, dincliyi olmayan"
+    ]
+  },
+  {
+    "id": 305,
+    "deck": "Adjectives 301-350",
+    "en": "splendid",
+    "az": "parlaq",
+    "options": [
+      "təmiz, səliqəli",
+      "münasib",
+      "boş, sıx olmayan",
+      "parlaq"
+    ]
+  },
+  {
+    "id": 306,
+    "deck": "Adjectives 301-350",
+    "en": "able",
+    "az": "bacarıqlı",
+    "options": [
+      "sakit",
+      "qorxudulmuş",
+      "bacarıqlı",
+      "yumşaq"
+    ]
+  },
+  {
+    "id": 307,
+    "deck": "Adjectives 301-350",
+    "en": "polluted",
+    "az": "çirklənmiş",
+    "options": [
+      "arxayın, inamlı",
+      "boş, asudə",
+      "təzə, tər",
+      "çirklənmiş"
+    ]
+  },
+  {
+    "id": 308,
+    "deck": "Adjectives 301-350",
+    "en": "urgent",
+    "az": "təcili",
+    "options": [
+      "ölü",
+      "təcili",
+      "önəmli, vacib",
+      "ixtisaslı"
+    ]
+  },
+  {
+    "id": 309,
+    "deck": "Adjectives 301-350",
+    "en": "weekly",
+    "az": "həftəlik",
+    "options": [
+      "nəzakətli",
+      "tarixi",
+      "haqlı, sağ",
+      "həftəlik"
+    ]
+  },
+  {
+    "id": 310,
+    "deck": "Adjectives 301-350",
+    "en": "ordinary",
+    "az": "adi",
+    "options": [
+      "utancaq",
+      "adi",
+      "ləkəli",
+      "safeh, ağılsız"
+    ]
+  },
+  {
+    "id": 311,
+    "deck": "Adjectives 301-350",
+    "en": "genius",
+    "az": "dahi",
+    "options": [
+      "xoşbəxt",
+      "bərk",
+      "sarışın",
+      "dahi"
+    ]
+  },
+  {
+    "id": 312,
+    "deck": "Adjectives 301-350",
+    "en": "pure",
+    "az": "saf, pak",
+    "options": [
+      "yaxşı balanslaşdırılmış",
+      "erkən",
+      "saf, pak",
+      "təvazökar"
+    ]
+  },
+  {
+    "id": 313,
+    "deck": "Adjectives 301-350",
+    "en": "boiled",
+    "az": "qaynadılmış",
+    "options": [
+      "qaynadılmış",
+      "təcrübəsiz",
+      "həftəlik",
+      "sərt, bərk"
+    ]
+  },
+  {
+    "id": 314,
+    "deck": "Adjectives 301-350",
+    "en": "rapid",
+    "az": "cəld",
+    "options": [
+      "iri, böyük",
+      "tünd, qara",
+      "tam",
+      "cəld"
+    ]
+  },
+  {
+    "id": 315,
+    "deck": "Adjectives 301-350",
+    "en": "enjoyable",
+    "az": "zövqlü",
+    "options": [
+      "təzə, tər",
+      "zövqlü",
+      "xüsusi",
+      "ətraf mühitlə bağlı"
+    ]
+  },
+  {
+    "id": 316,
+    "deck": "Adjectives 301-350",
+    "en": "tiring",
+    "az": "yorucu",
+    "options": [
+      "qəbul edilən",
+      "yorucu",
+      "qorxulu",
+      "qəribə"
+    ]
+  },
+  {
+    "id": 317,
+    "deck": "Adjectives 301-350",
+    "en": "realistic",
+    "az": "realistik",
+    "options": [
+      "inkişaf edən",
+      "realistik",
+      "cəld",
+      "daimi"
+    ]
+  },
+  {
+    "id": 318,
+    "deck": "Adjectives 301-350",
+    "en": "upset",
+    "az": "məyus",
+    "options": [
+      "dəyərli",
+      "məyus",
+      "quru",
+      "vicdansız"
+    ]
+  },
+  {
+    "id": 319,
+    "deck": "Adjectives 301-350",
+    "en": "disappointed",
+    "az": "məyus olmuş",
+    "options": [
+      "sevincli",
+      "məyus olmuş",
+      "təvazökar",
+      "izdihamlı, basabas"
+    ]
+  },
+  {
+    "id": 320,
+    "deck": "Adjectives 301-350",
+    "en": "delighted",
+    "az": "sevincli",
+    "options": [
+      "korlanmış",
+      "minnətdar",
+      "sevincli",
+      "məyus"
+    ]
+  },
+  {
+    "id": 321,
+    "deck": "Adjectives 301-350",
+    "en": "unfair",
+    "az": "ədalətsiz",
+    "options": [
+      "mülayim",
+      "ailədə böyük",
+      "şəxsi, özəl",
+      "ədalətsiz"
+    ]
+  },
+  {
+    "id": 322,
+    "deck": "Adjectives 301-350",
+    "en": "accurate",
+    "az": "səliqəli",
+    "options": [
+      "səliqəli",
+      "cansıxıcı, kədərli",
+      "qaydasız",
+      "qızardılmış"
+    ]
+  },
+  {
+    "id": 323,
+    "deck": "Adjectives 301-350",
+    "en": "generous",
+    "az": "səxavətli",
+    "options": [
+      "inanılmaz",
+      "səxavətli",
+      "səlis",
+      "ayrı"
+    ]
+  },
+  {
+    "id": 324,
+    "deck": "Adjectives 301-350",
+    "en": "empty",
+    "az": "boş",
+    "options": [
+      "boş",
+      "mənfi",
+      "dinc, sülh şəraitində",
+      "diqqətli"
+    ]
+  },
+  {
+    "id": 325,
+    "deck": "Adjectives 301-350",
+    "en": "full",
+    "az": "dolu, tox",
+    "options": [
+      "qayğısız",
+      "tərk edilmiş",
+      "dolu, tox",
+      "buzlu"
+    ]
+  },
+  {
+    "id": 326,
+    "deck": "Adjectives 301-350",
+    "en": "crowded",
+    "az": "izdihamlı, basabas",
+    "options": [
+      "şaxtalı",
+      "bacarıqsız",
+      "səliqəli",
+      "izdihamlı, basabas"
+    ]
+  },
+  {
+    "id": 327,
+    "deck": "Adjectives 301-350",
+    "en": "excellent",
+    "az": "əla",
+    "options": [
+      "acgöz",
+      "əla",
+      "tam",
+      "nəzakətsiz"
+    ]
+  },
+  {
+    "id": 328,
+    "deck": "Adjectives 301-350",
+    "en": "shameless",
+    "az": "abırsız",
+    "options": [
+      "abırsız",
+      "sabit, dəyişməz",
+      "çirklənmiş",
+      "şən"
+    ]
+  },
+  {
+    "id": 329,
+    "deck": "Adjectives 301-350",
+    "en": "freezing",
+    "az": "dondurucu",
+    "options": [
+      "birləşmiş",
+      "əyləncəli",
+      "dondurucu",
+      "qalın, yoğun, kök"
+    ]
+  },
+  {
+    "id": 330,
+    "deck": "Adjectives 301-350",
+    "en": "sly",
+    "az": "hiyləgər",
+    "options": [
+      "rahat, uyğun",
+      "hiyləgər",
+      "gözlənilməz",
+      "davamedici"
+    ]
+  },
+  {
+    "id": 331,
+    "deck": "Adjectives 301-350",
+    "en": "slim",
+    "az": "arıq, incə",
+    "options": [
+      "səliqəsiz",
+      "çiskinli",
+      "məsuliyyətsiz",
+      "arıq, incə"
+    ]
+  },
+  {
+    "id": 332,
+    "deck": "Adjectives 301-350",
+    "en": "ugly",
+    "az": "eybəcər, kifir",
+    "options": [
+      "paslı",
+      "boş, azad, bekar, subay, pulsuz",
+      "əla",
+      "eybəcər, kifir"
+    ]
+  },
+  {
+    "id": 333,
+    "deck": "Adjectives 301-350",
+    "en": "well-cooked",
+    "az": "yaxşı bişmiş",
+    "options": [
+      "quraq",
+      "yaxşı təhsilli",
+      "yaxşı bişmiş",
+      "küt"
+    ]
+  },
+  {
+    "id": 334,
+    "deck": "Adjectives 301-350",
+    "en": "eatable",
+    "az": "yeməli",
+    "options": [
+      "yeməli",
+      "uyğun aidiyyatı olan",
+      "deyingən",
+      "arıq, incə"
+    ]
+  },
+  {
+    "id": 335,
+    "deck": "Adjectives 301-350",
+    "en": "drinkable",
+    "az": "içməli",
+    "options": [
+      "yorğun",
+      "içməli",
+      "tənbəl",
+      "quru"
+    ]
+  },
+  {
+    "id": 336,
+    "deck": "Adjectives 301-350",
+    "en": "baked",
+    "az": "sobada bişmiş",
+    "options": [
+      "sobada bişmiş",
+      "palçıqlı",
+      "kor",
+      "tufanlı"
+    ]
+  },
+  {
+    "id": 337,
+    "deck": "Adjectives 301-350",
+    "en": "uncooked",
+    "az": "bişməmiş",
+    "options": [
+      "deyingən",
+      "ikidilli",
+      "bişməmiş",
+      "səxavətli"
+    ]
+  },
+  {
+    "id": 338,
+    "deck": "Adjectives 301-350",
+    "en": "convincing",
+    "az": "inandırıcı",
+    "options": [
+      "inandırıcı",
+      "uyğun, münasib",
+      "siyasi",
+      "bəzəkli"
+    ]
+  },
+  {
+    "id": 339,
+    "deck": "Adjectives 301-350",
+    "en": "gentle",
+    "az": "zərif, incə",
+    "options": [
+      "solğun",
+      "şüurlu, dərrakəli",
+      "yuxulu",
+      "zərif, incə"
+    ]
+  },
+  {
+    "id": 340,
+    "deck": "Adjectives 301-350",
+    "en": "self-confident",
+    "az": "özünə güvənən",
+    "options": [
+      "özünə güvənən",
+      "tanınmış",
+      "sadiq",
+      "sarışın saçlı"
+    ]
+  },
+  {
+    "id": 341,
+    "deck": "Adjectives 301-350",
+    "en": "fluent",
+    "az": "səlis",
+    "options": [
+      "qəşəng",
+      "səlis",
+      "maraqsız, cansıxıcı",
+      "cəlbedici"
+    ]
+  },
+  {
+    "id": 342,
+    "deck": "Adjectives 301-350",
+    "en": "curious",
+    "az": "hər şeylə maraqlanan",
+    "options": [
+      "gözəl",
+      "nəm, rütubətli",
+      "hər şeylə maraqlanan",
+      "yumru, şişman"
+    ]
+  },
+  {
+    "id": 343,
+    "deck": "Adjectives 301-350",
+    "en": "environmental",
+    "az": "ətraf mühitlə bağlı",
+    "options": [
+      "əsas",
+      "batıq, içiboş",
+      "ətraf mühitlə bağlı",
+      "dini"
+    ]
+  },
+  {
+    "id": 344,
+    "deck": "Adjectives 301-350",
+    "en": "young",
+    "az": "cavan, gənc",
+    "options": [
+      "acgöz",
+      "əlverişli",
+      "cavan, gənc",
+      "yüklənə bilən"
+    ]
+  },
+  {
+    "id": 345,
+    "deck": "Adjectives 301-350",
+    "en": "easy-going",
+    "az": "üzüyola, asan yola gedən",
+    "options": [
+      "dəbli",
+      "üzüyola, asan yola gedən",
+      "buruq",
+      "xəstə"
+    ]
+  },
+  {
+    "id": 346,
+    "deck": "Adjectives 301-350",
+    "en": "still",
+    "az": "sakit",
+    "options": [
+      "sakit",
+      "qalın, yoğun, kök",
+      "məsuliyyətsiz",
+      "eybəcər, kifir"
+    ]
+  },
+  {
+    "id": 347,
+    "deck": "Adjectives 301-350",
+    "en": "depressed",
+    "az": "depresiyaya düşmüş",
+    "options": [
+      "gərgin, əsəbi",
+      "nəhəng, div",
+      "ürəksiz",
+      "depresiyaya düşmüş"
+    ]
+  },
+  {
+    "id": 348,
+    "deck": "Adjectives 301-350",
+    "en": "elegant",
+    "az": "eleqant",
+    "options": [
+      "eleqant",
+      "qarlı",
+      "sabit, dəyişməz",
+      "həyəcanlı"
+    ]
+  },
+  {
+    "id": 349,
+    "deck": "Adjectives 301-350",
+    "en": "complete",
+    "az": "tam",
+    "options": [
+      "eyni",
+      "şanlı",
+      "tam",
+      "bərk"
+    ]
+  },
+  {
+    "id": 350,
+    "deck": "Adjectives 301-350",
+    "en": "convenient",
+    "az": "rahat, uyğun",
+    "options": [
+      "cəsarətli",
+      "rahat, uyğun",
+      "diqqətli",
+      "cavan, gənc"
+    ]
+  },
+  {
+    "id": 351,
+    "deck": "Adjectives 351-400",
+    "en": "sandy",
+    "az": "qumlu",
+    "options": [
+      "nəhəng, div",
+      "önəmli, vacib",
+      "cəsarətli",
+      "qumlu"
+    ]
+  },
+  {
+    "id": 352,
+    "deck": "Adjectives 351-400",
+    "en": "well-educated",
+    "az": "yaxşı təhsilli",
+    "options": [
+      "xoşbəxt",
+      "alçaq, aşağı",
+      "eyni",
+      "yaxşı təhsilli"
+    ]
+  },
+  {
+    "id": 353,
+    "deck": "Adjectives 351-400",
+    "en": "favourite",
+    "az": "sevimli",
+    "options": [
+      "utancaq",
+      "nadir",
+      "qarşılıqlı",
+      "sevimli"
+    ]
+  },
+  {
+    "id": 354,
+    "deck": "Adjectives 351-400",
+    "en": "fascinating",
+    "az": "heyrətəmiz",
+    "options": [
+      "müasir",
+      "düşüncəli, fikirli",
+      "heyrətəmiz",
+      "yağışlı"
+    ]
+  },
+  {
+    "id": 355,
+    "deck": "Adjectives 351-400",
+    "en": "bored",
+    "az": "canı sıxılmış",
+    "options": [
+      "quraq",
+      "doğru, düzgün",
+      "qonaqpərvər",
+      "canı sıxılmış"
+    ]
+  },
+  {
+    "id": 356,
+    "deck": "Adjectives 351-400",
+    "en": "well-balanced",
+    "az": "yaxşı balanslaşdırılmış",
+    "options": [
+      "sayıla bilən",
+      "dərin",
+      "yaxşı balanslaşdırılmış",
+      "inkişaf etmiş"
+    ]
+  },
+  {
+    "id": 357,
+    "deck": "Adjectives 351-400",
+    "en": "restless",
+    "az": "rahatsız, dincliyi olmayan",
+    "options": [
+      "sobada bişmiş",
+      "rahatsız, dincliyi olmayan",
+      "kimyəvi",
+      "qəşəng, gözəl"
+    ]
+  },
+  {
+    "id": 358,
+    "deck": "Adjectives 351-400",
+    "en": "prosperous",
+    "az": "çiçəklənən",
+    "options": [
+      "uyğun aidiyyatı olan",
+      "qalın, yoğun, kök",
+      "yorğun",
+      "çiçəklənən"
+    ]
+  },
+  {
+    "id": 359,
+    "deck": "Adjectives 351-400",
+    "en": "public",
+    "az": "ictimai",
+    "options": [
+      "ictimai",
+      "hərtərəfli",
+      "tənbəl, avara",
+      "ünsiyyətcil"
+    ]
+  },
+  {
+    "id": 360,
+    "deck": "Adjectives 351-400",
+    "en": "magnificent",
+    "az": "möhtəşəm",
+    "options": [
+      "buludsuz",
+      "möhtəşəm",
+      "paxıl",
+      "eqoist"
+    ]
+  },
+  {
+    "id": 361,
+    "deck": "Adjectives 351-400",
+    "en": "spare",
+    "az": "boş, asudə",
+    "options": [
+      "ailədə böyük",
+      "passiv",
+      "müəyyən",
+      "boş, asudə"
+    ]
+  },
+  {
+    "id": 362,
+    "deck": "Adjectives 351-400",
+    "en": "pale",
+    "az": "solğun",
+    "options": [
+      "solğun",
+      "yanlış",
+      "təzə, tər",
+      "qətiyyətli"
+    ]
+  },
+  {
+    "id": 363,
+    "deck": "Adjectives 351-400",
+    "en": "colourful",
+    "az": "rəngarəng",
+    "options": [
+      "rəngarəng",
+      "küt",
+      "hiyləgər",
+      "qaynadılmış"
+    ]
+  },
+  {
+    "id": 364,
+    "deck": "Adjectives 351-400",
+    "en": "general",
+    "az": "ümumi",
+    "options": [
+      "görünən",
+      "günəşli",
+      "yeni",
+      "ümumi"
+    ]
+  },
+  {
+    "id": 365,
+    "deck": "Adjectives 351-400",
+    "en": "orally",
+    "az": "şifahi",
+    "options": [
+      "dadsız",
+      "kobud",
+      "ciddi",
+      "şifahi"
+    ]
+  },
+  {
+    "id": 366,
+    "deck": "Adjectives 351-400",
+    "en": "verbal",
+    "az": "şifahi",
+    "options": [
+      "müəyyən",
+      "acgöz",
+      "şifahi",
+      "şübhəli"
+    ]
+  },
+  {
+    "id": 367,
+    "deck": "Adjectives 351-400",
+    "en": "adjoining",
+    "az": "qonşuluqdakı",
+    "options": [
+      "daimi",
+      "qonşuluqdakı",
+      "cıırıq, cırılmış",
+      "olmayan, iştirak etməyən"
+    ]
+  },
+  {
+    "id": 368,
+    "deck": "Adjectives 351-400",
+    "en": "indefinite",
+    "az": "qeyri-müəyyən",
+    "options": [
+      "minnətdar",
+      "qeyri-müəyyən",
+      "kor",
+      "qədim, köhnə, yaşlı"
+    ]
+  },
+  {
+    "id": 369,
+    "deck": "Adjectives 351-400",
+    "en": "definite",
+    "az": "müəyyən",
+    "options": [
+      "müəyyən",
+      "zorakı, amansız",
+      "cavan, gənc",
+      "özünə güvənən"
+    ]
+  },
+  {
+    "id": 370,
+    "deck": "Adjectives 351-400",
+    "en": "impressive",
+    "az": "təsirli",
+    "options": [
+      "təhsilli",
+      "rahatsız, dincliyi olmayan",
+      "dairəvi",
+      "təsirli"
+    ]
+  },
+  {
+    "id": 371,
+    "deck": "Adjectives 351-400",
+    "en": "turbulent",
+    "az": "təlatümlü",
+    "options": [
+      "təlatümlü",
+      "yaxın",
+      "evli",
+      "istedadlı"
+    ]
+  },
+  {
+    "id": 372,
+    "deck": "Adjectives 351-400",
+    "en": "vital",
+    "az": "önəmli",
+    "options": [
+      "yeməli",
+      "məsuliyyətli",
+      "önəmli",
+      "sadiq"
+    ]
+  },
+  {
+    "id": 373,
+    "deck": "Adjectives 351-400",
+    "en": "early",
+    "az": "erkən",
+    "options": [
+      "solğun",
+      "ümidsiz",
+      "tənbəl, avara",
+      "erkən"
+    ]
+  },
+  {
+    "id": 374,
+    "deck": "Adjectives 351-400",
+    "en": "wild",
+    "az": "vəhşi",
+    "options": [
+      "vəhşi",
+      "doğma",
+      "abırsız",
+      "ağır"
+    ]
+  },
+  {
+    "id": 375,
+    "deck": "Adjectives 351-400",
+    "en": "domestic",
+    "az": "evcil",
+    "options": [
+      "evcil",
+      "hər şeylə maraqlanan",
+      "nəzakətli",
+      "yaxşı balanslaşdırılmış"
+    ]
+  },
+  {
+    "id": 376,
+    "deck": "Adjectives 351-400",
+    "en": "broad",
+    "az": "enli",
+    "options": [
+      "ümumi",
+      "utancaq",
+      "enli",
+      "balaca"
+    ]
+  },
+  {
+    "id": 377,
+    "deck": "Adjectives 351-400",
+    "en": "soft",
+    "az": "yumşaq",
+    "options": [
+      "yumşaq",
+      "saf, pak",
+      "mehriban",
+      "səmimi, mehriban"
+    ]
+  },
+  {
+    "id": 378,
+    "deck": "Adjectives 351-400",
+    "en": "ill",
+    "az": "xəstə",
+    "options": [
+      "dəyərli",
+      "əcnəbi",
+      "xəstə",
+      "unudulmaz"
+    ]
+  },
+  {
+    "id": 379,
+    "deck": "Adjectives 351-400",
+    "en": "sick",
+    "az": "xəstə",
+    "options": [
+      "xəstə",
+      "iqtisadi",
+      "parlaq, möhtəşəm",
+      "tam"
+    ]
+  },
+  {
+    "id": 380,
+    "deck": "Adjectives 351-400",
+    "en": "countable",
+    "az": "sayıla bilən",
+    "options": [
+      "pulsuz",
+      "məsuliyyətsiz",
+      "sayıla bilən",
+      "passiv"
+    ]
+  },
+  {
+    "id": 381,
+    "deck": "Adjectives 351-400",
+    "en": "uncountable",
+    "az": "sayıla bilməyən",
+    "options": [
+      "çətin, ağır",
+      "sayıla bilməyən",
+      "münasib",
+      "məyus"
+    ]
+  },
+  {
+    "id": 382,
+    "deck": "Adjectives 351-400",
+    "en": "loose",
+    "az": "boş, sıx olmayan",
+    "options": [
+      "kənd təsərrüfatına aid olan",
+      "məşğul",
+      "eleqant",
+      "boş, sıx olmayan"
+    ]
+  },
+  {
+    "id": 383,
+    "deck": "Adjectives 351-400",
+    "en": "internal",
+    "az": "daxili",
+    "options": [
+      "dəbli",
+      "şirəli",
+      "zərif, incə",
+      "daxili"
+    ]
+  },
+  {
+    "id": 384,
+    "deck": "Adjectives 351-400",
+    "en": "external",
+    "az": "xarici",
+    "options": [
+      "yanlış",
+      "pulsuz",
+      "dəyərli",
+      "xarici"
+    ]
+  },
+  {
+    "id": 385,
+    "deck": "Adjectives 351-400",
+    "en": "major",
+    "az": "əsas",
+    "options": [
+      "əsas",
+      "maraqsız",
+      "sakit",
+      "uca, ucaboy"
+    ]
+  },
+  {
+    "id": 386,
+    "deck": "Adjectives 351-400",
+    "en": "chief",
+    "az": "əsas, başlıca",
+    "options": [
+      "pis, bərbad",
+      "şirəli",
+      "uğurlu, şanslı",
+      "əsas, başlıca"
+    ]
+  },
+  {
+    "id": 387,
+    "deck": "Adjectives 351-400",
+    "en": "principal",
+    "az": "əsas",
+    "options": [
+      "möhtəşəm",
+      "şaxtalı",
+      "müqayisəli",
+      "əsas"
+    ]
+  },
+  {
+    "id": 388,
+    "deck": "Adjectives 351-400",
+    "en": "humorous",
+    "az": "yumoristik",
+    "options": [
+      "üzgün",
+      "yaraşıqlı",
+      "şübhəli",
+      "yumoristik"
+    ]
+  },
+  {
+    "id": 389,
+    "deck": "Adjectives 351-400",
+    "en": "previous",
+    "az": "əvvəlki",
+    "options": [
+      "əvvəlki",
+      "batıq, içiboş",
+      "təhsillə bağlı",
+      "pulsuz"
+    ]
+  },
+  {
+    "id": 390,
+    "deck": "Adjectives 351-400",
+    "en": "fantastic",
+    "az": "fantastik",
+    "options": [
+      "üzüyola, asan yola gedən",
+      "yuxusuz",
+      "fantastik",
+      "tanış"
+    ]
+  },
+  {
+    "id": 391,
+    "deck": "Adjectives 351-400",
+    "en": "modest",
+    "az": "təvazökar",
+    "options": [
+      "huşsuz",
+      "söhbətcil",
+      "təvazökar",
+      "zərif, incə"
+    ]
+  },
+  {
+    "id": 392,
+    "deck": "Adjectives 351-400",
+    "en": "slender",
+    "az": "incə, zərif, arıq",
+    "options": [
+      "müəyyən",
+      "sevimli",
+      "kar",
+      "incə, zərif, arıq"
+    ]
+  },
+  {
+    "id": 393,
+    "deck": "Adjectives 351-400",
+    "en": "dark-skinned",
+    "az": "qara dərili",
+    "options": [
+      "qara dərili",
+      "köməkcit",
+      "ziyansız",
+      "dayaz"
+    ]
+  },
+  {
+    "id": 394,
+    "deck": "Adjectives 351-400",
+    "en": "relaxed",
+    "az": "rahatlamış",
+    "options": [
+      "qanuni",
+      "xoşbəxt",
+      "müxtəlif, fərqli",
+      "rahatlamış"
+    ]
+  },
+  {
+    "id": 395,
+    "deck": "Adjectives 351-400",
+    "en": "unreliable",
+    "az": "etibarsız",
+    "options": [
+      "dolu, tox",
+      "əcnəbi",
+      "qaydalı",
+      "etibarsız"
+    ]
+  },
+  {
+    "id": 396,
+    "deck": "Adjectives 351-400",
+    "en": "reliable",
+    "az": "etibarlı",
+    "options": [
+      "etibarlı",
+      "tərk edilmiş",
+      "ictimai",
+      "görkəmli"
+    ]
+  },
+  {
+    "id": 397,
+    "deck": "Adjectives 351-400",
+    "en": "sociable",
+    "az": "ünsiyyətcil",
+    "options": [
+      "təəccüblənmiş",
+      "korlanmış",
+      "təzə, tər",
+      "ünsiyyətcil"
+    ]
+  },
+  {
+    "id": 398,
+    "deck": "Adjectives 351-400",
+    "en": "stained",
+    "az": "ləkəli",
+    "options": [
+      "qayalı",
+      "ləkəli",
+      "bəzəkli",
+      "ictimai"
+    ]
+  },
+  {
+    "id": 399,
+    "deck": "Adjectives 351-400",
+    "en": "tasteless",
+    "az": "dadsız",
+    "options": [
+      "dadsız",
+      "bacarıqlı, çalışqan",
+      "rəsmi",
+      "eyni"
+    ]
+  },
+  {
+    "id": 400,
+    "deck": "Adjectives 351-400",
+    "en": "reasonable",
+    "az": "münasib",
+    "options": [
+      "diqqətsiz",
+      "bəzəkli",
+      "əyləncəli",
+      "münasib"
+    ]
+  },
+  {
+    "id": 401,
+    "deck": "Adjectives 401-450",
+    "en": "unbearable",
+    "az": "dözülməz",
+    "options": [
+      "ucsuz-bucaqsız",
+      "dözülməz",
+      "düz, birbaşa",
+      "soyuq"
+    ]
+  },
+  {
+    "id": 402,
+    "deck": "Adjectives 401-450",
+    "en": "intolerable",
+    "az": "dözülməz",
+    "options": [
+      "dözülməz",
+      "canlı, diri",
+      "çalışqan",
+      "üzgün"
+    ]
+  },
+  {
+    "id": 403,
+    "deck": "Adjectives 401-450",
+    "en": "unexpected",
+    "az": "gözlənilməz",
+    "options": [
+      "gözlənilməz",
+      "inanılmaz",
+      "cıırıq, cırılmış",
+      "qəzəbli"
+    ]
+  },
+  {
+    "id": 404,
+    "deck": "Adjectives 401-450",
+    "en": "mysterious",
+    "az": "sirli",
+    "options": [
+      "tünd, qara",
+      "sirli",
+      "minnətdar",
+      "qayğısız"
+    ]
+  },
+  {
+    "id": 405,
+    "deck": "Adjectives 401-450",
+    "en": "incredible",
+    "az": "ağlasığmaz",
+    "options": [
+      "evcil",
+      "ağlasığmaz",
+      "subay, tək",
+      "uzun"
+    ]
+  },
+  {
+    "id": 406,
+    "deck": "Adjectives 401-450",
+    "en": "blunt",
+    "az": "küt",
+    "options": [
+      "quraq",
+      "enli",
+      "sülhsevər",
+      "küt"
+    ]
+  },
+  {
+    "id": 407,
+    "deck": "Adjectives 401-450",
+    "en": "comparative",
+    "az": "müqayisəli",
+    "options": [
+      "sirli",
+      "müqayisəli",
+      "münasib",
+      "sınıq, qırıq"
+    ]
+  },
+  {
+    "id": 408,
+    "deck": "Adjectives 401-450",
+    "en": "unbelievable",
+    "az": "inanılmaz",
+    "options": [
+      "turş",
+      "maraqsız",
+      "inanılmaz",
+      "ləkəli"
+    ]
+  },
+  {
+    "id": 409,
+    "deck": "Adjectives 401-450",
+    "en": "exact",
+    "az": "dəqiq",
+    "options": [
+      "sıx, bərk",
+      "palçıqlı",
+      "dəqiq",
+      "yüngül, işıqlı"
+    ]
+  },
+  {
+    "id": 410,
+    "deck": "Adjectives 401-450",
+    "en": "precious",
+    "az": "dəyərli",
+    "options": [
+      "iqtisadi",
+      "tənbəl",
+      "xarici",
+      "dəyərli"
+    ]
+  },
+  {
+    "id": 411,
+    "deck": "Adjectives 401-450",
+    "en": "spoiled",
+    "az": "korlanmış",
+    "options": [
+      "kar",
+      "səlis",
+      "korlanmış",
+      "etibarlı"
+    ]
+  },
+  {
+    "id": 412,
+    "deck": "Adjectives 401-450",
+    "en": "developing",
+    "az": "inkişaf edən",
+    "options": [
+      "qayalı",
+      "pis",
+      "alçaq, aşağı",
+      "inkişaf edən"
+    ]
+  },
+  {
+    "id": 413,
+    "deck": "Adjectives 401-450",
+    "en": "antique",
+    "az": "qədim, antik",
+    "options": [
+      "qədim, antik",
+      "sarışın saçlı",
+      "görkəmli",
+      "səmimi"
+    ]
+  },
+  {
+    "id": 414,
+    "deck": "Adjectives 401-450",
+    "en": "broken",
+    "az": "sınıq, qırıq",
+    "options": [
+      "çirkli",
+      "əvvəlki",
+      "sınıq, qırıq",
+      "yeməli"
+    ]
+  },
+  {
+    "id": 415,
+    "deck": "Adjectives 401-450",
+    "en": "dusty",
+    "az": "tozlu",
+    "options": [
+      "səliqəsiz",
+      "tozlu",
+      "uyğun aidiyyatı olan",
+      "sobada bişmiş"
+    ]
+  },
+  {
+    "id": 416,
+    "deck": "Adjectives 401-450",
+    "en": "grumpy",
+    "az": "deyingən",
+    "options": [
+      "dağlıq",
+      "deyingən",
+      "ac",
+      "acgöz"
+    ]
+  },
+  {
+    "id": 417,
+    "deck": "Adjectives 401-450",
+    "en": "universal",
+    "az": "ümumi",
+    "options": [
+      "xəstə",
+      "sərt, bərk, kobud",
+      "ümumi",
+      "kor"
+    ]
+  },
+  {
+    "id": 418,
+    "deck": "Adjectives 401-450",
+    "en": "rusty",
+    "az": "paslı",
+    "options": [
+      "abırsız",
+      "paslı",
+      "hirsli",
+      "şifahi"
+    ]
+  },
+  {
+    "id": 419,
+    "deck": "Adjectives 401-450",
+    "en": "wooden",
+    "az": "taxta, taxtadan",
+    "options": [
+      "olmayan, iştirak etməyən",
+      "pulsuz",
+      "ixtisaslı",
+      "taxta, taxtadan"
+    ]
+  },
+  {
+    "id": 420,
+    "deck": "Adjectives 401-450",
+    "en": "golden",
+    "az": "qızıl",
+    "options": [
+      "rahat",
+      "qızıl",
+      "bacarıqlı",
+      "iri, böyük"
+    ]
+  },
+  {
+    "id": 421,
+    "deck": "Adjectives 401-450",
+    "en": "ready",
+    "az": "hazırlanmış, hazır",
+    "options": [
+      "izdihamlı, basabas",
+      "uyğun aidiyyatı olan",
+      "qarlı",
+      "hazırlanmış, hazır"
+    ]
+  },
+  {
+    "id": 422,
+    "deck": "Adjectives 401-450",
+    "en": "dense",
+    "az": "sıx",
+    "options": [
+      "kor",
+      "ziyansız",
+      "ixtisaslı",
+      "sıx"
+    ]
+  },
+  {
+    "id": 423,
+    "deck": "Adjectives 401-450",
+    "en": "tough",
+    "az": "bərk, sıx",
+    "options": [
+      "müxtəlif, fərqli",
+      "buzlu",
+      "arıq, nazik",
+      "bərk, sıx"
+    ]
+  },
+  {
+    "id": 424,
+    "deck": "Adjectives 401-450",
+    "en": "skilful",
+    "az": "bacarıqlı",
+    "options": [
+      "təsirli",
+      "son",
+      "bacarıqlı",
+      "sadə"
+    ]
+  },
+  {
+    "id": 425,
+    "deck": "Adjectives 401-450",
+    "en": "rocky",
+    "az": "qayalı",
+    "options": [
+      "qayalı",
+      "qalın, yoğun, kök",
+      "müxtəlif, fərqli",
+      "beynəlxalq"
+    ]
+  },
+  {
+    "id": 426,
+    "deck": "Adjectives 401-450",
+    "en": "favourable",
+    "az": "əlverişli",
+    "options": [
+      "ağlasığmaz",
+      "əlverişli",
+      "izdihamlı, basabas",
+      "paxıl"
+    ]
+  },
+  {
+    "id": 427,
+    "deck": "Adjectives 401-450",
+    "en": "changeable",
+    "az": "dəyişkən",
+    "options": [
+      "dəyişkən",
+      "yumoristik",
+      "dinc, sülh şəraitində",
+      "kar"
+    ]
+  },
+  {
+    "id": 428,
+    "deck": "Adjectives 401-450",
+    "en": "unchangeable",
+    "az": "sabit, dəyişməz",
+    "options": [
+      "sirli",
+      "maraqlı",
+      "sabit, dəyişməz",
+      "yeni"
+    ]
+  },
+  {
+    "id": 429,
+    "deck": "Adjectives 401-450",
+    "en": "evergreen",
+    "az": "həmişəyaşıl",
+    "options": [
+      "buludsuz",
+      "subay, tək",
+      "həmişəyaşıl",
+      "əsas"
+    ]
+  },
+  {
+    "id": 430,
+    "deck": "Adjectives 401-450",
+    "en": "painstaking",
+    "az": "zəhmət tələb edən",
+    "options": [
+      "nəzakətli",
+      "korlanmış",
+      "zəhmət tələb edən",
+      "bacarıqlı, çalışqan"
+    ]
+  },
+  {
+    "id": 431,
+    "deck": "Adjectives 401-450",
+    "en": "elder",
+    "az": "ailədə böyük",
+    "options": [
+      "səmimi, mehriban",
+      "ailədə böyük",
+      "qaynadılmış",
+      "təzə, tər"
+    ]
+  },
+  {
+    "id": 432,
+    "deck": "Adjectives 401-450",
+    "en": "mountainous",
+    "az": "dağlıq",
+    "options": [
+      "qüvvətli",
+      "açıq-aydın, aşkar",
+      "sərin",
+      "dağlıq"
+    ]
+  },
+  {
+    "id": 433,
+    "deck": "Adjectives 401-450",
+    "en": "disgusting",
+    "az": "iyrənc",
+    "options": [
+      "iqtisadi",
+      "iyrənc",
+      "doğma",
+      "oxşar"
+    ]
+  },
+  {
+    "id": 434,
+    "deck": "Adjectives 401-450",
+    "en": "harsh",
+    "az": "sərt, nahamar",
+    "options": [
+      "şaxtalı",
+      "eybəcər, kifir",
+      "sərt, nahamar",
+      "ixtisaslı"
+    ]
+  },
+  {
+    "id": 435,
+    "deck": "Adjectives 401-450",
+    "en": "satisfied",
+    "az": "razı",
+    "options": [
+      "nəm, rütubətli",
+      "razı",
+      "turş",
+      "qanunsuz"
+    ]
+  },
+  {
+    "id": 436,
+    "deck": "Adjectives 401-450",
+    "en": "sensible",
+    "az": "həssas",
+    "options": [
+      "kənd təsərrüfatına aid olan",
+      "tarixi",
+      "həssas",
+      "həqiqi"
+    ]
+  },
+  {
+    "id": 437,
+    "deck": "Adjectives 401-450",
+    "en": "poisonous",
+    "az": "zəhərli",
+    "options": [
+      "zəhərli",
+      "sərt",
+      "yorucu",
+      "dairəvi"
+    ]
+  },
+  {
+    "id": 438,
+    "deck": "Adjectives 401-450",
+    "en": "middle-aged",
+    "az": "orta yaşlı",
+    "options": [
+      "orta yaşlı",
+      "evcil",
+      "köməkcit",
+      "daimi"
+    ]
+  },
+  {
+    "id": 439,
+    "deck": "Adjectives 401-450",
+    "en": "old-fashioned",
+    "az": "dəbdən düşmüş",
+    "options": [
+      "dəbdən düşmüş",
+      "qəşəng",
+      "hirsli",
+      "boş, azad, bekar, subay, pulsuz"
+    ]
+  },
+  {
+    "id": 440,
+    "deck": "Adjectives 401-450",
+    "en": "insincere",
+    "az": "qeyri-səmimi",
+    "options": [
+      "qeyri-səmimi",
+      "kənd təsərrüfatına aid olan",
+      "sağlam",
+      "beynəlxalq"
+    ]
+  },
+  {
+    "id": 441,
+    "deck": "Adjectives 401-450",
+    "en": "shocked",
+    "az": "şoka düşmüş",
+    "options": [
+      "kobud, qeyri-səmimi",
+      "şoka düşmüş",
+      "yeməli",
+      "təbii"
+    ]
+  },
+  {
+    "id": 442,
+    "deck": "Adjectives 401-450",
+    "en": "shocking",
+    "az": "şoka salıcı",
+    "options": [
+      "dadlı",
+      "şoka salıcı",
+      "boş, asudə",
+      "sərin"
+    ]
+  },
+  {
+    "id": 443,
+    "deck": "Adjectives 401-450",
+    "en": "married",
+    "az": "evli",
+    "options": [
+      "qarlı",
+      "evli",
+      "təcavüzkar",
+      "qeyri-adi"
+    ]
+  },
+  {
+    "id": 444,
+    "deck": "Adjectives 401-450",
+    "en": "single",
+    "az": "subay, tək",
+    "options": [
+      "ehtiyatlı, diqqətli",
+      "subay, tək",
+      "qəzəbli",
+      "oyaq"
+    ]
+  },
+  {
+    "id": 445,
+    "deck": "Adjectives 401-450",
+    "en": "divorced",
+    "az": "boşanmış",
+    "options": [
+      "boşanmış",
+      "sülhsevər",
+      "yumru, şişman",
+      "əmin, müəyyən"
+    ]
+  },
+  {
+    "id": 446,
+    "deck": "Adjectives 401-450",
+    "en": "chemical",
+    "az": "kimyəvi",
+    "options": [
+      "yumru, şişman",
+      "heyrətəmiz",
+      "uğurlu, şanslı",
+      "kimyəvi"
+    ]
+  },
+  {
+    "id": 447,
+    "deck": "Adjectives 401-450",
+    "en": "familiar",
+    "az": "tanış",
+    "options": [
+      "gəlirli, mənfəətli",
+      "susamış",
+      "tanış",
+      "təbii"
+    ]
+  },
+  {
+    "id": 448,
+    "deck": "Adjectives 401-450",
+    "en": "mutual",
+    "az": "qarşılıqlı",
+    "options": [
+      "köməkcit",
+      "ac",
+      "qarşılıqlı",
+      "cansız"
+    ]
+  },
+  {
+    "id": 449,
+    "deck": "Adjectives 401-450",
+    "en": "profitable",
+    "az": "gəlirli, mənfəətli",
+    "options": [
+      "gəlirli, mənfəətli",
+      "susamış",
+      "qadağan olunmuş",
+      "boş"
+    ]
+  },
+  {
+    "id": 450,
+    "deck": "Adjectives 401-450",
+    "en": "beneficial",
+    "az": "faydalı",
+    "options": [
+      "tənbəl, avara",
+      "yun, yundan hazırlanmış",
+      "enli",
+      "faydalı"
+    ]
+  },
+  {
+    "id": 451,
+    "deck": "Adjectives 451-500",
+    "en": "slippery",
+    "az": "sürüşkən",
+    "options": [
+      "sevimli",
+      "müvəffəqiyyətli",
+      "sürüşkən",
+      "depresiyaya düşmüş"
+    ]
+  },
+  {
+    "id": 452,
+    "deck": "Adjectives 451-500",
+    "en": "remarkable",
+    "az": "cəlbedici",
+    "options": [
+      "qarşılıqlı",
+      "məmnun",
+      "dahi",
+      "cəlbedici"
+    ]
+  },
+  {
+    "id": 453,
+    "deck": "Adjectives 451-500",
+    "en": "woolen",
+    "az": "yun, yundan hazırlanmış",
+    "options": [
+      "açıq-aydın, aşkar",
+      "yun, yundan hazırlanmış",
+      "asan",
+      "şad, şən"
+    ]
+  },
+  {
+    "id": 454,
+    "deck": "Adjectives 451-500",
+    "en": "conscious",
+    "az": "şüurlu, dərrakəli",
+    "options": [
+      "şüurlu, dərrakəli",
+      "sarışın, vicdanlı",
+      "səs-küylü",
+      "taxta, taxtadan"
+    ]
+  },
+  {
+    "id": 455,
+    "deck": "Adjectives 451-500",
+    "en": "glorious",
+    "az": "şanlı",
+    "options": [
+      "şanlı",
+      "fərdi",
+      "təhlükəsiz",
+      "müsbət"
+    ]
+  },
+  {
+    "id": 456,
+    "deck": "Adjectives 451-500",
+    "en": "marvelous",
+    "az": "möhtəşəm",
+    "options": [
+      "ailədə böyük",
+      "təhsillə bağlı",
+      "möhtəşəm",
+      "üzgün"
+    ]
+  },
+  {
+    "id": 457,
+    "deck": "Adjectives 451-500",
+    "en": "fairy",
+    "az": "sehirli",
+    "options": [
+      "tanınmış",
+      "etibarlı",
+      "sərt, bərk",
+      "sehirli"
+    ]
+  },
+  {
+    "id": 458,
+    "deck": "Adjectives 451-500",
+    "en": "bare",
+    "az": "çılpaq, yalın",
+    "options": [
+      "içməli",
+      "çılpaq, yalın",
+      "acgöz",
+      "çətin, ağır"
+    ]
+  },
+  {
+    "id": 459,
+    "deck": "Adjectives 451-500",
+    "en": "naked",
+    "az": "çılpaq, yalın",
+    "options": [
+      "çalışqan",
+      "gərgin, əsəbi",
+      "şən",
+      "çılpaq, yalın"
+    ]
+  },
+  {
+    "id": 460,
+    "deck": "Adjectives 451-500",
+    "en": "religious",
+    "az": "dini",
+    "options": [
+      "ümidsiz",
+      "sarışın, vicdanlı",
+      "dini",
+      "düşüncəli, fikirli"
+    ]
+  },
+  {
+    "id": 461,
+    "deck": "Adjectives 451-500",
+    "en": "rare",
+    "az": "nadir",
+    "options": [
+      "pis",
+      "nadir",
+      "evcil",
+      "yaraşıqlı"
+    ]
+  },
+  {
+    "id": 462,
+    "deck": "Adjectives 451-500",
+    "en": "central",
+    "az": "mərkəzi",
+    "options": [
+      "erkən",
+      "nəm, rütubətli",
+      "mərkəzi",
+      "tənbəl"
+    ]
+  },
+  {
+    "id": 463,
+    "deck": "Adjectives 451-500",
+    "en": "hungry",
+    "az": "ac",
+    "options": [
+      "böyük",
+      "ac",
+      "rahat",
+      "müxtəlif, fərqli"
+    ]
+  },
+  {
+    "id": 464,
+    "deck": "Adjectives 451-500",
+    "en": "rough",
+    "az": "sərt, bərk, kobud",
+    "options": [
+      "sərt, bərk, kobud",
+      "qara dərili",
+      "müasir",
+      "rahatsız, dincliyi olmayan"
+    ]
+  },
+  {
+    "id": 465,
+    "deck": "Adjectives 451-500",
+    "en": "unable",
+    "az": "bacarıqsız",
+    "options": [
+      "bacarıqsız",
+      "söhbətcil",
+      "ədalətsiz",
+      "təlatümlü"
+    ]
+  },
+  {
+    "id": 466,
+    "deck": "Adjectives 451-500",
+    "en": "vacant",
+    "az": "boş, vakant",
+    "options": [
+      "canlı, diri",
+      "dəqiq",
+      "evcil",
+      "boş, vakant"
+    ]
+  },
+  {
+    "id": 467,
+    "deck": "Adjectives 451-500",
+    "en": "thirsty",
+    "az": "susamış",
+    "options": [
+      "susamış",
+      "əcnəbi",
+      "duzlu",
+      "qanuni"
+    ]
+  },
+  {
+    "id": 468,
+    "deck": "Adjectives 451-500",
+    "en": "vigorous",
+    "az": "güclü",
+    "options": [
+      "güclü",
+      "enlikürək",
+      "təmiz",
+      "keçmiş, sabiq"
+    ]
+  },
+  {
+    "id": 469,
+    "deck": "Adjectives 451-500",
+    "en": "violent",
+    "az": "zorakı, amansız",
+    "options": [
+      "zorakı, amansız",
+      "şirin",
+      "qorxaq",
+      "məsuliyyətsiz"
+    ]
+  },
+  {
+    "id": 470,
+    "deck": "Adjectives 451-500",
+    "en": "special",
+    "az": "xüsusi",
+    "options": [
+      "sabit, dəyişməz",
+      "gözlənilməz",
+      "kor",
+      "xüsusi"
+    ]
+  },
+  {
+    "id": 471,
+    "deck": "Adjectives 451-500",
+    "en": "sudden",
+    "az": "qəfil, ani",
+    "options": [
+      "boş",
+      "əqli",
+      "ölü",
+      "qəfil, ani"
+    ]
+  },
+  {
+    "id": 472,
+    "deck": "Adjectives 451-500",
+    "en": "tedious",
+    "az": "yorucu",
+    "options": [
+      "subay, tək",
+      "yorucu",
+      "ağlasığmaz",
+      "çirkli"
+    ]
+  },
+  {
+    "id": 473,
+    "deck": "Adjectives 451-500",
+    "en": "rigorous",
+    "az": "ciddi",
+    "options": [
+      "ciddi",
+      "köməkcit",
+      "qaydasız",
+      "dəbli"
+    ]
+  },
+  {
+    "id": 474,
+    "deck": "Adjectives 451-500",
+    "en": "portable",
+    "az": "daşına bilən",
+    "options": [
+      "məşğul",
+      "həftəlik",
+      "daşına bilən",
+      "nəzakətli"
+    ]
+  },
+  {
+    "id": 475,
+    "deck": "Adjectives 451-500",
+    "en": "raw",
+    "az": "çiy",
+    "options": [
+      "çiy",
+      "passiv",
+      "iri, böyük",
+      "eqoist"
+    ]
+  },
+  {
+    "id": 476,
+    "deck": "Adjectives 451-500",
+    "en": "tender",
+    "az": "zərif, yaxşı, yumşaq bişmiş",
+    "options": [
+      "bağlı",
+      "zərif, yaxşı, yumşaq bişmiş",
+      "çətin, ağır",
+      "palçıqlı"
+    ]
+  },
+  {
+    "id": 477,
+    "deck": "Adjectives 451-500",
+    "en": "logical",
+    "az": "məntiqi",
+    "options": [
+      "məntiqi",
+      "dərin",
+      "sürətli, cəld",
+      "qısa, alçaq"
+    ]
+  },
+  {
+    "id": 478,
+    "deck": "Adjectives 451-500",
+    "en": "ignorant",
+    "az": "cahil",
+    "options": [
+      "maraqlı",
+      "əvvəlki",
+      "ixtisaslı",
+      "cahil"
+    ]
+  },
+  {
+    "id": 479,
+    "deck": "Adjectives 451-500",
+    "en": "jealous",
+    "az": "qısqanc",
+    "options": [
+      "sadiq, vəfalı",
+      "yumşaq",
+      "qısqanc",
+      "bağlı"
+    ]
+  },
+  {
+    "id": 480,
+    "deck": "Adjectives 451-500",
+    "en": "forbidden",
+    "az": "qadağan olunmuş",
+    "options": [
+      "qadağan olunmuş",
+      "çirklənmiş",
+      "əsas",
+      "ikidilli"
+    ]
+  },
+  {
+    "id": 481,
+    "deck": "Adjectives 451-500",
+    "en": "furious",
+    "az": "qəzəbli",
+    "options": [
+      "nəzakətli",
+      "sərt, nahamar",
+      "müasir",
+      "qəzəbli"
+    ]
+  },
+  {
+    "id": 482,
+    "deck": "Adjectives 451-500",
+    "en": "extraordinary",
+    "az": "qeyri - adi",
+    "options": [
+      "şifahi",
+      "köməkcit",
+      "qonaqpərvər",
+      "qeyri - adi"
+    ]
+  },
+  {
+    "id": 483,
+    "deck": "Adjectives 451-500",
+    "en": "fashionable",
+    "az": "dəbli",
+    "options": [
+      "sayıla bilən",
+      "dəbli",
+      "hiyləgər",
+      "işsiz"
+    ]
+  },
+  {
+    "id": 484,
+    "deck": "Adjectives 451-500",
+    "en": "chargeable",
+    "az": "yüklənə bilən",
+    "options": [
+      "yüklənə bilən",
+      "axmaq",
+      "korlanmış",
+      "layiqli, dəyərli"
+    ]
+  },
+  {
+    "id": 485,
+    "deck": "Adjectives 451-500",
+    "en": "closed",
+    "az": "bağlı",
+    "options": [
+      "maraqlı",
+      "qorxaq",
+      "bağlı",
+      "küləkli"
+    ]
+  },
+  {
+    "id": 486,
+    "deck": "Adjectives 451-500",
+    "en": "absolute",
+    "az": "tam",
+    "options": [
+      "qəribə",
+      "mədəni",
+      "qayalı",
+      "tam"
+    ]
+  },
+  {
+    "id": 487,
+    "deck": "Adjectives 451-500",
+    "en": "bald",
+    "az": "keçəl",
+    "options": [
+      "iti, kəskin",
+      "yuxusuz",
+      "keçəl",
+      "qara dərili"
+    ]
+  },
+  {
+    "id": 488,
+    "deck": "Adjectives 451-500",
+    "en": "bilingual",
+    "az": "ikidilli",
+    "options": [
+      "inkişaf etmiş",
+      "ikidilli",
+      "zərif, yaxşı, yumşaq bişmiş",
+      "təcrübəsiz"
+    ]
+  },
+  {
+    "id": 489,
+    "deck": "Adjectives 451-500",
+    "en": "appreciative",
+    "az": "minnətdar",
+    "options": [
+      "minnətdar",
+      "ictimai",
+      "solğun",
+      "qısa, alçaq"
+    ]
+  },
+  {
+    "id": 490,
+    "deck": "Adjectives 451-500",
+    "en": "acheless",
+    "az": "ağrısız",
+    "options": [
+      "yorğun",
+      "ağrısız",
+      "faydalı",
+      "qanunsuz"
+    ]
+  },
+  {
+    "id": 491,
+    "deck": "Adjectives 451-500",
+    "en": "annoyed",
+    "az": "narahat",
+    "options": [
+      "fantastik",
+      "narahat",
+      "sağlam",
+      "qəmgin"
+    ]
+  },
+  {
+    "id": 492,
+    "deck": "Adjectives 451-500",
+    "en": "fancy",
+    "az": "bəzəkli",
+    "options": [
+      "müasir",
+      "bəzəkli",
+      "mavi gözlü",
+      "adi"
+    ]
+  },
+  {
+    "id": 493,
+    "deck": "Adjectives 451-500",
+    "en": "smart",
+    "az": "ağıllı",
+    "options": [
+      "qidalı",
+      "ağıllı",
+      "rəngarəng",
+      "bərabər"
+    ]
+  },
+  {
+    "id": 494,
+    "deck": "Adjectives 451-500",
+    "en": "vast",
+    "az": "böyük, geniş",
+    "options": [
+      "böyük, geniş",
+      "kar",
+      "əqli",
+      "çirklənmiş"
+    ]
+  },
+  {
+    "id": 495,
+    "deck": "Adjectives 451-500",
+    "en": "relieved",
+    "az": "azad olunmuş",
+    "options": [
+      "işsiz",
+      "azad olunmuş",
+      "cıırıq, cırılmış",
+      "mənfi"
+    ]
+  },
+  {
+    "id": 496,
+    "deck": "Adjectives 451-500",
+    "en": "clumsy",
+    "az": "bacarıqsız",
+    "options": [
+      "fərdi",
+      "boş",
+      "bacarıqsız",
+      "qəddar, kobud"
+    ]
+  },
+  {
+    "id": 497,
+    "deck": "Adjectives 451-500",
+    "en": "embarrassed",
+    "az": "utanmış",
+    "options": [
+      "məşğul",
+      "dairəvi",
+      "utanmış",
+      "qaynadılmış"
+    ]
+  },
+  {
+    "id": 498,
+    "deck": "Adjectives 451-500",
+    "en": "chubby",
+    "az": "yumru, şişman",
+    "options": [
+      "səliqəli",
+      "səlis",
+      "yumru, şişman",
+      "küt"
+    ]
+  },
+  {
+    "id": 499,
+    "deck": "Adjectives 451-500",
+    "en": "round",
+    "az": "dairəvi",
+    "options": [
+      "dairəvi",
+      "cansıxıcı, kədərli",
+      "etibarsız",
+      "qəribə"
+    ]
+  },
+  {
+    "id": 500,
+    "deck": "Adjectives 451-500",
+    "en": "hollow",
+    "az": "batıq, içiboş",
+    "options": [
+      "axmaq",
+      "uca, ucaboy",
+      "nəhəng, böyük",
+      "batıq, içiboş"
+    ]
+  },
+  {
+    "id": 501,
+    "deck": "Adjectives 501-541",
+    "en": "flat",
+    "az": "yastı",
+    "options": [
+      "təvazökar",
+      "zövqlü",
+      "yastı",
+      "söhbətcil"
+    ]
+  },
+  {
+    "id": 502,
+    "deck": "Adjectives 501-541",
+    "en": "immense",
+    "az": "ucsuz-bucaqsız",
+    "options": [
+      "yaxşı balanslaşdırılmış",
+      "olmayan, iştirak etməyən",
+      "qara dərili",
+      "ucsuz-bucaqsız"
+    ]
+  },
+  {
+    "id": 503,
+    "deck": "Adjectives 501-541",
+    "en": "brief",
+    "az": "qısa, müxtəsər",
+    "options": [
+      "təzə, tər",
+      "utanmış",
+      "qısa, müxtəsər",
+      "həmişəyaşıl"
+    ]
+  },
+  {
+    "id": 504,
+    "deck": "Adjectives 501-541",
+    "en": "greasy",
+    "az": "yağlı",
+    "options": [
+      "uzaq",
+      "nəm, yaş",
+      "yağlı",
+      "nəm, rütubətli"
+    ]
+  },
+  {
+    "id": 505,
+    "deck": "Adjectives 501-541",
+    "en": "yummy",
+    "az": "dadlı",
+    "options": [
+      "adi",
+      "dadlı",
+      "iri, enli",
+      "dəhşətli"
+    ]
+  },
+  {
+    "id": 506,
+    "deck": "Adjectives 501-541",
+    "en": "icy",
+    "az": "buzlu",
+    "options": [
+      "cəsarətli",
+      "buzlu",
+      "ucsuz-bucaqsız",
+      "ac"
+    ]
+  },
+  {
+    "id": 507,
+    "deck": "Adjectives 501-541",
+    "en": "juicy",
+    "az": "şirəli",
+    "options": [
+      "böyük, geniş",
+      "şirəli",
+      "təcili",
+      "müasir"
+    ]
+  },
+  {
+    "id": 508,
+    "deck": "Adjectives 501-541",
+    "en": "nutritious",
+    "az": "qidalı",
+    "options": [
+      "bəzəkli",
+      "sevimli",
+      "ehtiyatlı, diqqətli",
+      "qidalı"
+    ]
+  },
+  {
+    "id": 509,
+    "deck": "Adjectives 501-541",
+    "en": "chilly",
+    "az": "soyuq",
+    "options": [
+      "soyuq",
+      "yanlış",
+      "bağlı",
+      "qayalı"
+    ]
+  },
+  {
+    "id": 510,
+    "deck": "Adjectives 501-541",
+    "en": "curly",
+    "az": "buruq",
+    "options": [
+      "gec",
+      "çiskinli",
+      "şirəli",
+      "buruq"
+    ]
+  },
+  {
+    "id": 511,
+    "deck": "Adjectives 501-541",
+    "en": "abandoned",
+    "az": "tərk edilmiş",
+    "options": [
+      "sıx, bərk",
+      "tərk edilmiş",
+      "vəhşi",
+      "qorxmuş"
+    ]
+  },
+  {
+    "id": 512,
+    "deck": "Adjectives 501-541",
+    "en": "absent",
+    "az": "olmayan, iştirak etməyən",
+    "options": [
+      "beynəlxalq",
+      "əlçatan",
+      "olmayan, iştirak etməyən",
+      "nəhəng, div"
+    ]
+  },
+  {
+    "id": 513,
+    "deck": "Adjectives 501-541",
+    "en": "acceptable",
+    "az": "qəbul edilən",
+    "options": [
+      "əsas",
+      "fəal",
+      "mavi gözlü",
+      "qəbul edilən"
+    ]
+  },
+  {
+    "id": 514,
+    "deck": "Adjectives 501-541",
+    "en": "accessible",
+    "az": "əlçatan",
+    "options": [
+      "düşüncəli, fikirli",
+      "sərt, bərk, kobud",
+      "əlçatan",
+      "turş"
+    ]
+  },
+  {
+    "id": 515,
+    "deck": "Adjectives 501-541",
+    "en": "available",
+    "az": "mövcud, əlçatan",
+    "options": [
+      "qədim, antik",
+      "qeyri-müəyyən",
+      "gec",
+      "mövcud, əlçatan"
+    ]
+  },
+  {
+    "id": 516,
+    "deck": "Adjectives 501-541",
+    "en": "united",
+    "az": "birləşmiş",
+    "options": [
+      "uzun",
+      "birləşmiş",
+      "ibtidai",
+      "isti, ilıq"
+    ]
+  },
+  {
+    "id": 517,
+    "deck": "Adjectives 501-541",
+    "en": "mental",
+    "az": "əqli",
+    "options": [
+      "sadiq, vəfalı",
+      "batıq, içiboş",
+      "əqli",
+      "nəzakətsiz"
+    ]
+  },
+  {
+    "id": 518,
+    "deck": "Adjectives 501-541",
+    "en": "financial",
+    "az": "maliyyəyə aid",
+    "options": [
+      "maliyyəyə aid",
+      "qəbul edilən",
+      "son",
+      "ağır"
+    ]
+  },
+  {
+    "id": 519,
+    "deck": "Adjectives 501-541",
+    "en": "traditional",
+    "az": "ənənəvi",
+    "options": [
+      "ənənəvi",
+      "sarışın, vicdanlı",
+      "təsirli",
+      "mülayim"
+    ]
+  },
+  {
+    "id": 520,
+    "deck": "Adjectives 501-541",
+    "en": "significant",
+    "az": "önəmli",
+    "options": [
+      "yağlı",
+      "önəmli",
+      "dahi",
+      "cansıxıcı, kədərli"
+    ]
+  },
+  {
+    "id": 521,
+    "deck": "Adjectives 501-541",
+    "en": "cute",
+    "az": "sevimli, şirin",
+    "options": [
+      "yaralı",
+      "ciddi",
+      "sevimli, şirin",
+      "tarixi"
+    ]
+  },
+  {
+    "id": 522,
+    "deck": "Adjectives 501-541",
+    "en": "educational",
+    "az": "təhsillə bağlı",
+    "options": [
+      "hirsli",
+      "şoka düşmüş",
+      "qalın, yoğun, kök",
+      "təhsillə bağlı"
+    ]
+  },
+  {
+    "id": 523,
+    "deck": "Adjectives 501-541",
+    "en": "relevant",
+    "az": "uyğun aidiyyatı olan",
+    "options": [
+      "xırda, balaca",
+      "uyğun aidiyyatı olan",
+      "geniş",
+      "təmiz, səliqəli"
+    ]
+  },
+  {
+    "id": 524,
+    "deck": "Adjectives 501-541",
+    "en": "numerous",
+    "az": "çox",
+    "options": [
+      "ziyansız",
+      "görkəmli",
+      "çiy",
+      "çox"
+    ]
+  },
+  {
+    "id": 525,
+    "deck": "Adjectives 501-541",
+    "en": "obvious",
+    "az": "açıq-aydın, aşkar",
+    "options": [
+      "açıq-aydın, aşkar",
+      "canlı, diri",
+      "müqəddəs",
+      "qəfil, ani"
+    ]
+  },
+  {
+    "id": 526,
+    "deck": "Adjectives 501-541",
+    "en": "former",
+    "az": "keçmiş, sabiq",
+    "options": [
+      "keçmiş, sabiq",
+      "eleqant",
+      "deyingən",
+      "həyəcanlı"
+    ]
+  },
+  {
+    "id": 527,
+    "deck": "Adjectives 501-541",
+    "en": "visible",
+    "az": "görünən",
+    "options": [
+      "qonaqpərvər",
+      "məsuliyyətsiz",
+      "görünən",
+      "fərdi"
+    ]
+  },
+  {
+    "id": 528,
+    "deck": "Adjectives 501-541",
+    "en": "comprehensive",
+    "az": "hərtərəfli",
+    "options": [
+      "parlaq, möhtəşəm",
+      "məsləhətli",
+      "mənfi",
+      "hərtərəfli"
+    ]
+  },
+  {
+    "id": 529,
+    "deck": "Adjectives 501-541",
+    "en": "confident",
+    "az": "arxayın, inamlı",
+    "options": [
+      "qəddar, kobud",
+      "doğru, düzgün",
+      "dağlıq",
+      "arxayın, inamlı"
+    ]
+  },
+  {
+    "id": 530,
+    "deck": "Adjectives 501-541",
+    "en": "decent",
+    "az": "layiqli, dəyərli",
+    "options": [
+      "layiqli, dəyərli",
+      "qumlu",
+      "qısqanc",
+      "üzüyola, asan yola gedən"
+    ]
+  },
+  {
+    "id": 531,
+    "deck": "Adjectives 501-541",
+    "en": "suspicious",
+    "az": "şübhəli",
+    "options": [
+      "nadir",
+      "düşüncəli, fikirli",
+      "dəbli",
+      "şübhəli"
+    ]
+  },
+  {
+    "id": 532,
+    "deck": "Adjectives 501-541",
+    "en": "current",
+    "az": "cari, hazırkı",
+    "options": [
+      "daimi",
+      "cari, hazırkı",
+      "sıx",
+      "kobud, qeyri-səmimi"
+    ]
+  },
+  {
+    "id": 533,
+    "deck": "Adjectives 501-541",
+    "en": "individual",
+    "az": "fərdi",
+    "options": [
+      "cansız",
+      "sınıq, qırıq",
+      "zəhərli",
+      "fərdi"
+    ]
+  },
+  {
+    "id": 534,
+    "deck": "Adjectives 501-541",
+    "en": "primary",
+    "az": "ibtidai",
+    "options": [
+      "etibarsız",
+      "azad olunmuş",
+      "ibtidai",
+      "tənbəl"
+    ]
+  },
+  {
+    "id": 535,
+    "deck": "Adjectives 501-541",
+    "en": "unique",
+    "az": "nadir",
+    "options": [
+      "acı",
+      "əmin",
+      "doğma",
+      "nadir"
+    ]
+  },
+  {
+    "id": 536,
+    "deck": "Adjectives 501-541",
+    "en": "equal",
+    "az": "bərabər",
+    "options": [
+      "son",
+      "gündəlik",
+      "qəmgin",
+      "bərabər"
+    ]
+  },
+  {
+    "id": 537,
+    "deck": "Adjectives 501-541",
+    "en": "firm",
+    "az": "sərt, bərk",
+    "options": [
+      "arıq, incə",
+      "depresiyaya düşmüş",
+      "sərt, bərk",
+      "uğurlu, şanslı"
+    ]
+  },
+  {
+    "id": 538,
+    "deck": "Adjectives 501-541",
+    "en": "solid",
+    "az": "bərk",
+    "options": [
+      "itaətkar",
+      "bərk",
+      "lal",
+      "istedadlı"
+    ]
+  },
+  {
+    "id": 539,
+    "deck": "Adjectives 501-541",
+    "en": "nasty",
+    "az": "pis",
+    "options": [
+      "pis",
+      "buludsuz",
+      "ucsuz-bucaqsız",
+      "olmayan, iştirak etməyən"
+    ]
+  },
+  {
+    "id": 540,
+    "deck": "Adjectives 501-541",
+    "en": "neat",
+    "az": "təmiz, səliqəli",
+    "options": [
+      "çirkli",
+      "önəmli, vacib",
+      "təmiz, səliqəli",
+      "gündəlik"
+    ]
+  },
+  {
+    "id": 541,
+    "deck": "Adjectives 501-541",
+    "en": "temporary",
+    "az": "müvəqqəti",
+    "options": [
+      "məsuliyyətsiz",
+      "bacarıqlı, çalışqan",
+      "eleqant",
+      "müvəqqəti"
+    ]
   }
 ]

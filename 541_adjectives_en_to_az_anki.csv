@@ -1,0 +1,542 @@
+﻿Azerbaijani,Correct,Wrong1,Wrong2,Wrong3,Wrong4,Wrong5,Deck
+long,uzun,bəzəkli,dəbdən düşmüş,"boş, vakant",müqayisəli,sülhsevər,Adjective::Adjective 1-50
+tall,"uca, ucaboy",görkəmli,həqiqi,əla,istedadlı,oxşar,Adjective::Adjective 1-50
+big,böyük,dəyərli,dəyişkən,"zorakı, amansız",ucsuz-bucaqsız,narazı,Adjective::Adjective 1-50
+wide,"iri, enli",sevincli,mənfi,ölü,tozlu,buludsuz,Adjective::Adjective 1-50
+low,"alçaq, aşağı",dumanlı,maliyyəyə aid,vicdanlı,çiy,ictimai,Adjective::Adjective 1-50
+beautiful,"qəşəng, gözəl",sərin,yaralı,"tənha, yalnız",müvəqqəti,rahat,Adjective::Adjective 1-50
+nice,gözəl,parlaq,"dinc, sülh şəraitində",eleqant,boşanmış,qonaqpərvər,Adjective::Adjective 1-50
+pretty,qəşəng,"gərgin, əsəbi",çirklənmiş,"zərif, yaxşı, yumşaq bişmiş",lovğa,ziyansız,Adjective::Adjective 1-50
+naughty,dəcəl,"tünd, qara","isti, ilıq",zəhmət tələb edən,rəngarəng,qəşəng,Adjective::Adjective 1-50
+thin,"arıq, nazik",quraq,yumoristik,həmişəyaşıl,turş,görkəmli,Adjective::Adjective 1-50
+thick,"qalın, yoğun, kök",yumşaq,çox,"zərif, yaxşı, yumşaq bişmiş","yumru, şişman",qızardılmış,Adjective::Adjective 1-50
+funny,"gülməli, məzəli",lovğa,"alçaq, aşağı",boşanmış,heyrətəmiz,yanlış,Adjective::Adjective 1-50
+rude,kobud,"pis, bərbad",qüvvətli,realistik,məmnun,ictimai,Adjective::Adjective 1-50
+intelligent,dərrakəli,"incə, zərif, arıq",küt,dözülməz,sehirli,"baha, əziz",Adjective::Adjective 1-50
+lazy,tənbəl,təcrübəsiz,"isti, ilıq","boş, azad, bekar, subay, pulsuz",dahi,soyuq,Adjective::Adjective 1-50
+idle,"tənbəl, avara",yastı,səlis,"nəhəng, div",utancaq,qayalı,Adjective::Adjective 1-50
+impolite,nəzakətsiz,utanmış,məmnun,qeyri-müəyyən,küt,qızıl,Adjective::Adjective 1-50
+polite,nəzakətli,"sıx, bərk",qanuni,gözəl,rəsmi,müqəddəs,Adjective::Adjective 1-50
+perfect,"əla, gözəl",milli,əcnəbi,sadə,tərk edilmiş,şən,Adjective::Adjective 1-50
+successful,müvəffəqiyyətli,görkəmli,"zərif, yaxşı, yumşaq bişmiş",kar,işsiz,sirli,Adjective::Adjective 1-50
+selfish,eqoist,iqtisadi,dəqiq,inandırıcı,"kök, şişman",məyus olmuş,Adjective::Adjective 1-50
+unfriendly,"kobud, qeyri-səmimi",həssas,qara dərili,səmimi,"rahatsız, dincliyi olmayan",sadə,Adjective::Adjective 1-50
+friendly,"səmimi, mehriban",çalışqan,isti,passiv,"önəmli, vacib",ailədə böyük,Adjective::Adjective 1-50
+short,"qısa, alçaq",nəzakətli,şifahi,"nəhəng, böyük",sehirli,yağlı,Adjective::Adjective 1-50
+fat,"kök, şişman","qədim, köhnə, yaşlı",mavi gözlü,davamedici,müsbət,çirkli,Adjective::Adjective 1-50
+attractive,cəlbedici,ağıllı,yaxşı təhsilli,məşğul,təhlükəsiz,təcrübəsiz,Adjective::Adjective 1-50
+charming,cəlbedici,"önəmli, vacib",minnətdar,gözlənilməz,məsuliyyətsiz,dəyişkən,Adjective::Adjective 1-50
+lovely,sevimli,bağlı,"nəhəng, div",lovğa,əla,təəccüblənmiş,Adjective::Adjective 1-50
+blue-eyed,mavi gözlü,qorxulu,əcnəbi,evsiz,uzaq,acgöz,Adjective::Adjective 1-50
+stout,"kök, şişman",ziyansız,bağlı,azad olunmuş,lal,önəmli,Adjective::Adjective 1-50
+plump,"kök, şişman",yaxşı təhsilli,qəmgin,şoka salıcı,oyaq,nəzakətsiz,Adjective::Adjective 1-50
+wise,"müdrik, ağıllı","iri, enli",yaxın,fantastik,yumoristik,sağlam,Adjective::Adjective 1-50
+fair,"sarışın, vicdanlı",görünən,"taxta, taxtadan","əsas, başlıca","parlaq, möhtəşəm",faydasız,Adjective::Adjective 1-50
+good-looking,yaraşıqlı,tərk edilmiş,qidalı,dondurucu,müsbət,"keçmiş, sabiq",Adjective::Adjective 1-50
+handsome,yaraşıqlı (kişi),sərin,məşhur,unudulmaz,"sınıq, qırıq",ziyansız,Adjective::Adjective 1-50
+diligent,çalışqan,məşhur,"sürətli, cəld",susamış,yanlış,fəal,Adjective::Adjective 1-50
+hard-working,çalışqan,ailədə böyük,"haqlı, sağ",dəyərli,mülayim,realistik,Adjective::Adjective 1-50
+capable,bacarıqlı,palçıqlı,çiskinli,"rahat, uyğun",dəhşətli,ünsiyyətcil,Adjective::Adjective 1-50
+careful,"ehtiyatlı, diqqətli","açıq-aydın, aşkar",ədalətsiz,maraqlı,əyləncəli,"rahatsız, dincliyi olmayan",Adjective::Adjective 1-50
+careless,qayğısız,qeyri-adi,dahi,qızardılmış,sıx,qeyri-səmimi,Adjective::Adjective 1-50
+attentive,diqqətli,möhtəşəm,təəccüblənmiş,abırsız,tufanlı,məşhur,Adjective::Adjective 1-50
+inattentive,diqqətsiz,dairəvi,kor,"tünd, qara",sevimli,"sərt, nahamar",Adjective::Adjective 1-50
+educated,təhsilli,maliyyəyə aid,məşğul,yaxşı balanslaşdırılmış,evsiz,dərrakəli,Adjective::Adjective 1-50
+talented,istedadlı,dar,yerli,əqli,birləşmiş,güclü,Adjective::Adjective 1-50
+inexperienced,təcrübəsiz,hirsli,təhsillə bağlı,ac,diqqətli,daimi,Adjective::Adjective 1-50
+experienced,təcrübəli,buludsuz,narahat,"şəxsi, özəl",hərtərəfli,təhsillə bağlı,Adjective::Adjective 1-50
+qualified,ixtisaslı,dözülməz,pis,qəribə,inkişaf etmiş,"sərt, bərk",Adjective::Adjective 1-50
+famous,məşhur,sadiq,həftəlik,münasib,küt,geniş,Adjective::Adjective 1-50
+popular,məşhur,bacarıqlı,qorxusuz,qidalı,gündəlik,"cari, hazırkı",Adjective::Adjective 1-50
+nervous,"gərgin, əsəbi",ictimai,həyəcanlı,narazı,ciddi,sürüşkən,Adjective::Adjective 1-50
+calm,sakit,"olmayan, iştirak etməyən",yaxşı təhsilli,şirin,bivəfa,təbii,Adjective::Adjective 51-100
+proud,qürurlu,qanunsuz,uzun,qara dərili,dəcəl,dadsız,Adjective::Adjective 51-100
+dry,quru,ikidilli,"uca, ucaboy","müdrik, ağıllı",həssas,passiv,Adjective::Adjective 51-100
+arid,quraq,"alçaq, aşağı",qəribə,çətin,mərkəzi,təhsilli,Adjective::Adjective 51-100
+wet,"nəm, yaş","düz, birbaşa",qədim,daşına bilən,"əmin, müəyyən",tərk edilmiş,Adjective::Adjective 51-100
+humid,"nəm, rütubətli","canlı, diri",nəzakətli,qaynadılmış,"zərif, yaxşı, yumşaq bişmiş",alicənab,Adjective::Adjective 51-100
+damp,"nəm, rütubətli","zorakı, amansız",kimyəvi,yaraşıqlı,"zərif, incə",qeyri-müəyyən,Adjective::Adjective 51-100
+dirty,çirkli,təhlükəli,iyrənc,"cavan, gənc",ölü,"cıırıq, cırılmış",Adjective::Adjective 51-100
+hospitable,qonaqpərvər,qorxusuz,dahi,"sıx, bərk",yerli,eyni,Adjective::Adjective 51-100
+torn,"cıırıq, cırılmış",ucsuz-bucaqsız,heyrətəmiz,təbii,"yun, yundan hazırlanmış",sülhsevər,Adjective::Adjective 51-100
+clean,təmiz,turş,maraqsız,dondurucu,"sıx, bərk",rahat,Adjective::Adjective 51-100
+fresh,"təzə, tər",ümidsiz,əmin,"kobud, qeyri-səmimi",sürüşkən,şən,Adjective::Adjective 51-100
+bitter,acı,qadağan olunmuş,yaxşı bişmiş,təsirli,sirli,"iri, enli",Adjective::Adjective 51-100
+sour,turş,yaraşıqlı (kişi),dəhşətli,qəribə,"layiqli, dəyərli",məsləhətli,Adjective::Adjective 51-100
+tasty,dadlı,məmnun,sərin,doğma,"gəlirli, mənfəətli",yaraşıqlı (kişi),Adjective::Adjective 51-100
+delicious,dadlı,yanlış,yuxusuz,"boş, azad, bekar, subay, pulsuz",buruq,rəngarəng,Adjective::Adjective 51-100
+various,"müxtəlif, fərqli",kar,çirkli,quraq,bərk,"parlaq, möhtəşəm",Adjective::Adjective 51-100
+different,müxtəlif,ağır,"təmiz, səliqəli","çətin, ağır","iri, böyük",enlikürək,Adjective::Adjective 51-100
+dishonest,vicdansız,dəyərli,"keçmiş, sabiq",ikidilli,əcnəbi,ciddi,Adjective::Adjective 51-100
+honest,vicdanlı,ac,zəhərli,beynəlxalq,minnətdar,ixtisaslı,Adjective::Adjective 51-100
+legal,qanuni,deyingən,"sərt, bərk",müvəffəqiyyətli,"sıx, bərk","sevimli, şirin",Adjective::Adjective 51-100
+illegal,qanunsuz,yaxşı bişmiş,əyləncəli,"arıq, incə","cari, hazırkı",yeməli,Adjective::Adjective 51-100
+regular,qaydalı,çətin,acgöz,təhlükəsiz,"arıq, incə",lovğa,Adjective::Adjective 51-100
+irregular,qaydasız,təhsilli,keçəl,məşhur,təhsillə bağlı,"cavan, gənc",Adjective::Adjective 51-100
+harmless,ziyansız,yaxşı balanslaşdırılmış,qaydasız,sevincli,korlanmış,rəsmi,Adjective::Adjective 51-100
+heartless,ürəksiz,əlverişli,"əsas, başlıca","tutqun, qaraqabaq",bərabər,əmin,Adjective::Adjective 51-100
+useless,faydasız,qüvvətli,balaca,ciddi,inkişaf etmiş,passiv,Adjective::Adjective 51-100
+painless,ağrısız,"şüurlu, dərrakəli",hiyləgər,"yumru, şişman",sayıla bilən,orta yaşlı,Adjective::Adjective 51-100
+fearless,qorxusuz,sayıla bilən,söhbətcil,evli,ətraf mühitlə bağlı,"subay, tək",Adjective::Adjective 51-100
+thankful,minnətdar,önəmli,nəzakətsiz,xarici,"pis, bərbad",evcil,Adjective::Adjective 51-100
+homeless,evsiz,təvazökar,"subay, tək",məşhur,"üzüyola, asan yola gedən",dairəvi,Adjective::Adjective 51-100
+fruitful,bəhrəli,susamış,"baha, əziz",şübhəli,mərkəzi,ayrı,Adjective::Adjective 51-100
+envious,paxıl,sayıla bilən,narahat,"vacib, lazımi",ixtisaslı,üzgün,Adjective::Adjective 51-100
+grateful,minnətdar,yorucu,cansız,tarixi,maraqlı,əqli,Adjective::Adjective 51-100
+hopeless,ümidsiz,"rahatsız, dincliyi olmayan","varlı, zəngin",ac,"tutqun, qaraqabaq",rəsmi,Adjective::Adjective 51-100
+lifeless,cansız,"saf, pak","sadiq, vəfalı",səliqəsiz,ümidsiz,"tənha, yalnız",Adjective::Adjective 51-100
+helpful,köməkcit,yeməli,diqqətli,dəyişkən,bağlı,"ehtiyatlı, diqqətli",Adjective::Adjective 51-100
+kind-hearted,mehriban,uzun,dini,inkişaf edən,yaxşı bişmiş,çalışqan,Adjective::Adjective 51-100
+truthful,doğrucul,əlçatan,tufanlı,dini,ağıllı,enlikürək,Adjective::Adjective 51-100
+frank,səmimi,qonaqpərvər,"qəşəng, gözəl",nəzakətli,ayrı,"eybəcər, kifir",Adjective::Adjective 51-100
+peace-loving,sülhsevər,müvəqqəti,təhlükəsiz,ləkəli,küləkli,əcnəbi,Adjective::Adjective 51-100
+important,"önəmli, vacib",yerli,ümumi,həftəlik,"cari, hazırkı",daimi,Adjective::Adjective 51-100
+snowy,qarlı,depresiyaya düşmüş,ağrısız,müsbət,dondurucu,məmnun,Adjective::Adjective 51-100
+sunny,günəşli,bəhrəli,dəbli,ağrısız,özəl,siyasi,Adjective::Adjective 51-100
+rainy,yağışlı,şifahi,xoşbəxt,dayaz,sıx,yumşaq,Adjective::Adjective 51-100
+frosty,şaxtalı,paxıl,qətiyyətli,qəşəng,ağıllı,çirklənmiş,Adjective::Adjective 51-100
+stormy,tufanlı,"rahatsız, dincliyi olmayan","isti, ilıq",birləşmiş,qeyri - adi,"çətin, ağır",Adjective::Adjective 51-100
+foggy,dumanlı,"dinc, sülh şəraitində",müvəffəqiyyətli,"qədim, antik","keçmiş, sabiq",narazı,Adjective::Adjective 51-100
+misty,çiskinli,sıx,şirəli,mərkəzi,yaralı,isti,Adjective::Adjective 51-100
+windy,küləkli,"safeh, ağılsız",dayaz,qəribə,cəlbedici,çiçəklənən,Adjective::Adjective 51-100
+cloudless,buludsuz,cahil,təcavüzkar,razı,"eybəcər, kifir",mavi gözlü,Adjective::Adjective 101-150
+bright,parlaq,ənənəvi,paslı,cansız,doğma,"baha, əziz",Adjective::Adjective 101-150
+cheerful,şən,şifahi,inkişaf edən,"eybəcər, kifir",yüklənə bilən,bişməmiş,Adjective::Adjective 101-150
+merry,"şad, şən",yastı,tam,turş,"arxayın, inamlı",məşğul,Adjective::Adjective 101-150
+happy,xoşbəxt,daşına bilən,"maraqsız, cansıxıcı",sürüşkən,dağlıq,əqli,Adjective::Adjective 101-150
+joyful,sevincli,əlçatan,abırsız,şirəli,ümidsiz,dadlı,Adjective::Adjective 101-150
+joyous,şən,ənənəvi,çalışqan,çox,əsas,nəzakətsiz,Adjective::Adjective 101-150
+strong,güclü,cahil,yaraşıqlı,"gəlirli, mənfəətli",müqayisəli,görkəmli,Adjective::Adjective 101-150
+mighty,güclü,təbii,əcnəbi,gündəlik,səmimi,qayğısız,Adjective::Adjective 101-150
+powerful,qüvvətli,gözəl,"batıq, içiboş",cəsarətli,palçıqlı,"alçaq, aşağı",Adjective::Adjective 101-150
+weak,zəif,qəşəng,rəsmi,ziyansız,buzlu,gündəlik,Adjective::Adjective 101-150
+busy,məşğul,enlikürək,erkən,"eybəcər, kifir",şərəfli,vəhşi,Adjective::Adjective 101-150
+noble,alicənab,"qalın, yoğun, kök",ziyansız,faydalı,"hazırlanmış, hazır",acı,Adjective::Adjective 101-150
+greedy,acgöz,əla,ucuz,"incə, zərif, arıq",zəif,xoşbəxt,Adjective::Adjective 101-150
+brave,cəsur,axmaq,qeyri-müəyyən,ziyansız,"çətin, ağır",qayalı,Adjective::Adjective 101-150
+courageous,cəsarətli,ac,birləşmiş,duzlu,evli,qısqanc,Adjective::Adjective 101-150
+serious,ciddi,"iti, kəskin",acgöz,"tutqun, qaraqabaq","zərif, yaxşı, yumşaq bişmiş",xoş,Adjective::Adjective 101-150
+strict,ciddi,istedadlı,"subay, tək",yaraşıqlı (kişi),sıx,ağıllı,Adjective::Adjective 101-150
+shy,utancaq,passiv,cahil,"gərgin, əsəbi",qürurlu,turş,Adjective::Adjective 101-150
+stupid,axmaq,lal,ziyansız,cahil,xoş,"üzüyola, asan yola gedən",Adjective::Adjective 101-150
+silly,axmaq,sobada bişmiş,"eybəcər, kifir",dəyişkən,nəzakətli,lal,Adjective::Adjective 101-150
+foolish,"safeh, ağılsız",kənd təsərrüfatına aid olan,sirli,"şəxsi, özəl","rahat, uyğun",cəld,Adjective::Adjective 101-150
+healthy,sağlam,həftəlik,"arıq, nazik","sürətli, cəld","cavan, gənc",rəsmi,Adjective::Adjective 101-150
+talkative,söhbətcil,zövqlü,kimyəvi,"müdrik, ağıllı",ümumi,"layiqli, dəyərli",Adjective::Adjective 101-150
+tidy,"təmiz, səliqəli",şən,qeyri-müəyyən,faydasız,"xırda, balaca",dəcəl,Adjective::Adjective 101-150
+untidy,səliqəsiz,yuxulu,"cıırıq, cırılmış","gərgin, əsəbi",fərdi,"qəfil, ani",Adjective::Adjective 101-150
+cruel,"qəddar, kobud",şifahi,buzlu,məşğul,küt,qısqanc,Adjective::Adjective 101-150
+wonderful,"əla, gözəl",qorxudulmuş,əvvəlki,diqqətli,uzaq,qaydalı,Adjective::Adjective 101-150
+fine,"qəşəng, gözəl","müdrik, ağıllı","boş, vakant",ağır,son,çirklənmiş,Adjective::Adjective 101-150
+awful,"pis, bərbad",ləkəli,"kasıb, yoxsul",qeyri - adi,realistik,korlanmış,Adjective::Adjective 101-150
+terrible,dəhşətli,dadlı,işsiz,geniş,"arıq, nazik","böyük, geniş",Adjective::Adjective 101-150
+splendid,"parlaq, möhtəşəm",ixtisaslı,"kasıb, yoxsul","qəddar, kobud",həssas,həmişəyaşıl,Adjective::Adjective 101-150
+broad-shouldered,enlikürək,"bacarıqlı, çalışqan",münasib,"uğurlu, şanslı","zərif, yaxşı, yumşaq bişmiş","təzə, tər",Adjective::Adjective 101-150
+right,"haqlı, sağ",yaraşıqlı,utancaq,tənbəl,"böyük, geniş",eleqant,Adjective::Adjective 101-150
+correct,"doğru, düzgün",ac,kənd təsərrüfatına aid olan,qızıl,"sınıq, qırıq",müqayisəli,Adjective::Adjective 101-150
+wrong,yanlış,"boş, azad, bekar, subay, pulsuz",ənənəvi,cəld,müvəffəqiyyətli,ictimai,Adjective::Adjective 101-150
+pleasant,xoş,təhsilli,yüklənə bilən,"safeh, ağılsız",qaydasız,yaxşı təhsilli,Adjective::Adjective 101-150
+blind,kor,yağışlı,küləkli,"keçmiş, sabiq","sınıq, qırıq",tozlu,Adjective::Adjective 101-150
+deaf,kar,buruq,əla,"şəxsi, özəl","qısa, alçaq",maraqlı,Adjective::Adjective 101-150
+dumb,lal,"qalın, yoğun, kök","incə, zərif, arıq",şirəli,"qədim, antik","nəhəng, div",Adjective::Adjective 101-150
+absent-minded,huşsuz,"canlı, diri",iyrənc,"sabit, dəyişməz",cəld,eleqant,Adjective::Adjective 101-150
+salty,duzlu,"pis, bərbad",mülayim,"cari, hazırkı","gülməli, məzəli",təcrübəsiz,Adjective::Adjective 101-150
+sleepy,yuxulu,əyləncəli,faydalı,canı sıxılmış,tam,lovğa,Adjective::Adjective 101-150
+sleepless,yuxusuz,ayrı,"tənha, yalnız",itaətkar,"iti, kəskin",yaralı,Adjective::Adjective 101-150
+peaceful,"dinc, sülh şəraitində","sınıq, qırıq",evsiz,hörmətli,"subay, tək",tarixi,Adjective::Adjective 101-150
+quiet,sakit,"sərt, bərk",çalışqan,qəmgin,yaxın,"tənbəl, avara",Adjective::Adjective 101-150
+straight,"düz, birbaşa","boş, azad, bekar, subay, pulsuz","sabit, dəyişməz","cıırıq, cırılmış",çalışqan,"arxayın, inamlı",Adjective::Adjective 101-150
+direct (ly),"düz, birbaşa",önəmli,"canlı, diri","qalın, yoğun, kök",hərtərəfli,çirkli,Adjective::Adjective 101-150
+quick,cəld,dərrakəli,depresiyaya düşmüş,"qəddar, kobud",məsuliyyətli,"zorakı, amansız",Adjective::Adjective 101-150
+lonely,"tənha, yalnız","pis, bərbad","qalın, yoğun, kök",yumşaq,sarışın,razı,Adjective::Adjective 101-150
+resolute,qətiyyətli,acgöz,məsuliyyətsiz,sıx,əsas,yaxşı balanslaşdırılmış,Adjective::Adjective 151-200
+obedient,itaətkar,bacarıqsız,"müdrik, ağıllı",ucsuz-bucaqsız,müasir,ac,Adjective::Adjective 151-200
+positive,müsbət,"sabit, dəyişməz",dəhşətli,səliqəli,kənd təsərrüfatına aid olan,buruq,Adjective::Adjective 151-200
+negative,mənfi,şoka düşmüş,zəhərli,"sərt, bərk","önəmli, vacib",səlis,Adjective::Adjective 151-200
+respected,hörmətli,tufanlı,yerli,"nəm, yaş","çılpaq, yalın",qaydalı,Adjective::Adjective 151-200
+well-known,tanınmış,özünə güvənən,"qəfil, ani",rəsmi,təcili,"yüngül, işıqlı",Adjective::Adjective 151-200
+necessary,"vacib, lazımi",dadsız,mehriban,bağlı,günəşli,həssas,Adjective::Adjective 151-200
+strange,qəribə,"qəfil, ani",qayalı,bişməmiş,narahat,rahatlamış,Adjective::Adjective 151-200
+pleased,məmnun,tənbəl,nəzakətsiz,dəcəl,"uca, ucaboy",dadsız,Adjective::Adjective 151-200
+sure,əmin,qonşuluqdakı,vicdansız,"tənbəl, avara",çirkli,buludsuz,Adjective::Adjective 151-200
+certain,"əmin, müəyyən",yeməli,əqli,gözəl,zövqlü,dərin,Adjective::Adjective 151-200
+silent,sakit,məsləhətli,evli,əlverişli,bərk,eqoist,Adjective::Adjective 151-200
+angry,hirsli,hiyləgər,qonşuluqdakı,əla,"layiqli, dəyərli",dumanlı,Adjective::Adjective 151-200
+fast,"sürətli, cəld",duzlu,qadağan olunmuş,paxıl,sehirli,"incə, zərif, arıq",Adjective::Adjective 151-200
+contemporary,müasir,"canlı, diri",ölü,fəal,"böyük, əla",ağrısız,Adjective::Adjective 151-200
+modern,müasir,"önəmli, vacib",faydasız,qeyri-adi,"iti, kəskin",qədim,Adjective::Adjective 151-200
+old,"qədim, köhnə, yaşlı",ciddi,çiskinli,iyrənc,"nəm, rütubətli",yumşaq,Adjective::Adjective 151-200
+ancient,qədim,şoka düşmüş,qəbul edilən,korlanmış,müasir,təcili,Adjective::Adjective 151-200
+native,doğma,"açıq-aydın, aşkar",möhtəşəm,oxşar,qanunsuz,"qısa, müxtəsər",Adjective::Adjective 151-200
+outstanding,görkəmli,nadir,cəlbedici,azad olunmuş,passiv,ibtidai,Adjective::Adjective 151-200
+hard,"çətin, ağır",tənbəl,"rahat, uyğun",sayıla bilməyən,oxşar,mülayim,Adjective::Adjective 151-200
+sad,qəmgin,"zərif, incə",qürurlu,inkişaf etmiş,paxıl,qeyri-səmimi,Adjective::Adjective 151-200
+boastful,lovğa,zövqlü,"bacarıqlı, çalışqan",təcrübəli,"kök, şişman",dəqiq,Adjective::Adjective 151-200
+gloomy,"tutqun, qaraqabaq",müvəffəqiyyətli,təlatümlü,qorxusuz,sülhsevər,ziyansız,Adjective::Adjective 151-200
+honourable,şərəfli,qumlu,qaydasız,çiy,"dinc, sülh şəraitində",mülayim,Adjective::Adjective 151-200
+coward,qorxaq,dayaz,köməkcit,xoş,"gəlirli, mənfəətli",tərk edilmiş,Adjective::Adjective 151-200
+fearful,qorxulu,"böyük, geniş",yumoristik,"iri, enli",güclü,həssas,Adjective::Adjective 151-200
+personal,"şəxsi, özəl",cəsur,inkişaf edən,acgöz,"gəlirli, mənfəətli",dumanlı,Adjective::Adjective 151-200
+valuable,dəyərli,qüvvətli,vicdansız,sobada bişmiş,qəzəbli,inandırıcı,Adjective::Adjective 151-200
+private,özəl,"nəm, yaş",evli,etibarsız,işsiz,erkən,Adjective::Adjective 151-200
+new,yeni,eleqant,daşına bilən,maraqsız,sadə,"sadiq, vəfalı",Adjective::Adjective 151-200
+poor,"kasıb, yoxsul",məyus olmuş,"dinc, sülh şəraitində",qarşılıqlı,cəsur,"sabit, dəyişməz",Adjective::Adjective 151-200
+rich,"varlı, zəngin",güclü,daxili,qızardılmış,korlanmış,"qədim, antik",Adjective::Adjective 151-200
+wealthy,"varlı, dövlətli",ağrısız,dərin,səliqəsiz,"sərt, bərk",milli,Adjective::Adjective 151-200
+developed,inkişaf etmiş,"zorakı, amansız",quru,evsiz,məsuliyyətsiz,"gülməli, məzəli",Adjective::Adjective 151-200
+dreary,"cansıxıcı, kədərli","eybəcər, kifir","ehtiyatlı, diqqətli",işsiz,realistik,əlçatan,Adjective::Adjective 151-200
+boring,"maraqsız, cansıxıcı","iri, böyük","müxtəlif, fərqli","yun, yundan hazırlanmış",ağlasığmaz,ac,Adjective::Adjective 151-200
+dull,maraqsız,səmimi,"keçmiş, sabiq",yeməli,böyük,kənd təsərrüfatına aid olan,Adjective::Adjective 151-200
+great,"böyük, əla",yeni,"əsas, başlıca","sarışın, vicdanlı",əsas,ağlasığmaz,Adjective::Adjective 151-200
+interesting,maraqlı,"arıq, nazik",yerli,hər şeylə maraqlanan,qürurlu,"kök, şişman",Adjective::Adjective 151-200
+sharp,"iti, kəskin",acgöz,huşsuz,eleqant,səlis,gündəlik,Adjective::Adjective 151-200
+excited,həyəcanlı,canı sıxılmış,dadsız,hiyləgər,"gəlirli, mənfəətli",sakit,Adjective::Adjective 151-200
+sincere,səmimi,yuxusuz,əcnəbi,şifahi,zəhmət tələb edən,"qalın, yoğun, kök",Adjective::Adjective 151-200
+unkind,kobud,sürüşkən,"kasıb, yoxsul",təvazökar,"tutqun, qaraqabaq",sarışın saçlı,Adjective::Adjective 151-200
+easy,asan,geniş,unudulmaz,təcrübəli,müxtəlif,xəstə,Adjective::Adjective 151-200
+heavy,ağır,"müxtəlif, fərqli",köməkcit,çox,"rahatsız, dincliyi olmayan","tənha, yalnız",Adjective::Adjective 151-200
+light,"yüngül, işıqlı",gündəlik,yerli,"canlı, diri",həftəlik,"zərif, yaxşı, yumşaq bişmiş",Adjective::Adjective 151-200
+dark,"tünd, qara",sarışın saçlı,"haqlı, sağ","olmayan, iştirak etməyən","eybəcər, kifir","arxayın, inamlı",Adjective::Adjective 151-200
+close,yaxın,tənbəl,"düz, birbaşa","yüngül, işıqlı",təhsillə bağlı,sevimli,Adjective::Adjective 151-200
+astonished,təəccüblənmiş,görkəmli,qətiyyətli,"zərif, incə",ixtisaslı,əyləncəli,Adjective::Adjective 151-200
+surprised,təəccüblənmiş,qarşılıqlı,şoka salıcı,bərk,təcrübəsiz,dərin,Adjective::Adjective 201-250
+fried,qızardılmış,ölü,hiyləgər,"əla, gözəl",mavi gözlü,təhlükəsiz,Adjective::Adjective 201-250
+sorry,üzgün,istedadlı,"şəxsi, özəl","nəhəng, div",canı sıxılmış,"müdrik, ağıllı",Adjective::Adjective 201-250
+late,gec,hirsli,"layiqli, dəyərli","çətin, ağır","tənbəl, avara","dolu, tox",Adjective::Adjective 201-250
+cosy,rahat,qanunsuz,gec,"incə, zərif, arıq",tarixi,utancaq,Adjective::Adjective 201-250
+comfortable,rahat,məsuliyyətli,qeyri-müəyyən,qara dərili,köməkcit,sobada bişmiş,Adjective::Adjective 201-250
+gay,şən,ağıllı,məntiqi,müxtəlif,qonşuluqdakı,asan,Adjective::Adjective 201-250
+free,"boş, azad, bekar, subay, pulsuz",sadə,ürəksiz,küt,çiskinli,şaxtalı,Adjective::Adjective 201-250
+permanent,daimi,cəsarətli,hər şeylə maraqlanan,balaca,qüvvətli,erkən,Adjective::Adjective 201-250
+lucky,"uğurlu, şanslı",realistik,güclü,ədalətsiz,sıx,şübhəli,Adjective::Adjective 201-250
+thoughtful,"düşüncəli, fikirli",şoka salıcı,qorxusuz,əla,faydalı,yaxın,Adjective::Adjective 201-250
+expensive,"baha, bahalı",daimi,"nəm, yaş",yaraşıqlı (kişi),sevimli,bacarıqlı,Adjective::Adjective 201-250
+dear,"baha, əziz",isti,enli,müəyyən,"tünd, qara",sarışın,Adjective::Adjective 201-250
+cheap,ucuz,təsirli,dairəvi,qaynadılmış,səs-küylü,"rahat, uyğun",Adjective::Adjective 201-250
+similar,oxşar,"yun, yundan hazırlanmış",qəşəng,yumoristik,cəld,sakit,Adjective::Adjective 201-250
+alike,oxşar,qaydasız,erkən,huşsuz,əsas,ədalətsiz,Adjective::Adjective 201-250
+same,eyni,məsuliyyətsiz,pis,hiyləgər,dəcəl,"vacib, lazımi",Adjective::Adjective 201-250
+difficult,çətin,"tənha, yalnız",möhtəşəm,"subay, tək",zəif,doğrucul,Adjective::Adjective 201-250
+simple,sadə,rahatlamış,beynəlxalq,sülhsevər,daimi,sadiq,Adjective::Adjective 201-250
+severe,sərt,qorxaq,cansız,tərk edilmiş,yerli,duzlu,Adjective::Adjective 201-250
+mild,mülayim,"doğru, düzgün",dözülməz,turş,şərəfli,ikidilli,Adjective::Adjective 201-250
+cool,sərin,"eybəcər, kifir",qətiyyətli,buzlu,"tənbəl, avara",inkişaf edən,Adjective::Adjective 201-250
+cold,soyuq,"sərt, nahamar",beynəlxalq,fərdi,"batıq, içiboş","düşüncəli, fikirli",Adjective::Adjective 201-250
+warm,"isti, ilıq",bərabər,dərrakəli,"iri, enli","kobud, qeyri-səmimi",xəstə,Adjective::Adjective 201-250
+hot,isti,maliyyəyə aid,uzun,inkişaf etmiş,məşhur,"arxayın, inamlı",Adjective::Adjective 201-250
+noisy,səs-küylü,həqiqi,beynəlxalq,gündəlik,sülhsevər,"sarışın, vicdanlı",Adjective::Adjective 201-250
+near,yaxın,tənbəl,yorucu,"düz, birbaşa",məşhur,"bərk, sıx",Adjective::Adjective 201-250
+far,uzaq,sərin,"baha, əziz",yerli,inanılmaz,keçəl,Adjective::Adjective 201-250
+remote,uzaq,korlanmış,yaralı,qadağan olunmuş,zəhmət tələb edən,həqiqi,Adjective::Adjective 201-250
+distant,uzaq,"çılpaq, yalın","şüurlu, dərrakəli","iri, enli",yağlı,qumlu,Adjective::Adjective 201-250
+anxious,narahat,sayıla bilən,realistik,"yumru, şişman",möhtəşəm,yeni,Adjective::Adjective 201-250
+worried,narahat,erkən,çiy,bivəfa,qonşuluqdakı,cahil,Adjective::Adjective 201-250
+tired,yorğun,qarşılıqlı,"rahat, uyğun",daxili,"pis, bərbad",yaxşı təhsilli,Adjective::Adjective 201-250
+usual,adi,acgöz,"arıq, incə","gülməli, məzəli",yaxşı təhsilli,balaca,Adjective::Adjective 201-250
+unusual,qeyri-adi,"mövcud, əlçatan",dərin,"baha, bahalı",ümumi,xüsusi,Adjective::Adjective 201-250
+dangerous,təhlükəli,şübhəli,kar,çox,nəzakətli,çətin,Adjective::Adjective 201-250
+safe,təhlükəsiz,narahat,"qəşəng, gözəl",qarlı,məntiqi,"iri, böyük",Adjective::Adjective 201-250
+advisable,məsləhətli,bəhrəli,önəmli,şirin,son,ümumi,Adjective::Adjective 201-250
+internal,daxili,qədim,"layiqli, dəyərli",önəmli,inanılmaz,dəbli,Adjective::Adjective 201-250
+foreign,xarici,"pis, bərbad",xoş,"nəhəng, böyük",iqtisadi,qəzəbli,Adjective::Adjective 201-250
+main,əsas,"nəhəng, div","arxayın, inamlı",buzlu,qanuni,əvvəlki,Adjective::Adjective 201-250
+aggressive,təcavüzkar,daimi,passiv,yastı,özəl,tarixi,Adjective::Adjective 201-250
+amusing,əyləncəli,sarışın,ətraf mühitlə bağlı,"düşüncəli, fikirli","vacib, lazımi",mərkəzi,Adjective::Adjective 201-250
+official,rəsmi,paslı,"təzə, tər",dondurucu,əla,milli,Adjective::Adjective 201-250
+suitable,"uyğun, münasib",sehirli,yaraşıqlı,"şəxsi, özəl",içməli,bərabər,Adjective::Adjective 201-250
+unforgettable,unudulmaz,ənənəvi,müvəqqəti,məyus,kimyəvi,təbii,Adjective::Adjective 201-250
+muddy,palçıqlı,məsləhətli,qürurlu,"sərt, bərk, kobud","çılpaq, yalın",çirklənmiş,Adjective::Adjective 201-250
+true,həqiqi,həftəlik,məmnun,qorxudulmuş,çalışqan,doğma,Adjective::Adjective 201-250
+false,yanlış,"qəfil, ani","haqlı, sağ",təhlükəli,yeməli,yuxulu,Adjective::Adjective 201-250
+sweet,şirin,sülhsevər,"parlaq, möhtəşəm",böyük,hirsli,"sınıq, qırıq",Adjective::Adjective 201-250
+large,geniş,mədəni,ümumi,"böyük, əla",təbii,fəal,Adjective::Adjective 251-300
+narrow,dar,"səmimi, mehriban",əyləncəli,cəsarətli,"uğurlu, şanslı","rahatsız, dincliyi olmayan",Adjective::Adjective 251-300
+dead,ölü,"uyğun, münasib",çiy,qayalı,əmin,bərk,Adjective::Adjective 251-300
+alive,"canlı, diri",içməli,sevincli,huşsuz,ictimai,ürəksiz,Adjective::Adjective 251-300
+asleep,yuxulu,"cıırıq, cırılmış",dəqiq,"zərif, incə",nəzakətsiz,təcrübəsiz,Adjective::Adjective 251-300
+awake,oyaq,"qədim, köhnə, yaşlı",təcavüzkar,bərabər,qidalı,ağlasığmaz,Adjective::Adjective 251-300
+wounded,yaralı,cahil,ayrı,zövqlü,parlaq,"kasıb, yoxsul",Adjective::Adjective 251-300
+injured,yaralı,"tutqun, qaraqabaq",maraqlı,sadə,qeyri - adi,qısqanc,Adjective::Adjective 251-300
+deep,dərin,"arıq, incə",ləkəli,"incə, zərif, arıq",dahi,lovğa,Adjective::Adjective 251-300
+shallow,dayaz,balaca,qızardılmış,"müdrik, ağıllı",zövqlü,şübhəli,Adjective::Adjective 251-300
+tiny,"xırda, balaca","nəhəng, div",qonşuluqdakı,bəhrəli,sayıla bilməyən,tərk edilmiş,Adjective::Adjective 251-300
+small,balaca,gündəlik,daşına bilən,"tənbəl, avara","uca, ucaboy","əsas, başlıca",Adjective::Adjective 251-300
+giant,"nəhəng, div",məyus olmuş,vəhşi,"arıq, nazik",paslı,"boş, azad, bekar, subay, pulsuz",Adjective::Adjective 251-300
+enormous,"nəhəng, böyük","xırda, balaca",qəzəbli,kənd təsərrüfatına aid olan,çox,paxıl,Adjective::Adjective 251-300
+huge,"iri, böyük",görünən,fantastik,sağlam,cəld,"olmayan, iştirak etməyən",Adjective::Adjective 251-300
+ashamed,utanmış,"arıq, incə",təcavüzkar,söhbətcil,ətraf mühitlə bağlı,istedadlı,Adjective::Adjective 251-300
+afraid,qorxmuş,yüklənə bilən,"sadiq, vəfalı",hörmətli,mehriban,orta yaşlı,Adjective::Adjective 251-300
+frightened,qorxudulmuş,yerli,susamış,kor,sobada bişmiş,ixtisaslı,Adjective::Adjective 251-300
+displeased,narazı,şən,səliqəli,rahatlamış,"nəm, rütubətli",nəzakətli,Adjective::Adjective 251-300
+final,son,bağlı,huşsuz,"sarışın, vicdanlı",təbii,"tünd, qara",Adjective::Adjective 251-300
+penniless,qəpiksiz,"rahatsız, dincliyi olmayan",ağıllı,beynəlxalq,"şəxsi, özəl",quraq,Adjective::Adjective 251-300
+unhealthy,xəstə,sülhsevər,yaraşıqlı,təcili,diqqətsiz,şoka salıcı,Adjective::Adjective 251-300
+jobless,işsiz,"cari, hazırkı","kök, şişman",qeyri-adi,"sərt, bərk, kobud","haqlı, sağ",Adjective::Adjective 251-300
+moneyless,pulsuz,turş,səliqəli,təhsillə bağlı,bərabər,əmin,Adjective::Adjective 251-300
+separately,ayrı,isti,mənfi,şübhəli,dərin,dadsız,Adjective::Adjective 251-300
+tight,"sıx, bərk",yumşaq,"zərif, yaxşı, yumşaq bişmiş",doğrucul,çiy,küt,Adjective::Adjective 251-300
+passive,passiv,səs-küylü,ürəksiz,"yüngül, işıqlı",həmişəyaşıl,əvvəlki,Adjective::Adjective 251-300
+active,fəal,qısqanc,qorxmuş,inanılmaz,yumşaq,"şüurlu, dərrakəli",Adjective::Adjective 251-300
+doubtful,şübhəli,çiskinli,"düşüncəli, fikirli","pis, bərbad",məşhur,qürurlu,Adjective::Adjective 251-300
+saint,müqəddəs,tarixi,"böyük, əla","şad, şən","nəm, rütubətli",maraqsız,Adjective::Adjective 251-300
+sacred,müqəddəs,"boş, vakant","subay, tək",vicdanlı,lovğa,dağlıq,Adjective::Adjective 251-300
+holy,müqəddəs,həssas,yaraşıqlı (kişi),əvvəlki,ölü,sarışın saçlı,Adjective::Adjective 251-300
+scared,qorxmuş,"layiqli, dəyərli",sirli,məşğul,qəpiksiz,ailədə böyük,Adjective::Adjective 251-300
+local,yerli,"tünd, qara",duzlu,"bacarıqlı, çalışqan",bağlı,sehirli,Adjective::Adjective 251-300
+international,beynəlxalq,müqəddəs,"qəddar, kobud",içməli,iqtisadi,əla,Adjective::Adjective 251-300
+foreign,əcnəbi,"boş, asudə","boş, sıx olmayan",isti,fərdi,"arxayın, inamlı",Adjective::Adjective 251-300
+industrious,"bacarıqlı, çalışqan",qəbul edilən,çətin,etibarlı,səliqəli,bişməmiş,Adjective::Adjective 251-300
+responsible,məsuliyyətli,qeyri-müəyyən,yaraşıqlı (kişi),dahi,çiskinli,"gərgin, əsəbi",Adjective::Adjective 251-300
+irresponsible,məsuliyyətsiz,əlçatan,"dinc, sülh şəraitində",çirkli,ucuz,canı sıxılmış,Adjective::Adjective 251-300
+agricultural,kənd təsərrüfatına aid olan,ağır,"haqlı, sağ","taxta, taxtadan",bacarıqsız,zəhərli,Adjective::Adjective 251-300
+cultural,mədəni,"qısa, müxtəsər",inandırıcı,bacarıqlı,tərk edilmiş,"olmayan, iştirak etməyən",Adjective::Adjective 251-300
+economic,iqtisadi,tənbəl,hiyləgər,dərrakəli,evcil,"sərt, bərk, kobud",Adjective::Adjective 251-300
+political,siyasi,həftəlik,bəzəkli,münasib,xüsusi,minnətdar,Adjective::Adjective 251-300
+progressive,davamedici,təcrübəsiz,vicdanlı,qəmgin,ixtisaslı,işsiz,Adjective::Adjective 251-300
+daily,gündəlik,soyuq,faydasız,korlanmış,"maraqsız, cansıxıcı",narahat,Adjective::Adjective 251-300
+fair-haired,sarışın saçlı,"isti, ilıq",buludsuz,müqəddəs,qumlu,ayrı,Adjective::Adjective 251-300
+blond,sarışın,çiy,rahatlamış,"sərt, nahamar","keçmiş, sabiq",şoka salıcı,Adjective::Adjective 251-300
+faithful,"sadiq, vəfalı",çiçəklənən,"eybəcər, kifir",orta yaşlı,"cansıxıcı, kədərli","önəmli, vacib",Adjective::Adjective 251-300
+unfaithful,bivəfa,çox,ucuz,tam,"ehtiyatlı, diqqətli","yüngül, işıqlı",Adjective::Adjective 251-300
+devoted,sadiq,"sərt, bərk",çiy,"qəfil, ani",eyni,dini,Adjective::Adjective 251-300
+national,milli,"qədim, antik",sakit,görkəmli,"qəddar, kobud",ixtisaslı,Adjective::Adjective 301-350
+natural,təbii,"sərt, bərk, kobud",evsiz,"kök, şişman",əlverişli,passiv,Adjective::Adjective 301-350
+historical,tarixi,"uca, ucaboy","rahat, uyğun",yuxusuz,yanlış,"iri, enli",Adjective::Adjective 301-350
+historic,tarixi,davamedici,dayaz,"rahatsız, dincliyi olmayan",çətin,buzlu,Adjective::Adjective 301-350
+splendid,parlaq,"boş, sıx olmayan",münasib,"təmiz, səliqəli",məsuliyyətli,qəpiksiz,Adjective::Adjective 301-350
+able,bacarıqlı,yumşaq,sakit,qorxudulmuş,turş,"kobud, qeyri-səmimi",Adjective::Adjective 301-350
+polluted,çirklənmiş,"təzə, tər","arxayın, inamlı","boş, asudə",rəngarəng,evcil,Adjective::Adjective 301-350
+urgent,təcili,ixtisaslı,ölü,"önəmli, vacib",itaətkar,cəld,Adjective::Adjective 301-350
+weekly,həftəlik,tarixi,"haqlı, sağ",nəzakətli,dəyişkən,ağlasığmaz,Adjective::Adjective 301-350
+ordinary,adi,ləkəli,"safeh, ağılsız",utancaq,yorğun,"iri, böyük",Adjective::Adjective 301-350
+genius,dahi,bərk,xoşbəxt,sarışın,zəhərli,ünsiyyətcil,Adjective::Adjective 301-350
+pure,"saf, pak",təvazökar,erkən,yaxşı balanslaşdırılmış,beynəlxalq,"cavan, gənc",Adjective::Adjective 301-350
+boiled,qaynadılmış,"sərt, bərk",təcrübəsiz,həftəlik,deyingən,şanlı,Adjective::Adjective 301-350
+rapid,cəld,"iri, böyük","tünd, qara",tam,"sadiq, vəfalı",ucuz,Adjective::Adjective 301-350
+enjoyable,zövqlü,ətraf mühitlə bağlı,xüsusi,"təzə, tər",ölü,beynəlxalq,Adjective::Adjective 301-350
+tiring,yorucu,qəbul edilən,qorxulu,qəribə,qumlu,məsləhətli,Adjective::Adjective 301-350
+realistic,realistik,inkişaf edən,cəld,daimi,günəşli,"pis, bərbad",Adjective::Adjective 301-350
+upset,məyus,vicdansız,dəyərli,quru,eleqant,inanılmaz,Adjective::Adjective 301-350
+disappointed,məyus olmuş,sevincli,təvazökar,"izdihamlı, basabas",görkəmli,məyus,Adjective::Adjective 301-350
+delighted,sevincli,minnətdar,korlanmış,məyus,cahil,abırsız,Adjective::Adjective 301-350
+unfair,ədalətsiz,ailədə böyük,"şəxsi, özəl",mülayim,oyaq,"doğru, düzgün",Adjective::Adjective 301-350
+accurate,səliqəli,"cansıxıcı, kədərli",qaydasız,qızardılmış,müasir,köməkcit,Adjective::Adjective 301-350
+generous,səxavətli,ayrı,səlis,inanılmaz,uyğun aidiyyatı olan,çirkli,Adjective::Adjective 301-350
+empty,boş,"dinc, sülh şəraitində",mənfi,diqqətli,qətiyyətli,palçıqlı,Adjective::Adjective 301-350
+full,"dolu, tox",qayğısız,tərk edilmiş,buzlu,"baha, bahalı","xırda, balaca",Adjective::Adjective 301-350
+crowded,"izdihamlı, basabas",bacarıqsız,səliqəli,şaxtalı,qısqanc,son,Adjective::Adjective 301-350
+excellent,əla,nəzakətsiz,acgöz,tam,maliyyəyə aid,"maraqsız, cansıxıcı",Adjective::Adjective 301-350
+shameless,abırsız,şən,"sabit, dəyişməz",çirklənmiş,"cari, hazırkı",buzlu,Adjective::Adjective 301-350
+freezing,dondurucu,əyləncəli,"qalın, yoğun, kök",birləşmiş,ünsiyyətcil,bəhrəli,Adjective::Adjective 301-350
+sly,hiyləgər,davamedici,"rahat, uyğun",gözlənilməz,razı,qayalı,Adjective::Adjective 301-350
+slim,"arıq, incə",çiskinli,səliqəsiz,məsuliyyətsiz,yeməli,passiv,Adjective::Adjective 301-350
+ugly,"eybəcər, kifir","boş, azad, bekar, subay, pulsuz",paslı,əla,məsuliyyətsiz,"baha, bahalı",Adjective::Adjective 301-350
+well-cooked,yaxşı bişmiş,küt,quraq,yaxşı təhsilli,ağrısız,dərin,Adjective::Adjective 301-350
+eatable,yeməli,"arıq, incə",deyingən,uyğun aidiyyatı olan,daşına bilən,əqli,Adjective::Adjective 301-350
+drinkable,içməli,tənbəl,yorğun,quru,ictimai,fantastik,Adjective::Adjective 301-350
+baked,sobada bişmiş,tufanlı,kor,palçıqlı,uzun,qumlu,Adjective::Adjective 301-350
+uncooked,bişməmiş,deyingən,ikidilli,səxavətli,şoka düşmüş,ayrı,Adjective::Adjective 301-350
+convincing,inandırıcı,siyasi,"uyğun, münasib",bəzəkli,orta yaşlı,"qəddar, kobud",Adjective::Adjective 301-350
+gentle,"zərif, incə",yuxulu,"şüurlu, dərrakəli",solğun,müqəddəs,buruq,Adjective::Adjective 301-350
+self-confident,özünə güvənən,sadiq,tanınmış,sarışın saçlı,xəstə,ictimai,Adjective::Adjective 301-350
+fluent,səlis,cəlbedici,qəşəng,"maraqsız, cansıxıcı",cəsarətli,dumanlı,Adjective::Adjective 301-350
+curious,hər şeylə maraqlanan,gözəl,"nəm, rütubətli","yumru, şişman",birləşmiş,məntiqi,Adjective::Adjective 301-350
+environmental,ətraf mühitlə bağlı,əsas,dini,"batıq, içiboş",sevimli,dəyişkən,Adjective::Adjective 301-350
+young,"cavan, gənc",yüklənə bilən,acgöz,əlverişli,acı,qidalı,Adjective::Adjective 301-350
+easy-going,"üzüyola, asan yola gedən",xəstə,dəbli,buruq,səlis,müsbət,Adjective::Adjective 301-350
+still,sakit,"eybəcər, kifir","qalın, yoğun, kök",məsuliyyətsiz,"sürətli, cəld","kök, şişman",Adjective::Adjective 301-350
+depressed,depresiyaya düşmüş,"nəhəng, div",ürəksiz,"gərgin, əsəbi",boş,təcrübəli,Adjective::Adjective 301-350
+elegant,eleqant,həyəcanlı,qarlı,"sabit, dəyişməz","cavan, gənc",müxtəlif,Adjective::Adjective 301-350
+complete,tam,şanlı,bərk,eyni,cəld,rahat,Adjective::Adjective 301-350
+convenient,"rahat, uyğun","cavan, gənc",diqqətli,cəsarətli,təlatümlü,dəyərli,Adjective::Adjective 301-350
+sandy,qumlu,"nəhəng, div","önəmli, vacib",cəsarətli,hər şeylə maraqlanan,qadağan olunmuş,Adjective::Adjective 351-400
+well-educated,yaxşı təhsilli,eyni,xoşbəxt,"alçaq, aşağı",özünə güvənən,təhlükəsiz,Adjective::Adjective 351-400
+favourite,sevimli,nadir,qarşılıqlı,utancaq,quraq,qayalı,Adjective::Adjective 351-400
+fascinating,heyrətəmiz,"düşüncəli, fikirli",müasir,yağışlı,milli,həqiqi,Adjective::Adjective 351-400
+bored,canı sıxılmış,"doğru, düzgün",quraq,qonaqpərvər,paxıl,xarici,Adjective::Adjective 351-400
+well-balanced,yaxşı balanslaşdırılmış,sayıla bilən,dərin,inkişaf etmiş,"zərif, yaxşı, yumşaq bişmiş",önəmli,Adjective::Adjective 351-400
+restless,"rahatsız, dincliyi olmayan",kimyəvi,"qəşəng, gözəl",sobada bişmiş,itaətkar,dözülməz,Adjective::Adjective 351-400
+prosperous,çiçəklənən,"qalın, yoğun, kök",uyğun aidiyyatı olan,yorğun,"düşüncəli, fikirli",qürurlu,Adjective::Adjective 351-400
+public,ictimai,hərtərəfli,"tənbəl, avara",ünsiyyətcil,müqayisəli,"müdrik, ağıllı",Adjective::Adjective 351-400
+magnificent,möhtəşəm,eqoist,buludsuz,paxıl,həftəlik,dini,Adjective::Adjective 351-400
+spare,"boş, asudə",müəyyən,ailədə böyük,passiv,şoka salıcı,qəbul edilən,Adjective::Adjective 351-400
+pale,solğun,yanlış,"təzə, tər",qətiyyətli,tənbəl,"böyük, əla",Adjective::Adjective 351-400
+colourful,rəngarəng,qaynadılmış,küt,hiyləgər,ibtidai,"incə, zərif, arıq",Adjective::Adjective 351-400
+general,ümumi,günəşli,görünən,yeni,paslı,dərin,Adjective::Adjective 351-400
+orally,şifahi,dadsız,ciddi,kobud,duzlu,fantastik,Adjective::Adjective 351-400
+verbal,şifahi,müəyyən,şübhəli,acgöz,"tənha, yalnız","əmin, müəyyən",Adjective::Adjective 351-400
+adjoining,qonşuluqdakı,daimi,"cıırıq, cırılmış","olmayan, iştirak etməyən","qalın, yoğun, kök",qədim,Adjective::Adjective 351-400
+indefinite,qeyri-müəyyən,kor,minnətdar,"qədim, köhnə, yaşlı",müvəqqəti,hirsli,Adjective::Adjective 351-400
+definite,müəyyən,"cavan, gənc","zorakı, amansız",özünə güvənən,"uca, ucaboy",soyuq,Adjective::Adjective 351-400
+impressive,təsirli,təhsilli,"rahatsız, dincliyi olmayan",dairəvi,qonaqpərvər,acgöz,Adjective::Adjective 351-400
+turbulent,təlatümlü,yaxın,evli,istedadlı,dəqiq,yumoristik,Adjective::Adjective 351-400
+vital,önəmli,yeməli,məsuliyyətli,sadiq,əsas,"təmiz, səliqəli",Adjective::Adjective 351-400
+early,erkən,ümidsiz,solğun,"tənbəl, avara",ağır,zəhmət tələb edən,Adjective::Adjective 351-400
+wild,vəhşi,abırsız,ağır,doğma,yaraşıqlı (kişi),əlverişli,Adjective::Adjective 351-400
+domestic,evcil,nəzakətli,yaxşı balanslaşdırılmış,hər şeylə maraqlanan,"üzüyola, asan yola gedən","subay, tək",Adjective::Adjective 351-400
+broad,enli,ümumi,utancaq,balaca,zəif,itaətkar,Adjective::Adjective 351-400
+soft,yumşaq,"saf, pak",mehriban,"səmimi, mehriban",önəmli,qarlı,Adjective::Adjective 351-400
+ill,xəstə,əcnəbi,unudulmaz,dəyərli,məsuliyyətli,fərdi,Adjective::Adjective 351-400
+sick,xəstə,tam,"parlaq, möhtəşəm",iqtisadi,bacarıqsız,turş,Adjective::Adjective 351-400
+countable,sayıla bilən,pulsuz,məsuliyyətsiz,passiv,dondurucu,lovğa,Adjective::Adjective 351-400
+uncountable,sayıla bilməyən,məyus,"çətin, ağır",münasib,boş,inkişaf edən,Adjective::Adjective 351-400
+loose,"boş, sıx olmayan",məşğul,eleqant,kənd təsərrüfatına aid olan,"çətin, ağır","çılpaq, yalın",Adjective::Adjective 351-400
+internal,daxili,dəbli,"zərif, incə",şirəli,qəmgin,ikidilli,Adjective::Adjective 351-400
+external,xarici,yanlış,pulsuz,dəyərli,"qəddar, kobud",təhsillə bağlı,Adjective::Adjective 351-400
+major,əsas,"uca, ucaboy",maraqsız,sakit,üzgün,etibarlı,Adjective::Adjective 351-400
+chief,"əsas, başlıca",şirəli,"uğurlu, şanslı","pis, bərbad",diqqətsiz,ictimai,Adjective::Adjective 351-400
+principal,əsas,möhtəşəm,müqayisəli,şaxtalı,palçıqlı,"sərt, bərk",Adjective::Adjective 351-400
+humorous,yumoristik,üzgün,yaraşıqlı,şübhəli,"üzüyola, asan yola gedən","rahat, uyğun",Adjective::Adjective 351-400
+previous,əvvəlki,pulsuz,təhsillə bağlı,"batıq, içiboş",xəstə,daimi,Adjective::Adjective 351-400
+fantastic,fantastik,yuxusuz,"üzüyola, asan yola gedən",tanış,qəribə,quru,Adjective::Adjective 351-400
+modest,təvazökar,söhbətcil,"zərif, incə",huşsuz,dumanlı,eleqant,Adjective::Adjective 351-400
+slender,"incə, zərif, arıq",müəyyən,sevimli,kar,qətiyyətli,təəccüblənmiş,Adjective::Adjective 351-400
+dark-skinned,qara dərili,ziyansız,köməkcit,dayaz,"yumru, şişman",isti,Adjective::Adjective 351-400
+relaxed,rahatlamış,"müxtəlif, fərqli",xoşbəxt,qanuni,"yumru, şişman",bəhrəli,Adjective::Adjective 351-400
+unreliable,etibarsız,əcnəbi,qaydalı,"dolu, tox",gec,korlanmış,Adjective::Adjective 351-400
+reliable,etibarlı,görkəmli,ictimai,tərk edilmiş,inkişaf edən,qonaqpərvər,Adjective::Adjective 351-400
+sociable,ünsiyyətcil,korlanmış,"təzə, tər",təəccüblənmiş,"sərt, nahamar",qeyri-adi,Adjective::Adjective 351-400
+stained,ləkəli,ictimai,bəzəkli,qayalı,hörmətli,itaətkar,Adjective::Adjective 351-400
+tasteless,dadsız,"bacarıqlı, çalışqan",rəsmi,eyni,səlis,qeyri-adi,Adjective::Adjective 351-400
+reasonable,münasib,əyləncəli,bəzəkli,diqqətsiz,yorğun,çiy,Adjective::Adjective 351-400
+unbearable,dözülməz,soyuq,"düz, birbaşa",ucsuz-bucaqsız,"şəxsi, özəl","qısa, alçaq",Adjective::Adjective 401-450
+intolerable,dözülməz,üzgün,çalışqan,"canlı, diri",görkəmli,yanlış,Adjective::Adjective 401-450
+unexpected,gözlənilməz,qəzəbli,inanılmaz,"cıırıq, cırılmış",dayaz,isti,Adjective::Adjective 401-450
+mysterious,sirli,qayğısız,minnətdar,"tünd, qara","varlı, zəngin",bərk,Adjective::Adjective 401-450
+incredible,ağlasığmaz,evcil,"subay, tək",uzun,mənfi,"maraqsız, cansıxıcı",Adjective::Adjective 401-450
+blunt,küt,enli,quraq,sülhsevər,gündəlik,"sürətli, cəld",Adjective::Adjective 401-450
+comparative,müqayisəli,sirli,"sınıq, qırıq",münasib,"boş, sıx olmayan","kobud, qeyri-səmimi",Adjective::Adjective 401-450
+unbelievable,inanılmaz,ləkəli,maraqsız,turş,"nəm, yaş",enli,Adjective::Adjective 401-450
+exact,dəqiq,"yüngül, işıqlı","sıx, bərk",palçıqlı,"xırda, balaca","doğru, düzgün",Adjective::Adjective 401-450
+precious,dəyərli,xarici,tənbəl,iqtisadi,minnətdar,"varlı, dövlətli",Adjective::Adjective 401-450
+spoiled,korlanmış,etibarlı,səlis,kar,"arıq, nazik","sıx, bərk",Adjective::Adjective 401-450
+developing,inkişaf edən,pis,qayalı,"alçaq, aşağı",söhbətcil,uzun,Adjective::Adjective 401-450
+antique,"qədim, antik",səmimi,görkəmli,sarışın saçlı,palçıqlı,bişməmiş,Adjective::Adjective 401-450
+broken,"sınıq, qırıq",yeməli,əvvəlki,çirkli,qorxudulmuş,tufanlı,Adjective::Adjective 401-450
+dusty,tozlu,sobada bişmiş,uyğun aidiyyatı olan,səliqəsiz,çiy,ağrısız,Adjective::Adjective 401-450
+grumpy,deyingən,dağlıq,acgöz,ac,sirli,huşsuz,Adjective::Adjective 401-450
+universal,ümumi,kor,xəstə,"sərt, bərk, kobud","səmimi, mehriban","sevimli, şirin",Adjective::Adjective 401-450
+rusty,paslı,şifahi,hirsli,abırsız,"əsas, başlıca","sərt, bərk, kobud",Adjective::Adjective 401-450
+wooden,"taxta, taxtadan",ixtisaslı,pulsuz,"olmayan, iştirak etməyən",gündəlik,"önəmli, vacib",Adjective::Adjective 401-450
+golden,qızıl,bacarıqlı,"iri, böyük",rahat,ağrısız,səliqəli,Adjective::Adjective 401-450
+ready,"hazırlanmış, hazır",uyğun aidiyyatı olan,"izdihamlı, basabas",qarlı,ictimai,əvvəlki,Adjective::Adjective 401-450
+dense,sıx,kor,ziyansız,ixtisaslı,yumşaq,pulsuz,Adjective::Adjective 401-450
+tough,"bərk, sıx","arıq, nazik","müxtəlif, fərqli",buzlu,ailədə böyük,"üzüyola, asan yola gedən",Adjective::Adjective 401-450
+skilful,bacarıqlı,sadə,son,təsirli,narazı,qəpiksiz,Adjective::Adjective 401-450
+rocky,qayalı,"müxtəlif, fərqli",beynəlxalq,"qalın, yoğun, kök","qədim, antik",müasir,Adjective::Adjective 401-450
+favourable,əlverişli,"izdihamlı, basabas",paxıl,ağlasığmaz,yağlı,tənbəl,Adjective::Adjective 401-450
+changeable,dəyişkən,kar,"dinc, sülh şəraitində",yumoristik,yağlı,qidalı,Adjective::Adjective 401-450
+unchangeable,"sabit, dəyişməz",maraqlı,sirli,yeni,korlanmış,alicənab,Adjective::Adjective 401-450
+evergreen,həmişəyaşıl,buludsuz,əsas,"subay, tək",tanış,boş,Adjective::Adjective 401-450
+painstaking,zəhmət tələb edən,korlanmış,nəzakətli,"bacarıqlı, çalışqan",təcili,müqəddəs,Adjective::Adjective 401-450
+elder,ailədə böyük,"təzə, tər",qaynadılmış,"səmimi, mehriban",ciddi,həssas,Adjective::Adjective 401-450
+mountainous,dağlıq,"açıq-aydın, aşkar",sərin,qüvvətli,qara dərili,"boş, asudə",Adjective::Adjective 401-450
+disgusting,iyrənc,doğma,oxşar,iqtisadi,"bacarıqlı, çalışqan",həqiqi,Adjective::Adjective 401-450
+harsh,"sərt, nahamar","eybəcər, kifir",şaxtalı,ixtisaslı,adi,enli,Adjective::Adjective 401-450
+satisfied,razı,"nəm, rütubətli",qanunsuz,turş,müasir,qəşəng,Adjective::Adjective 401-450
+sensible,həssas,həqiqi,kənd təsərrüfatına aid olan,tarixi,faydalı,cansız,Adjective::Adjective 401-450
+poisonous,zəhərli,dairəvi,yorucu,sərt,müsbət,qonşuluqdakı,Adjective::Adjective 401-450
+middle-aged,orta yaşlı,evcil,köməkcit,daimi,münasib,ictimai,Adjective::Adjective 401-450
+old-fashioned,dəbdən düşmüş,qəşəng,"boş, azad, bekar, subay, pulsuz",hirsli,qızardılmış,sıx,Adjective::Adjective 401-450
+insincere,qeyri-səmimi,beynəlxalq,kənd təsərrüfatına aid olan,sağlam,ucsuz-bucaqsız,"gülməli, məzəli",Adjective::Adjective 401-450
+shocked,şoka düşmüş,yeməli,"kobud, qeyri-səmimi",təbii,yağlı,məyus,Adjective::Adjective 401-450
+shocking,şoka salıcı,sərin,"boş, asudə",dadlı,evli,ağıllı,Adjective::Adjective 401-450
+married,evli,təcavüzkar,qarlı,qeyri-adi,fantastik,"uca, ucaboy",Adjective::Adjective 401-450
+single,"subay, tək",qəzəbli,"ehtiyatlı, diqqətli",oyaq,zövqlü,"əla, gözəl",Adjective::Adjective 401-450
+divorced,boşanmış,sülhsevər,"əmin, müəyyən","yumru, şişman",mülayim,"kobud, qeyri-səmimi",Adjective::Adjective 401-450
+chemical,kimyəvi,"yumru, şişman",heyrətəmiz,"uğurlu, şanslı",dahi,sıx,Adjective::Adjective 401-450
+familiar,tanış,susamış,"gəlirli, mənfəətli",təbii,"düşüncəli, fikirli","iti, kəskin",Adjective::Adjective 401-450
+mutual,qarşılıqlı,ac,köməkcit,cansız,həmişəyaşıl,"qəddar, kobud",Adjective::Adjective 401-450
+profitable,"gəlirli, mənfəətli",boş,susamış,qadağan olunmuş,bacarıqsız,"iri, enli",Adjective::Adjective 401-450
+beneficial,faydalı,"tənbəl, avara","yun, yundan hazırlanmış",enli,boş,buludsuz,Adjective::Adjective 401-450
+slippery,sürüşkən,depresiyaya düşmüş,sevimli,müvəffəqiyyətli,"qəddar, kobud",əyləncəli,Adjective::Adjective 451-500
+remarkable,cəlbedici,qarşılıqlı,məmnun,dahi,boş,ikidilli,Adjective::Adjective 451-500
+woolen,"yun, yundan hazırlanmış",asan,"şad, şən","açıq-aydın, aşkar","kasıb, yoxsul",ölü,Adjective::Adjective 451-500
+conscious,"şüurlu, dərrakəli","sarışın, vicdanlı",səs-küylü,"taxta, taxtadan",utancaq,yaralı,Adjective::Adjective 451-500
+glorious,şanlı,təhlükəsiz,fərdi,müsbət,əla,quraq,Adjective::Adjective 451-500
+marvelous,möhtəşəm,ailədə böyük,üzgün,təhsillə bağlı,kor,faydalı,Adjective::Adjective 451-500
+fairy,sehirli,etibarlı,"sərt, bərk",tanınmış,"olmayan, iştirak etməyən",yorucu,Adjective::Adjective 451-500
+bare,"çılpaq, yalın",acgöz,"çətin, ağır",içməli,təcavüzkar,"sarışın, vicdanlı",Adjective::Adjective 451-500
+naked,"çılpaq, yalın",çalışqan,"gərgin, əsəbi",şən,yaraşıqlı,əvvəlki,Adjective::Adjective 451-500
+religious,dini,"sarışın, vicdanlı","düşüncəli, fikirli",ümidsiz,yaraşıqlı (kişi),təəccüblənmiş,Adjective::Adjective 451-500
+rare,nadir,pis,yaraşıqlı,evcil,əqli,dəbdən düşmüş,Adjective::Adjective 451-500
+central,mərkəzi,tənbəl,"nəm, rütubətli",erkən,sayıla bilməyən,qızıl,Adjective::Adjective 451-500
+hungry,ac,"müxtəlif, fərqli",böyük,rahat,quru,"mövcud, əlçatan",Adjective::Adjective 451-500
+rough,"sərt, bərk, kobud","rahatsız, dincliyi olmayan",müasir,qara dərili,şifahi,inkişaf edən,Adjective::Adjective 451-500
+unable,bacarıqsız,təlatümlü,ədalətsiz,söhbətcil,yaralı,bişməmiş,Adjective::Adjective 451-500
+vacant,"boş, vakant","canlı, diri",dəqiq,evcil,buludsuz,"bərk, sıx",Adjective::Adjective 451-500
+thirsty,susamış,qanuni,duzlu,əcnəbi,yaxın,daşına bilən,Adjective::Adjective 451-500
+vigorous,güclü,təmiz,enlikürək,"keçmiş, sabiq",yaxşı bişmiş,cəlbedici,Adjective::Adjective 451-500
+violent,"zorakı, amansız",şirin,qorxaq,məsuliyyətsiz,parlaq,"yun, yundan hazırlanmış",Adjective::Adjective 451-500
+special,xüsusi,gözlənilməz,"sabit, dəyişməz",kor,"arıq, nazik",gec,Adjective::Adjective 451-500
+sudden,"qəfil, ani",boş,əqli,ölü,tufanlı,etibarsız,Adjective::Adjective 451-500
+tedious,yorucu,ağlasığmaz,"subay, tək",çirkli,ucsuz-bucaqsız,ciddi,Adjective::Adjective 451-500
+rigorous,ciddi,qaydasız,dəbli,köməkcit,müxtəlif,qürurlu,Adjective::Adjective 451-500
+portable,daşına bilən,nəzakətli,məşğul,həftəlik,qeyri - adi,qeyri-səmimi,Adjective::Adjective 451-500
+raw,çiy,"iri, böyük",passiv,eqoist,son,"sərt, bərk, kobud",Adjective::Adjective 451-500
+tender,"zərif, yaxşı, yumşaq bişmiş",palçıqlı,"çətin, ağır",bağlı,"boş, sıx olmayan",dumanlı,Adjective::Adjective 451-500
+logical,məntiqi,dərin,"qısa, alçaq","sürətli, cəld",gec,nəzakətli,Adjective::Adjective 451-500
+ignorant,cahil,əvvəlki,ixtisaslı,maraqlı,dəbdən düşmüş,məsləhətli,Adjective::Adjective 451-500
+jealous,qısqanc,bağlı,"sadiq, vəfalı",yumşaq,huşsuz,"boş, sıx olmayan",Adjective::Adjective 451-500
+forbidden,qadağan olunmuş,ikidilli,çirklənmiş,əsas,maliyyəyə aid,"gərgin, əsəbi",Adjective::Adjective 451-500
+furious,qəzəbli,nəzakətli,müasir,"sərt, nahamar","xırda, balaca",zəhərli,Adjective::Adjective 451-500
+extraordinary,qeyri - adi,köməkcit,qonaqpərvər,şifahi,qonşuluqdakı,böyük,Adjective::Adjective 451-500
+fashionable,dəbli,hiyləgər,işsiz,sayıla bilən,bivəfa,adi,Adjective::Adjective 451-500
+chargeable,yüklənə bilən,"layiqli, dəyərli",korlanmış,axmaq,ətraf mühitlə bağlı,etibarlı,Adjective::Adjective 451-500
+closed,bağlı,qorxaq,maraqlı,küləkli,müsbət,diqqətsiz,Adjective::Adjective 451-500
+absolute,tam,mədəni,qəribə,qayalı,vicdanlı,depresiyaya düşmüş,Adjective::Adjective 451-500
+bald,keçəl,"iti, kəskin",qara dərili,yuxusuz,nəzakətli,faydalı,Adjective::Adjective 451-500
+bilingual,ikidilli,inkişaf etmiş,"zərif, yaxşı, yumşaq bişmiş",təcrübəsiz,"şüurlu, dərrakəli",dini,Adjective::Adjective 451-500
+appreciative,minnətdar,ictimai,"qısa, alçaq",solğun,bəzəkli,heyrətəmiz,Adjective::Adjective 451-500
+acheless,ağrısız,qanunsuz,yorğun,faydalı,ictimai,nadir,Adjective::Adjective 451-500
+annoyed,narahat,qəmgin,fantastik,sağlam,yuxusuz,tozlu,Adjective::Adjective 451-500
+fancy,bəzəkli,müasir,adi,mavi gözlü,"baha, əziz","düz, birbaşa",Adjective::Adjective 451-500
+smart,ağıllı,rəngarəng,qidalı,bərabər,dəbli,yerli,Adjective::Adjective 451-500
+vast,"böyük, geniş",əqli,kar,çirklənmiş,"şəxsi, özəl",balaca,Adjective::Adjective 451-500
+relieved,azad olunmuş,işsiz,"cıırıq, cırılmış",mənfi,lovğa,beynəlxalq,Adjective::Adjective 451-500
+clumsy,bacarıqsız,"qəddar, kobud",boş,fərdi,ağlasığmaz,dəcəl,Adjective::Adjective 451-500
+embarrassed,utanmış,qaynadılmış,məşğul,dairəvi,ciddi,şaxtalı,Adjective::Adjective 451-500
+chubby,"yumru, şişman",səlis,səliqəli,küt,bəhrəli,yanlış,Adjective::Adjective 451-500
+round,dairəvi,qəribə,etibarsız,"cansıxıcı, kədərli",dondurucu,qonaqpərvər,Adjective::Adjective 451-500
+hollow,"batıq, içiboş",axmaq,"nəhəng, böyük","uca, ucaboy",küt,fərdi,Adjective::Adjective 451-500
+flat,yastı,zövqlü,təvazökar,söhbətcil,görkəmli,"cansıxıcı, kədərli",Adjective::Adjective 501-541
+immense,ucsuz-bucaqsız,"olmayan, iştirak etməyən",qara dərili,yaxşı balanslaşdırılmış,"şad, şən",çirkli,Adjective::Adjective 501-541
+brief,"qısa, müxtəsər",utanmış,"təzə, tər",həmişəyaşıl,yüklənə bilən,şən,Adjective::Adjective 501-541
+greasy,yağlı,"nəm, yaş",uzaq,"nəm, rütubətli",əcnəbi,"səmimi, mehriban",Adjective::Adjective 501-541
+yummy,dadlı,dəhşətli,adi,"iri, enli",qeyri-səmimi,"qəfil, ani",Adjective::Adjective 501-541
+icy,buzlu,ucsuz-bucaqsız,ac,cəsarətli,"sadiq, vəfalı","parlaq, möhtəşəm",Adjective::Adjective 501-541
+juicy,şirəli,təcili,müasir,"böyük, geniş",heyrətəmiz,pulsuz,Adjective::Adjective 501-541
+nutritious,qidalı,bəzəkli,sevimli,"ehtiyatlı, diqqətli",yaxşı təhsilli,lovğa,Adjective::Adjective 501-541
+chilly,soyuq,qayalı,bağlı,yanlış,evli,maraqsız,Adjective::Adjective 501-541
+curly,buruq,şirəli,çiskinli,gec,"kasıb, yoxsul","gülməli, məzəli",Adjective::Adjective 501-541
+abandoned,tərk edilmiş,vəhşi,"sıx, bərk",qorxmuş,həmişəyaşıl,"sabit, dəyişməz",Adjective::Adjective 501-541
+absent,"olmayan, iştirak etməyən","nəhəng, div",əlçatan,beynəlxalq,depresiyaya düşmüş,"qəfil, ani",Adjective::Adjective 501-541
+acceptable,qəbul edilən,mavi gözlü,əsas,fəal,eqoist,güclü,Adjective::Adjective 501-541
+accessible,əlçatan,"sərt, bərk, kobud",turş,"düşüncəli, fikirli",son,"qısa, alçaq",Adjective::Adjective 501-541
+available,"mövcud, əlçatan",gec,"qədim, antik",qeyri-müəyyən,tanış,təmiz,Adjective::Adjective 501-541
+united,birləşmiş,"isti, ilıq",ibtidai,uzun,əsas,evli,Adjective::Adjective 501-541
+mental,əqli,nəzakətsiz,"sadiq, vəfalı","batıq, içiboş",enli,pulsuz,Adjective::Adjective 501-541
+financial,maliyyəyə aid,qəbul edilən,son,ağır,təhsilli,kobud,Adjective::Adjective 501-541
+traditional,ənənəvi,təsirli,"sarışın, vicdanlı",mülayim,həqiqi,təcavüzkar,Adjective::Adjective 501-541
+significant,önəmli,dahi,"cansıxıcı, kədərli",yağlı,"uğurlu, şanslı",çiy,Adjective::Adjective 501-541
+cute,"sevimli, şirin",ciddi,tarixi,yaralı,səmimi,ictimai,Adjective::Adjective 501-541
+educational,təhsillə bağlı,hirsli,şoka düşmüş,"qalın, yoğun, kök","boş, vakant","əla, gözəl",Adjective::Adjective 501-541
+relevant,uyğun aidiyyatı olan,"xırda, balaca",geniş,"təmiz, səliqəli",paxıl,"önəmli, vacib",Adjective::Adjective 501-541
+numerous,çox,çiy,görkəmli,ziyansız,dəyişkən,qayalı,Adjective::Adjective 501-541
+obvious,"açıq-aydın, aşkar","qəfil, ani","canlı, diri",müqəddəs,"qısa, alçaq","sərt, nahamar",Adjective::Adjective 501-541
+former,"keçmiş, sabiq",deyingən,eleqant,həyəcanlı,bacarıqsız,qətiyyətli,Adjective::Adjective 501-541
+visible,görünən,məsuliyyətsiz,fərdi,qonaqpərvər,təhlükəli,davamedici,Adjective::Adjective 501-541
+comprehensive,hərtərəfli,mənfi,"parlaq, möhtəşəm",məsləhətli,canı sıxılmış,fərdi,Adjective::Adjective 501-541
+confident,"arxayın, inamlı","qəddar, kobud","doğru, düzgün",dağlıq,səliqəsiz,depresiyaya düşmüş,Adjective::Adjective 501-541
+decent,"layiqli, dəyərli",qumlu,"üzüyola, asan yola gedən",qısqanc,son,müasir,Adjective::Adjective 501-541
+suspicious,şübhəli,"düşüncəli, fikirli",dəbli,nadir,ağlasığmaz,qəmgin,Adjective::Adjective 501-541
+current,"cari, hazırkı",daimi,sıx,"kobud, qeyri-səmimi",şübhəli,paxıl,Adjective::Adjective 501-541
+individual,fərdi,"sınıq, qırıq",cansız,zəhərli,qətiyyətli,"zorakı, amansız",Adjective::Adjective 501-541
+primary,ibtidai,etibarsız,azad olunmuş,tənbəl,məşğul,narahat,Adjective::Adjective 501-541
+unique,nadir,acı,əmin,doğma,şanlı,etibarsız,Adjective::Adjective 501-541
+equal,bərabər,gündəlik,son,qəmgin,sehirli,köməkcit,Adjective::Adjective 501-541
+firm,"sərt, bərk","uğurlu, şanslı","arıq, incə",depresiyaya düşmüş,tanış,acgöz,Adjective::Adjective 501-541
+solid,bərk,lal,itaətkar,istedadlı,içməli,bişməmiş,Adjective::Adjective 501-541
+nasty,pis,"olmayan, iştirak etməyən",buludsuz,ucsuz-bucaqsız,qanunsuz,təhlükəli,Adjective::Adjective 501-541
+neat,"təmiz, səliqəli",gündəlik,çirkli,"önəmli, vacib",çox,çiy,Adjective::Adjective 501-541
+temporary,müvəqqəti,məsuliyyətsiz,"bacarıqlı, çalışqan",eleqant,"arxayın, inamlı",küt,Adjective::Adjective 501-541
