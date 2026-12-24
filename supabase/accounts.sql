@@ -5,7 +5,7 @@
 alter table public.quiz_attempts
   add column if not exists user_id uuid references auth.users(id) on delete set null,
   add column if not exists mode text,
-  add column if not exists answer_ms int,
+  add column if not exists response_time_ms int,
   add column if not exists created_at timestamptz default now();
 
 create table if not exists public.vocab_profiles (
@@ -155,7 +155,7 @@ begin
     'modes', (select coalesce(jsonb_agg(to_jsonb(m)), '[]'::jsonb)
       from (
         select mode, count(*) as answers, count(*) filter (where is_correct) as correct,
-               round(avg(answer_ms) filter (where selected_option <> '')) as avg_ms
+               round(avg(response_time_ms) filter (where selected_option <> '')) as avg_ms
         from public.quiz_attempts where mode is not null group by mode order by mode
       ) m)
   );

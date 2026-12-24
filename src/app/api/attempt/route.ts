@@ -38,7 +38,7 @@ export async function POST(req: Request) {
     };
     const analytics = {
       mode: mode === "fast" ? "fast" : "normal",
-      answer_ms: Math.min(Math.max(Math.round(Number(answer_ms)) || 0, 0), 600_000),
+      response_time_ms: Math.min(Math.max(Math.round(Number(answer_ms)) || 0, 0), 600_000),
     };
 
     const insert = (data: object) =>
