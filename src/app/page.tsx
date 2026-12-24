@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import wordsData from "@/app/data/words.json";
+import DeckPicker from "@/app/DeckPicker";
 
 type WordItem = {
   id: number;
@@ -22,11 +23,6 @@ const CLEAR_STREAK_TARGET = 2; // Səhv siyahısından çıxmaq üçün ardıcı
 
 export default function HomePage() {
   const allWords = wordsData as WordItem[];
-
-  const decks = useMemo(() => {
-    const unique = Array.from(new Set(allWords.map((w) => w.deck)));
-    return ["All", ...unique];
-  }, [allWords]);
 
   const [playerId, setPlayerId] = useState<string>("");
   const [nickname, setNickname] = useState<string>("");
@@ -92,6 +88,24 @@ export default function HomePage() {
       // LocalStorage parse xətasını ötür
     }
   }, []);
+
+  // Dəstələr və hər birində öyrənilən söz sayı
+  const decks = useMemo(() => {
+    const learned = new Set(learnedIds);
+    const names = Array.from(new Set(allWords.map((w) => w.deck)));
+    return names.map((name) => {
+      const words = allWords.filter((w) => w.deck === name);
+      const [, category = name, range = name] =
+        name.match(/^(.*) (\d+-\d+)$/) ?? [];
+      return {
+        name,
+        category,
+        range,
+        total: words.length,
+        learned: words.filter((w) => learned.has(w.id)).length,
+      };
+    });
+  }, [allWords, learnedIds]);
 
   const mistakeIds = useMemo(
     () => Object.keys(mistakeStreaks).map(Number),
@@ -243,7 +257,7 @@ export default function HomePage() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !currentWord) return;
       const target = e.target as HTMLElement;
-      if (target.closest("input, select")) return;
+      if (target.closest("input, dialog")) return;
 
       const option = currentWord.options[Number(e.key) - 1];
       if (option) {
@@ -315,21 +329,14 @@ export default function HomePage() {
         {/* Üst panel: dəstə seçimi və istifadəçi adı */}
         <header className="space-y-3">
           <div className="flex items-center justify-between gap-3">
-            <select
-              value={selectedDeck}
-              onChange={(e) => handleDeckChange(e.target.value)}
-              aria-label="Dəstə seçin"
-              className="min-w-0 rounded-lg bg-neutral-950 py-2 pr-2 text-sm text-neutral-300 hover:text-white cursor-pointer"
-            >
-              {decks.map((deck) => (
-                <option key={deck} value={deck}>
-                  {deck === "All" ? "Bütün sözlər" : deck}
-                </option>
-              ))}
-              <option value={MISTAKES_DECK}>
-                Səhv etdiklərim ({mistakeIds.length})
-              </option>
-            </select>
+            <DeckPicker
+              decks={decks}
+              selected={selectedDeck}
+              allValue="All"
+              mistakesValue={MISTAKES_DECK}
+              mistakeCount={mistakeIds.length}
+              onSelect={handleDeckChange}
+            />
             <button
               type="button"
               onClick={() => {
