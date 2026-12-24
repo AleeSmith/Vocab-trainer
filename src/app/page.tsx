@@ -47,7 +47,6 @@ export default function HomePage() {
   const [mistakeQueue, setMistakeQueue] = useState<number[]>([]);
   const [mistakeNotice, setMistakeNotice] = useState<string>("");
   const [sessionScore, setSessionScore] = useState<number>(0);
-  const [logStatus, setLogStatus] = useState<string>("");
 
   const [mode, setMode] = useState<Mode>("normal");
   const [isStarted, setIsStarted] = useState<boolean>(false); // sürətli rejim «Başla» ilə başlayır
@@ -185,7 +184,6 @@ export default function HomePage() {
     if (newDeck === MISTAKES_DECK) setMistakeQueue(mistakeIds);
     setCurrentIndex(0);
     setSelectedOption(null);
-    setLogStatus("");
     setMistakeNotice("");
   };
 
@@ -246,7 +244,6 @@ export default function HomePage() {
     }
 
     if (playerId && nickname) {
-      setLogStatus("Yadda saxlanır...");
       try {
         const res = await fetch("/api/attempt", {
           method: "POST",
@@ -261,9 +258,10 @@ export default function HomePage() {
             is_correct: isCorrect,
           }),
         });
-        setLogStatus(res.ok ? "Qeydə alındı" : "Baza xətası");
-      } catch {
-        setLogStatus("Şəbəkə xətası");
+        // İstifadəçiyə göstərilmir; səbəbi brauzer konsolunda (F12) görünür
+        if (!res.ok) console.warn("Cavab bazaya yazılmadı:", res.status, await res.text());
+      } catch (error) {
+        console.warn("Cavab bazaya yazılmadı:", error);
       }
     }
   };
@@ -272,7 +270,6 @@ export default function HomePage() {
     if (filteredWords.length === 0) return;
     setCardNo((n) => n + 1);
     setSelectedOption(null);
-    setLogStatus("");
     setMistakeNotice("");
 
     // Siyahıdan çıxmış sözü yalnız indi növbədən sil; indeks artıq növbəti sözü göstərir
@@ -548,11 +545,6 @@ export default function HomePage() {
                 )}
                 {mistakeNotice && (
                   <p className="mt-1 text-xs text-neutral-400">{mistakeNotice}</p>
-                )}
-                {(logStatus === "Baza xətası" || logStatus === "Şəbəkə xətası") && (
-                  <p className="mt-1 text-xs text-amber-400">
-                    Nəticə serverə göndərilmədi ({logStatus.toLowerCase()})
-                  </p>
                 )}
               </div>
               <button

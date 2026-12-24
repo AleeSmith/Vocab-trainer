@@ -27,6 +27,7 @@ export async function POST(req: Request) {
     const supabaseKey = process.env.SUPABASE_ANON_KEY;
 
     if (!supabaseUrl || !supabaseKey) {
+      console.error("Attempt not saved: SUPABASE_URL or SUPABASE_ANON_KEY is missing");
       return NextResponse.json(
         { error: "Supabase env variables not configured" },
         { status: 500 }
@@ -54,6 +55,7 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       const errText = await response.text();
+      console.error("Attempt not saved:", response.status, errText);
       return NextResponse.json({ error: errText }, { status: 500 });
     }
 
