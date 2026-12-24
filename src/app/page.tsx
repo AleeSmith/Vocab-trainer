@@ -38,6 +38,8 @@ export default function HomePage() {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [learnedIds, setLearnedIds] = useState<number[]>([]);
   const [mistakeStreaks, setMistakeStreaks] = useState<MistakeStreaks>({});
+  // «Səhv etdiklərim» dəstəsi: cavab zamanı siyahı sürüşməsin deyə ayrıca saxlanılır
+  const [mistakeQueue, setMistakeQueue] = useState<number[]>([]);
   const [mistakeNotice, setMistakeNotice] = useState<string>("");
   const [sessionScore, setSessionScore] = useState<number>(0);
   const [logStatus, setLogStatus] = useState<string>("");
@@ -99,10 +101,10 @@ export default function HomePage() {
   const filteredWords = useMemo(() => {
     if (selectedDeck === "All") return allWords;
     if (selectedDeck === MISTAKES_DECK) {
-      return allWords.filter((w) => mistakeIds.includes(w.id));
+      return allWords.filter((w) => mistakeQueue.includes(w.id));
     }
     return allWords.filter((w) => w.deck === selectedDeck);
-  }, [allWords, selectedDeck, mistakeIds]);
+  }, [allWords, selectedDeck, mistakeQueue]);
 
   const currentWord =
     filteredWords[currentIndex] || filteredWords[0] || undefined;
@@ -127,6 +129,7 @@ export default function HomePage() {
 
   const handleDeckChange = (newDeck: string) => {
     setSelectedDeck(newDeck);
+    if (newDeck === MISTAKES_DECK) setMistakeQueue(mistakeIds);
     setCurrentIndex(0);
     setSelectedOption(null);
     setLogStatus("");
@@ -217,6 +220,20 @@ export default function HomePage() {
     setSelectedOption(null);
     setLogStatus("");
     setMistakeNotice("");
+
+    // Siyahıdan çıxmış sözü yalnız indi növbədən sil; indeks artıq növbəti sözü göstərir
+    if (
+      selectedDeck === MISTAKES_DECK &&
+      currentWord &&
+      !mistakeIds.includes(currentWord.id)
+    ) {
+      setMistakeQueue((prev) => prev.filter((id) => id !== currentWord.id));
+      setCurrentIndex((prev) =>
+        prev < filteredWords.length - 1 ? prev : 0
+      );
+      return;
+    }
+
     setCurrentIndex((prev) => (prev + 1) % filteredWords.length);
   };
 
