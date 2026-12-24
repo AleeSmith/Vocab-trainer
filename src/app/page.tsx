@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import wordsData from "@/app/data/words.json";
 import DeckPicker from "@/app/DeckPicker";
 import Countdown from "@/app/Countdown";
+import Leaderboard from "@/app/Leaderboard";
 
 type WordItem = {
   id: number;
@@ -381,6 +382,7 @@ export default function HomePage() {
               onSelect={handleDeckChange}
               onOpenChange={setIsPickerOpen}
             />
+            <Leaderboard playerId={playerId} onOpenChange={setIsPickerOpen} />
             <button
               type="button"
               onClick={() => {

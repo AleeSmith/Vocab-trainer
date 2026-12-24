@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import wordsData from "@/app/data/words.json";
+
+const words = new Map(wordsData.map((w) => [w.id, w]));
 
 export async function POST(req: Request) {
   try {
@@ -6,14 +9,14 @@ export async function POST(req: Request) {
     const {
       player_id,
       nickname,
-      deck,
       word_id,
-      word_en,
       selected_option,
-      is_correct,
     } = body;
 
-    if (!player_id || !nickname || !word_en) {
+    // Reytinq saxtalaşdırılmasın deyə söz və cavabın doğruluğu serverdə müəyyən edilir
+    const word = words.get(Number(word_id));
+
+    if (!player_id || !nickname || !word) {
       return NextResponse.json(
         { error: "Missing required fields" },
         { status: 400 }
@@ -41,11 +44,11 @@ export async function POST(req: Request) {
       body: JSON.stringify({
         player_id: String(player_id).slice(0, 100),
         nickname: String(nickname).trim().slice(0, 50),
-        deck: String(deck || "").slice(0, 100),
-        word_id: Number(word_id) || 0,
-        word_en: String(word_en).slice(0, 100),
+        deck: word.deck,
+        word_id: word.id,
+        word_en: word.en,
         selected_option: String(selected_option || "").slice(0, 200),
-        is_correct: Boolean(is_correct),
+        is_correct: selected_option === word.az,
       }),
     });
 
