@@ -1,10 +1,12 @@
 ﻿"use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import wordsData from "@/app/data/words.json";
 import DeckPicker from "@/app/DeckPicker";
 import Countdown from "@/app/Countdown";
 import Leaderboard from "@/app/Leaderboard";
+import AuthScreen, { type Account } from "@/app/AuthScreen";
+import Link from "next/link";
 
 type WordItem = {
   id: number;
@@ -35,8 +37,10 @@ export default function HomePage() {
 
   const [playerId, setPlayerId] = useState<string>("");
   const [nickname, setNickname] = useState<string>("");
-  const [nameInput, setNameInput] = useState<string>("");
-  const [isEditingName, setIsEditingName] = useState<boolean>(false);
+  const [account, setAccount] = useState<Account | null>(null);
+  const [isAuthReady, setIsAuthReady] = useState<boolean>(false);
+  const [isAuthOpen, setIsAuthOpen] = useState<boolean>(false);
+  const shownAtRef = useRef<number>(0); // cavab müddətini ölçmək üçün
 
   const [selectedDeck, setSelectedDeck] = useState<string>("All");
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -67,7 +71,6 @@ export default function HomePage() {
 
     const savedNick = localStorage.getItem(NICKNAME_KEY) || "";
     setNickname(savedNick);
-    setNameInput(savedNick);
     if (localStorage.getItem(MODE_KEY) === "fast") setMode("fast");
 
     try {
@@ -102,6 +105,18 @@ export default function HomePage() {
       // LocalStorage parse xətasını ötür
     }
   }, []);
+
+  useEffect(() => {
+    fetch("/api/auth")
+      .then((res) => res.json())
+      .then((data) => setAccount(data.account))
+      .catch(() => {})
+      .finally(() => setIsAuthReady(true));
+  }, []);
+
+  // Hesab varsa onun adı, yoxdursa qonaq adı
+  const displayName = account?.name ?? nickname;
+  const showAuth = isAuthOpen || !displayName;
 
   // Dəstələr və hər birində öyrənilən söz sayı
   const decks = useMemo(() => {
@@ -146,14 +161,61 @@ export default function HomePage() {
     }
   };
 
-  const handleSaveNickname = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleaned = nameInput.trim();
-    if (!cleaned) return;
-    localStorage.setItem(NICKNAME_KEY, cleaned);
-    setNickname(cleaned);
-    setIsEditingName(false);
+  const handleSignedIn = (next: Account, claimed: number) => {
+    setAccount(next);
+    setIsAuthOpen(false);
+    // Qonaq nəticələri hesaba bağlandısa, bu brauzerə yeni qonaq ID-si verilir
+    if (claimed > 0) {
+      const fresh = crypto.randomUUID?.() ?? `player-${Date.now()}`;
+      localStorage.setItem(PLAYER_ID_KEY, fresh);
+      setPlayerId(fresh);
+    }
   };
+
+  const handleGuest = (name: string) => {
+    localStorage.setItem(NICKNAME_KEY, name);
+    setNickname(name);
+    setIsAuthOpen(false);
+  };
+
+  const handleLogout = async () => {
+    const res = await fetch("/api/auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "logout" }),
+    }).catch(() => null);
+    if (!res?.ok) return;
+    localStorage.removeItem(NICKNAME_KEY);
+    setNickname("");
+    setAccount(null);
+    setIsStarted(false);
+  };
+
+  const sendAttempt = async (wordId: number, option: string) => {
+    if (!playerId || !displayName) return;
+    try {
+      const res = await fetch("/api/attempt", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          player_id: playerId,
+          nickname: displayName,
+          word_id: wordId,
+          selected_option: option,
+          mode,
+          answer_ms: Date.now() - shownAtRef.current,
+        }),
+      });
+      // İstifadəçiyə göstərilmir; səbəbi brauzer konsolunda (F12) görünür
+      if (!res.ok) console.warn("Cavab bazaya yazılmadı:", res.status, await res.text());
+    } catch (error) {
+      console.warn("Cavab bazaya yazılmadı:", error);
+    }
+  };
+
+  useEffect(() => {
+    shownAtRef.current = Date.now();
+  }, [cardNo, isStarted, showAuth, currentWord?.id]);
 
   // Sürətli rejimdə «Başla» basılana qədər söz və taymer gizlidir
   const isWaiting = mode === "fast" && !isStarted;
@@ -175,6 +237,7 @@ export default function HomePage() {
     setSelectedOption(TIMED_OUT);
     saveMistakeStreaks({ ...mistakeStreaks, [currentWord.id]: 0 });
     setMistakeNotice("«Səhv etdiklərim» siyahısına əlavə edildi");
+    sendAttempt(currentWord.id, TIMED_OUT);
   };
 
   const handleDeckChange = (newDeck: string) => {
@@ -196,7 +259,7 @@ export default function HomePage() {
     window.speechSynthesis.speak(utterance);
   };
 
-  const handleSelectOption = async (option: string) => {
+  const handleSelectOption = (option: string) => {
     if (!currentWord || selectedOption !== null) return;
 
     setSelectedOption(option);
@@ -243,27 +306,7 @@ export default function HomePage() {
       setMistakeNotice("«Səhv etdiklərim» siyahısına əlavə edildi");
     }
 
-    if (playerId && nickname) {
-      try {
-        const res = await fetch("/api/attempt", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            player_id: playerId,
-            nickname,
-            deck: currentWord.deck,
-            word_id: currentWord.id,
-            word_en: currentWord.en,
-            selected_option: option,
-            is_correct: isCorrect,
-          }),
-        });
-        // İstifadəçiyə göstərilmir; səbəbi brauzer konsolunda (F12) görünür
-        if (!res.ok) console.warn("Cavab bazaya yazılmadı:", res.status, await res.text());
-      } catch (error) {
-        console.warn("Cavab bazaya yazılmadı:", error);
-      }
-    }
+    sendAttempt(currentWord.id, option);
   };
 
   const handleNextWord = () => {
@@ -290,7 +333,7 @@ export default function HomePage() {
 
   // Klaviatura: 1–4 cavab, Enter növbəti söz, S tələffüz
   useEffect(() => {
-    if (!nickname || isEditingName) return;
+    if (showAuth) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !currentWord) return;
       const target = e.target as HTMLElement;
@@ -320,41 +363,19 @@ export default function HomePage() {
   const primaryButton =
     "w-full rounded-2xl bg-neutral-100 py-3.5 text-sm font-medium text-neutral-950 transition hover:bg-white cursor-pointer";
 
-  // İlk dəfə daxil olan və hələ ləqəb yazmamış istifadəçi ekranı
-  if (!nickname || isEditingName) {
+  if (!isAuthReady) {
+    return <main className="min-h-dvh bg-neutral-950" />;
+  }
+
+  if (showAuth) {
     return (
-      <main className="min-h-dvh bg-neutral-950 text-neutral-100 flex items-center justify-center p-6">
-        <form onSubmit={handleSaveNickname} className="w-full max-w-xs space-y-4 text-center">
-          <h1 className="text-2xl font-semibold tracking-tight">Vocab Trainer</h1>
-          <p className="text-sm text-neutral-400">Sizi necə çağıraq?</p>
-          <input
-            type="text"
-            value={nameInput}
-            onChange={(e) => setNameInput(e.target.value)}
-            placeholder="Ad və ya ləqəb"
-            aria-label="Ad və ya ləqəb"
-            maxLength={40}
-            required
-            autoFocus
-            className="w-full rounded-2xl border border-neutral-800 bg-neutral-900 px-4 py-3.5 text-center text-base focus:border-neutral-500 focus:outline-none"
-          />
-          <button type="submit" className={primaryButton}>
-            Başla
-          </button>
-          {nickname && (
-            <button
-              type="button"
-              onClick={() => {
-                setNameInput(nickname);
-                setIsEditingName(false);
-              }}
-              className="text-sm text-neutral-400 hover:text-neutral-200 cursor-pointer"
-            >
-              Ləğv et
-            </button>
-          )}
-        </form>
-      </main>
+      <AuthScreen
+        guestId={playerId}
+        guestName={nickname}
+        onSignedIn={handleSignedIn}
+        onGuest={handleGuest}
+        onCancel={displayName ? () => setIsAuthOpen(false) : undefined}
+      />
     );
   }
 
@@ -379,18 +400,18 @@ export default function HomePage() {
               onSelect={handleDeckChange}
               onOpenChange={setIsPickerOpen}
             />
-            <Leaderboard playerId={playerId} onOpenChange={setIsPickerOpen} />
+            <Leaderboard onOpenChange={setIsPickerOpen} />
             <button
               type="button"
               onClick={() => {
-                setNameInput(nickname);
-                setIsEditingName(true);
+                setIsAuthOpen(true);
                 setIsStarted(false);
               }}
-              title="Adı dəyiş"
+              disabled={account !== null}
+              title={account ? undefined : "Qeydiyyat / giriş"}
               className="truncate py-2 text-sm text-neutral-400 hover:text-white cursor-pointer"
             >
-              {nickname}
+              {displayName}
             </button>
           </div>
           <div className="h-1 overflow-hidden rounded-full bg-neutral-900">
@@ -564,6 +585,27 @@ export default function HomePage() {
 
         <footer className="text-center text-xs text-neutral-500">
           Öyrənilib {learnedIds.length}/{allWords.length} · Sessiyada doğru {sessionScore}
+          <span className="mt-2 flex justify-center gap-4 text-neutral-400">
+            {account ? (
+              <>
+                {account.isAdmin && <Link href="/admin" className="hover:text-white">Admin panel</Link>}
+                <button type="button" onClick={handleLogout} className="hover:text-white cursor-pointer">
+                  Çıxış
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setIsAuthOpen(true);
+                  setIsStarted(false);
+                }}
+                className="hover:text-white cursor-pointer"
+              >
+                Qeydiyyat / Daxil ol
+              </button>
+            )}
+          </span>
         </footer>
       </div>
     </main>

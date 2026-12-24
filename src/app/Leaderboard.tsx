@@ -11,14 +11,14 @@ const MONTHS = [
 const MEDALS: Record<number, string> = { 1: "🥇", 2: "🥈", 3: "🥉" };
 
 type Props = {
-  playerId: string;
   onOpenChange: (open: boolean) => void;
 };
 
-export default function Leaderboard({ playerId, onOpenChange }: Props) {
+export default function Leaderboard({ onOpenChange }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [rows, setRows] = useState<Row[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [signedIn, setSignedIn] = useState(true);
   const [month, setMonth] = useState("");
 
   const open = async () => {
@@ -29,13 +29,11 @@ export default function Leaderboard({ playerId, onOpenChange }: Props) {
     dialogRef.current?.showModal();
     onOpenChange(true);
     try {
-      const res = await fetch("/api/leaderboard", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ player_id: playerId }),
-      });
+      const res = await fetch("/api/leaderboard");
       if (!res.ok) throw new Error();
-      setRows((await res.json()).rows);
+      const data = await res.json();
+      setSignedIn(data.signedIn);
+      setRows(data.rows);
     } catch {
       setFailed(true);
     }
@@ -107,7 +105,9 @@ export default function Leaderboard({ playerId, onOpenChange }: Props) {
               </ol>
               {rows.length > 0 && !rows.some((r) => r.is_me) && (
                 <p className="text-center text-xs text-neutral-400">
-                  Reytinqə düşmək üçün bu ay ən azı bir sözü doğru cavablayın.
+                  {signedIn
+                    ? "Reytinqə düşmək üçün bu ay ən azı bir sözü doğru cavablayın."
+                    : "Reytinqə düşmək üçün qeydiyyatdan keçin."}
                 </p>
               )}
             </>
