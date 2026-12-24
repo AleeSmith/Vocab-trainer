@@ -49,6 +49,7 @@ export default function HomePage() {
   const [logStatus, setLogStatus] = useState<string>("");
 
   const [mode, setMode] = useState<Mode>("normal");
+  const [isStarted, setIsStarted] = useState<boolean>(false); // sürətli rejim «Başla» ilə başlayır
   const [isPickerOpen, setIsPickerOpen] = useState<boolean>(false);
   const [cardNo, setCardNo] = useState<number>(0); // hər yeni kartda taymer sıfırlanır
 
@@ -154,7 +155,17 @@ export default function HomePage() {
     setIsEditingName(false);
   };
 
+  // Sürətli rejimdə «Başla» basılana qədər söz və taymer gizlidir
+  const isWaiting = mode === "fast" && !isStarted;
+
+  const handleStart = () => {
+    if (selectedOption !== null) handleNextWord();
+    setIsStarted(true);
+  };
+
   const handleModeChange = (next: Mode) => {
+    if (next === mode) return;
+    setIsStarted(false);
     setMode(next);
     localStorage.setItem(MODE_KEY, next);
   };
@@ -168,6 +179,7 @@ export default function HomePage() {
 
   const handleDeckChange = (newDeck: string) => {
     setSelectedDeck(newDeck);
+    setIsStarted(false);
     setCardNo((n) => n + 1);
     if (newDeck === MISTAKES_DECK) setMistakeQueue(mistakeIds);
     setCurrentIndex(0);
@@ -285,6 +297,10 @@ export default function HomePage() {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !currentWord) return;
       const target = e.target as HTMLElement;
       if (target.closest("input, dialog")) return;
+      if (isWaiting) {
+        if (e.key === "Enter" && !target.closest("button")) handleStart();
+        return;
+      }
 
       const option = currentWord.options[Number(e.key) - 1];
       if (option) {
@@ -370,6 +386,7 @@ export default function HomePage() {
               onClick={() => {
                 setNameInput(nickname);
                 setIsEditingName(true);
+                setIsStarted(false);
               }}
               title="Adı dəyiş"
               className="truncate py-2 text-sm text-neutral-400 hover:text-white cursor-pointer"
@@ -421,6 +438,21 @@ export default function HomePage() {
                 Bütün sözlərə qayıt
               </button>
             )}
+          </div>
+        ) : isWaiting ? (
+          <div className="space-y-6 py-12 text-center">
+            <div className="space-y-2">
+              <p className="text-lg font-semibold">Hazırsınız?</p>
+              <p className="text-sm text-neutral-400">
+                Əvvəlcə yuxarıdan dəstəni seçin. Hər sözə 7 saniyə veriləcək.
+              </p>
+              <p className="text-xs text-neutral-500">
+                Seçilmiş dəstədə {filteredWords.length} söz
+              </p>
+            </div>
+            <button type="button" onClick={handleStart} className={primaryButton}>
+              Başla
+            </button>
           </div>
         ) : (
           <>
