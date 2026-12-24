@@ -76,15 +76,19 @@ export async function POST(req: Request) {
 
     if (action !== "signup" && action !== "login") return fail("Naməlum əməliyyat");
 
-    const name = String(body?.name ?? "").trim().slice(0, 40);
-    if (action === "signup" && !name) return fail("Adınızı yazın");
+    const firstName = String(body?.first_name ?? "").trim().slice(0, 30);
+    const lastName = String(body?.last_name ?? "").trim().slice(0, 30);
+    if (action === "signup" && (!firstName || !lastName)) return fail("Ad və soyadınızı yazın");
+    const name = `${firstName} ${lastName}`.slice(0, 40);
 
     const res = await supabaseFetch(
       action === "signup" ? "/auth/v1/signup" : "/auth/v1/token?grant_type=password",
       {
         method: "POST",
         body: JSON.stringify(
-          action === "signup" ? { email, password, data: { name } } : { email, password }
+          action === "signup"
+            ? { email, password, data: { name, first_name: firstName, last_name: lastName } }
+            : { email, password }
         ),
       }
     );

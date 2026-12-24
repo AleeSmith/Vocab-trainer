@@ -28,6 +28,7 @@ const TITLES: Record<View, [string, string]> = {
 export default function AuthScreen({ guestId, guestName, onSignedIn, onGuest, onCancel }: Props) {
   const [view, setView] = useState<View>("signup");
   const [name, setName] = useState(guestName);
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -50,7 +51,10 @@ export default function AuthScreen({ guestId, guestName, onSignedIn, onGuest, on
       const res = await fetch("/api/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: view, name, email, password, guest_id: guestId }),
+        body: JSON.stringify({
+          action: view, first_name: name, last_name: lastName,
+          email, password, guest_id: guestId,
+        }),
       });
       const data = await res.json();
       if (!res.ok) setMessage(data.error);
@@ -71,7 +75,15 @@ export default function AuthScreen({ guestId, guestName, onSignedIn, onGuest, on
         <h1 className="text-2xl font-semibold tracking-tight">Vocab Trainer</h1>
         <p className="pb-2 text-sm text-neutral-400">{TITLES[view][0]}</p>
 
-        {(view === "signup" || view === "guest") && (
+        {view === "signup" && (
+          <>
+            <input className={input} value={name} onChange={(e) => setName(e.target.value)}
+              placeholder="Ad" aria-label="Ad" autoComplete="given-name" maxLength={30} required />
+            <input className={input} value={lastName} onChange={(e) => setLastName(e.target.value)}
+              placeholder="Soyad" aria-label="Soyad" autoComplete="family-name" maxLength={30} required />
+          </>
+        )}
+        {view === "guest" && (
           <input className={input} value={name} onChange={(e) => setName(e.target.value)}
             placeholder="Ad və ya ləqəb" aria-label="Ad və ya ləqəb" autoComplete="nickname" maxLength={40} required />
         )}
