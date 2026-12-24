@@ -26,6 +26,7 @@ type Props = {
   mistakesValue: string;
   mistakeCount: number;
   onSelect: (deck: string) => void;
+  onOpenChange: (open: boolean) => void;
 };
 
 export default function DeckPicker({
@@ -35,6 +36,7 @@ export default function DeckPicker({
   mistakesValue,
   mistakeCount,
   onSelect,
+  onOpenChange,
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const categories = Array.from(new Set(decks.map((d) => d.category)));
@@ -50,6 +52,7 @@ export default function DeckPicker({
   const open = () => {
     if (current) setTab(current.category);
     dialogRef.current?.showModal();
+    onOpenChange(true);
   };
 
   const choose = (deck: string) => {
@@ -78,6 +81,7 @@ export default function DeckPicker({
       <dialog
         ref={dialogRef}
         aria-label="Dəstə seçin"
+        onClose={() => onOpenChange(false)}
         // Paneldən kənara (arxa fona) klik paneli bağlayır
         onClick={(e) => {
           if (e.target === e.currentTarget) e.currentTarget.close();

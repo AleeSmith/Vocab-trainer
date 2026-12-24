@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import wordsData from "@/app/data/words.json";
 import DeckPicker from "@/app/DeckPicker";
+import Countdown from "@/app/Countdown";
 
 type WordItem = {
   id: number;
@@ -20,6 +21,13 @@ const LEARNED_KEY = "vocab_learned_ids";
 const MISTAKES_KEY = "vocab_mistake_streaks";
 const MISTAKES_DECK = "__MISTAKES__";
 const CLEAR_STREAK_TARGET = 2; // Səhv siyahısından çıxmaq üçün ardıcıl doğru sayı
+const MODE_KEY = "vocab_mode";
+const ANSWER_TIME_MS = 7000; // Sürətli rejimdə cavab vaxtı
+const CORRECT_PAUSE_MS = 700; // Cavabdan sonra növbəti sözə qədər
+const WRONG_PAUSE_MS = 1500; // Doğru cavabı görmək üçün bir az çox
+const TIMED_OUT = ""; // selectedOption: vaxt bitdi, heç nə seçilmədi
+
+type Mode = "normal" | "fast";
 
 export default function HomePage() {
   const allWords = wordsData as WordItem[];
@@ -40,6 +48,10 @@ export default function HomePage() {
   const [sessionScore, setSessionScore] = useState<number>(0);
   const [logStatus, setLogStatus] = useState<string>("");
 
+  const [mode, setMode] = useState<Mode>("normal");
+  const [isPickerOpen, setIsPickerOpen] = useState<boolean>(false);
+  const [cardNo, setCardNo] = useState<number>(0); // hər yeni kartda taymer sıfırlanır
+
   // Təkrar girişdə istifadəçini və yadda saxlanılan proqresi bərpa et
   useEffect(() => {
     let existingId = localStorage.getItem(PLAYER_ID_KEY);
@@ -55,6 +67,7 @@ export default function HomePage() {
     const savedNick = localStorage.getItem(NICKNAME_KEY) || "";
     setNickname(savedNick);
     setNameInput(savedNick);
+    if (localStorage.getItem(MODE_KEY) === "fast") setMode("fast");
 
     try {
       const rawLearned = localStorage.getItem(LEARNED_KEY);
@@ -141,8 +154,21 @@ export default function HomePage() {
     setIsEditingName(false);
   };
 
+  const handleModeChange = (next: Mode) => {
+    setMode(next);
+    localStorage.setItem(MODE_KEY, next);
+  };
+
+  const handleTimeout = () => {
+    if (!currentWord || selectedOption !== null) return;
+    setSelectedOption(TIMED_OUT);
+    saveMistakeStreaks({ ...mistakeStreaks, [currentWord.id]: 0 });
+    setMistakeNotice("«Səhv etdiklərim» siyahısına əlavə edildi");
+  };
+
   const handleDeckChange = (newDeck: string) => {
     setSelectedDeck(newDeck);
+    setCardNo((n) => n + 1);
     if (newDeck === MISTAKES_DECK) setMistakeQueue(mistakeIds);
     setCurrentIndex(0);
     setSelectedOption(null);
@@ -231,6 +257,7 @@ export default function HomePage() {
 
   const handleNextWord = () => {
     if (filteredWords.length === 0) return;
+    setCardNo((n) => n + 1);
     setSelectedOption(null);
     setLogStatus("");
     setMistakeNotice("");
@@ -336,6 +363,7 @@ export default function HomePage() {
               mistakesValue={MISTAKES_DECK}
               mistakeCount={mistakeIds.length}
               onSelect={handleDeckChange}
+              onOpenChange={setIsPickerOpen}
             />
             <button
               type="button"
@@ -354,6 +382,26 @@ export default function HomePage() {
               className="h-full rounded-full bg-neutral-500 transition-all"
               style={{ width: `${progress}%` }}
             />
+          </div>
+          <div className="flex gap-1 rounded-full bg-neutral-900 p-1 text-sm">
+            {([
+              ["normal", "Adi"],
+              ["fast", "⚡ Sürətli · 7 san"],
+            ] as const).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={mode === value}
+                onClick={() => handleModeChange(value)}
+                className={`flex-1 rounded-full py-2 transition cursor-pointer ${
+                  mode === value
+                    ? "bg-neutral-100 text-neutral-950"
+                    : "text-neutral-400 hover:text-white"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
         </header>
 
@@ -399,6 +447,22 @@ export default function HomePage() {
               </button>
             </div>
 
+            {/* Sürətli rejim: cavab vaxtı və avtomatik keçid */}
+            {mode === "fast" && !isPickerOpen && (
+              <Countdown
+                key={`${cardNo}-${answered ? "next" : "answer"}`}
+                ms={
+                  !answered
+                    ? ANSWER_TIME_MS
+                    : isAnswerRight
+                      ? CORRECT_PAUSE_MS
+                      : WRONG_PAUSE_MS
+                }
+                onDone={answered ? handleNextWord : handleTimeout}
+                showBar={!answered}
+              />
+            )}
+
             {/* Cavab variantları */}
             <div className="space-y-2.5">
               {currentWord.options.map((option, i) => {
@@ -443,7 +507,9 @@ export default function HomePage() {
               <div aria-live="polite" className="min-h-10 text-center text-sm">
                 {answered && (
                   <p className={isAnswerRight ? "text-emerald-300" : "text-rose-300"}>
-                    {isAnswerRight ? "Doğru!" : `Səhv. Doğru cavab: ${currentWord.az}`}
+                    {isAnswerRight
+                      ? "Doğru!"
+                      : `${selectedOption === TIMED_OUT ? "Vaxt bitdi" : "Səhv"}. Doğru cavab: ${currentWord.az}`}
                   </p>
                 )}
                 {mistakeNotice && (
