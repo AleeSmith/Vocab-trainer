@@ -237,118 +237,131 @@ export default function HomePage() {
     setCurrentIndex((prev) => (prev + 1) % filteredWords.length);
   };
 
+  // Klaviatura: 1–4 cavab, Enter növbəti söz, S tələffüz
+  useEffect(() => {
+    if (!nickname || isEditingName) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !currentWord) return;
+      const target = e.target as HTMLElement;
+      if (target.closest("input, select")) return;
+
+      const option = currentWord.options[Number(e.key) - 1];
+      if (option) {
+        handleSelectOption(option);
+      } else if (e.key.toLowerCase() === "s") {
+        handleSpeak(currentWord.en);
+      } else if (
+        e.key === "Enter" &&
+        selectedOption !== null &&
+        !target.closest("button")
+      ) {
+        handleNextWord();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
+  const primaryButton =
+    "w-full rounded-2xl bg-neutral-100 py-3.5 text-sm font-medium text-neutral-950 transition hover:bg-white cursor-pointer";
+
   // İlk dəfə daxil olan və hələ ləqəb yazmamış istifadəçi ekranı
   if (!nickname || isEditingName) {
     return (
-      <main className="min-h-screen bg-neutral-950 text-neutral-100 flex items-center justify-center p-4">
-        <div className="w-full max-w-md rounded-2xl border border-neutral-800 bg-neutral-900 p-6 shadow-xl">
-          <h1 className="text-xl font-semibold mb-2">Vocab Trainer</h1>
-          <p className="text-sm text-neutral-400 mb-5">
-            Test nəticələrinizin, öyrəndiyiniz sözlərin və səhvlərinizin
-            qeydə alınması üçün adınızı və ya ləqəbinizi daxil edin. Eyni
-            brauzerdən növbəti girişlərdə avtomatik tanınacaqsınız.
-          </p>
-          <form onSubmit={handleSaveNickname} className="space-y-4">
-            <input
-              type="text"
-              value={nameInput}
-              onChange={(e) => setNameInput(e.target.value)}
-              placeholder="Məsələn: Əli / AleeSmith"
-              maxLength={40}
-              required
-              className="w-full rounded-xl border border-neutral-700 bg-neutral-950 px-4 py-2.5 text-sm text-white focus:border-neutral-400 focus:outline-none"
-            />
-            <div className="flex items-center gap-2">
-              <button
-                type="submit"
-                className="flex-1 rounded-xl bg-white text-neutral-950 font-medium py-2.5 text-sm hover:bg-neutral-200 transition cursor-pointer"
-              >
-                Davam et
-              </button>
-              {nickname && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setNameInput(nickname);
-                    setIsEditingName(false);
-                  }}
-                  className="rounded-xl border border-neutral-700 px-4 py-2.5 text-sm text-neutral-300 hover:bg-neutral-800 transition cursor-pointer"
-                >
-                  Ləğv et
-                </button>
-              )}
-            </div>
-          </form>
-        </div>
-      </main>
-    );
-  }
-
-  return (
-    <main className="min-h-screen bg-neutral-950 text-neutral-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl rounded-2xl border border-neutral-800 bg-neutral-900 p-6 space-y-6 shadow-xl">
-        {/* Üst panel: Başlıq, istifadəçi adı və dəstə seçimi */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-800 pb-4">
-          <div>
-            <h1 className="text-lg font-semibold">Vocab Trainer</h1>
-            <p className="text-xs text-neutral-400 mt-0.5">
-              İstifadəçi:{" "}
-              <span className="text-neutral-200 font-medium">{nickname}</span>{" "}
-              · Öyrənilən sözlər:{" "}
-              <span className="text-neutral-200 font-medium">
-                {learnedIds.length}/{allWords.length}
-              </span>{" "}
-              · Səhv:{" "}
-              <span className="text-rose-300 font-medium">
-                {mistakeIds.length}
-              </span>{" "}
-              · Sessiya: {sessionScore}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
+      <main className="min-h-dvh bg-neutral-950 text-neutral-100 flex items-center justify-center p-6">
+        <form onSubmit={handleSaveNickname} className="w-full max-w-xs space-y-4 text-center">
+          <h1 className="text-2xl font-semibold tracking-tight">Vocab Trainer</h1>
+          <p className="text-sm text-neutral-400">Sizi necə çağıraq?</p>
+          <input
+            type="text"
+            value={nameInput}
+            onChange={(e) => setNameInput(e.target.value)}
+            placeholder="Ad və ya ləqəb"
+            aria-label="Ad və ya ləqəb"
+            maxLength={40}
+            required
+            autoFocus
+            className="w-full rounded-2xl border border-neutral-800 bg-neutral-900 px-4 py-3.5 text-center text-base focus:border-neutral-500 focus:outline-none"
+          />
+          <button type="submit" className={primaryButton}>
+            Başla
+          </button>
+          {nickname && (
             <button
               type="button"
               onClick={() => {
                 setNameInput(nickname);
-                setIsEditingName(true);
+                setIsEditingName(false);
               }}
-              className="rounded-lg border border-neutral-700 px-2.5 py-1.5 text-xs text-neutral-300 hover:bg-neutral-800 transition cursor-pointer"
+              className="text-sm text-neutral-400 hover:text-neutral-200 cursor-pointer"
             >
-              Adı dəyiş
+              Ləğv et
             </button>
+          )}
+        </form>
+      </main>
+    );
+  }
 
+  const answered = selectedOption !== null;
+  const isAnswerRight = answered && selectedOption === currentWord?.az;
+  const progress = currentWord
+    ? ((currentIndex + 1) / filteredWords.length) * 100
+    : 0;
+
+  return (
+    <main className="min-h-dvh bg-neutral-950 text-neutral-100 flex justify-center px-5 py-4 sm:items-center">
+      <div className="flex w-full max-w-md flex-col gap-4">
+        {/* Üst panel: dəstə seçimi və istifadəçi adı */}
+        <header className="space-y-3">
+          <div className="flex items-center justify-between gap-3">
             <select
               value={selectedDeck}
               onChange={(e) => handleDeckChange(e.target.value)}
               aria-label="Dəstə seçin"
-              className="rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-1.5 text-xs text-neutral-100 focus:border-neutral-400 focus:outline-none"
+              className="min-w-0 rounded-lg bg-neutral-950 py-2 pr-2 text-sm text-neutral-300 hover:text-white cursor-pointer"
             >
               {decks.map((deck) => (
                 <option key={deck} value={deck}>
-                  {deck}
+                  {deck === "All" ? "Bütün sözlər" : deck}
                 </option>
               ))}
               <option value={MISTAKES_DECK}>
                 Səhv etdiklərim ({mistakeIds.length})
               </option>
             </select>
+            <button
+              type="button"
+              onClick={() => {
+                setNameInput(nickname);
+                setIsEditingName(true);
+              }}
+              title="Adı dəyiş"
+              className="truncate py-2 text-sm text-neutral-400 hover:text-white cursor-pointer"
+            >
+              {nickname}
+            </button>
           </div>
-        </div>
+          <div className="h-1 overflow-hidden rounded-full bg-neutral-900">
+            <div
+              className="h-full rounded-full bg-neutral-500 transition-all"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        </header>
 
-        {/* Səhv etdiklərim seçilib, amma siyahı boşdursa */}
         {!currentWord ? (
-          <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-8 text-center space-y-3">
-            <p className="text-sm text-neutral-300">
+          <div className="space-y-6 py-16 text-center">
+            <p className="text-neutral-300">
               {selectedDeck === MISTAKES_DECK
-                ? "Hal-hazırda «Səhv etdiklərim» siyahısında söz yoxdur."
+                ? "Səhv etdiyiniz söz qalmayıb 🎉"
                 : "Söz bazası tapılmadı."}
             </p>
             {selectedDeck === MISTAKES_DECK && (
               <button
                 type="button"
                 onClick={() => handleDeckChange("All")}
-                className="rounded-xl bg-white text-neutral-950 font-medium px-4 py-2 text-xs hover:bg-neutral-200 transition cursor-pointer"
+                className={primaryButton}
               >
                 Bütün sözlərə qayıt
               </button>
@@ -356,53 +369,48 @@ export default function HomePage() {
           </div>
         ) : (
           <>
-            {/* Söz kartı */}
-            <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-6 text-center space-y-2">
-              <div className="text-[11px] uppercase tracking-wider text-neutral-500">
-                {currentWord.deck} · {currentIndex + 1}/{filteredWords.length}
+            {/* Söz */}
+            <div className="py-3 text-center">
+              <div className="text-xs text-neutral-500">
+                {currentIndex + 1} / {filteredWords.length}
                 {Object.prototype.hasOwnProperty.call(
                   mistakeStreaks,
                   currentWord.id
                 )
-                  ? ` · Ardıcıl doğru: ${mistakeStreaks[currentWord.id]}/${CLEAR_STREAK_TARGET}`
+                  ? ` · təkrar ${mistakeStreaks[currentWord.id]}/${CLEAR_STREAK_TARGET}`
                   : ""}
               </div>
-              <div className="flex items-center justify-center gap-3 pt-1">
-                <span className="text-3xl font-bold tracking-tight">
-                  {currentWord.en}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => handleSpeak(currentWord.en)}
-                  className="rounded-lg border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-xs text-neutral-200 hover:bg-neutral-800 transition cursor-pointer"
-                >
-                  🔊 Dinlə
-                </button>
+              <div lang="en" className="mt-3 break-words text-4xl font-semibold tracking-tight">
+                {currentWord.en}
               </div>
-              <p className="text-xs text-neutral-400">
-                Doğru Azərbaycan tərcüməsini seçin
-              </p>
+              <button
+                type="button"
+                onClick={() => handleSpeak(currentWord.en)}
+                className="mt-4 rounded-full border border-neutral-800 px-4 py-1.5 text-xs text-neutral-400 transition hover:border-neutral-600 hover:text-white cursor-pointer"
+              >
+                🔊 Dinlə
+              </button>
             </div>
 
             {/* Cavab variantları */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {currentWord.options.map((option) => {
+            <div className="space-y-2.5">
+              {currentWord.options.map((option, i) => {
                 const isPicked = selectedOption === option;
                 const isRight = option === currentWord.az;
 
                 let btnStyle =
-                  "border-neutral-800 bg-neutral-950 text-neutral-200 hover:border-neutral-600";
+                  "border-neutral-800 hover:border-neutral-600 hover:bg-neutral-900";
+                let mark = String(i + 1);
 
-                if (selectedOption !== null) {
+                if (answered) {
                   if (isRight) {
-                    btnStyle =
-                      "border-emerald-600 bg-emerald-950/60 text-emerald-200";
+                    btnStyle = "border-emerald-600 bg-emerald-950/50 text-emerald-200";
+                    mark = "✓";
                   } else if (isPicked) {
-                    btnStyle =
-                      "border-rose-600 bg-rose-950/60 text-rose-200";
+                    btnStyle = "border-rose-600 bg-rose-950/50 text-rose-200";
+                    mark = "✗";
                   } else {
-                    btnStyle =
-                      "border-neutral-800/60 bg-neutral-950/40 text-neutral-500";
+                    btnStyle = "border-neutral-900 text-neutral-600";
                   }
                 }
 
@@ -410,43 +418,54 @@ export default function HomePage() {
                   <button
                     key={option}
                     type="button"
-                    disabled={selectedOption !== null}
+                    disabled={answered}
                     onClick={() => handleSelectOption(option)}
-                    className={`rounded-xl border px-4 py-3 text-left text-sm transition cursor-pointer disabled:cursor-default ${btnStyle}`}
+                    className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-base transition cursor-pointer disabled:cursor-default ${btnStyle}`}
                   >
+                    <span aria-hidden className="w-4 shrink-0 text-center text-xs opacity-60">
+                      {mark}
+                    </span>
                     {option}
                   </button>
                 );
               })}
             </div>
 
-            {/* Alt sətr: Status, səhv siyahısı qeydi və Növbəti söz düyməsi */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <div className="text-xs text-neutral-400 space-y-0.5">
-                <div>
-                  {selectedOption === null
-                    ? "Cavab seçin..."
-                    : selectedOption === currentWord.az
-                      ? `Doğru! ${logStatus ? `(${logStatus})` : ""}`
-                      : `Səhv — Doğru cavab: ${currentWord.az} ${logStatus ? `(${logStatus})` : ""}`}
-                </div>
+            {/* Nəticə və növbəti söz */}
+            <div className="space-y-3">
+              <div aria-live="polite" className="min-h-10 text-center text-sm">
+                {answered && (
+                  <p className={isAnswerRight ? "text-emerald-300" : "text-rose-300"}>
+                    {isAnswerRight ? "Doğru!" : `Səhv. Doğru cavab: ${currentWord.az}`}
+                  </p>
+                )}
                 {mistakeNotice && (
-                  <div className="text-[11px] text-neutral-300">
-                    {mistakeNotice}
-                  </div>
+                  <p className="mt-1 text-xs text-neutral-400">{mistakeNotice}</p>
+                )}
+                {(logStatus === "Baza xətası" || logStatus === "Şəbəkə xətası") && (
+                  <p className="mt-1 text-xs text-amber-400">
+                    Nəticə serverə göndərilmədi ({logStatus.toLowerCase()})
+                  </p>
                 )}
               </div>
-
               <button
                 type="button"
                 onClick={handleNextWord}
-                className="rounded-xl bg-white text-neutral-950 font-medium px-4 py-2 text-xs hover:bg-neutral-200 transition cursor-pointer"
+                className={
+                  answered
+                    ? primaryButton
+                    : "w-full py-3.5 text-sm text-neutral-500 hover:text-neutral-200 cursor-pointer"
+                }
               >
-                Növbəti söz →
+                {answered ? "Növbəti söz →" : "Keç →"}
               </button>
             </div>
           </>
         )}
+
+        <footer className="text-center text-xs text-neutral-500">
+          Öyrənilib {learnedIds.length}/{allWords.length} · Sessiyada doğru {sessionScore}
+        </footer>
       </div>
     </main>
   );
