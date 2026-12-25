@@ -61,3 +61,21 @@ body { background: #0d1020; color: #e9e6da; font-family: var(--font-handjet), mo
 .hp { width: 40%; height: 12px; background: #000a; box-shadow: 0 0 0 3px #3a4266; }
 .hp i { display: block; height: 100%; transition: width 0.4s steps(8); }
 .qlisten { border: 3px solid #e8a84c; color: #e8a84c; background: #171b30; }
+
+/* Yığcam görünüş: oyun bir ekrana sığsın */
+html { font-size: 16px; }
+.quest { padding-block: 8px; }
+.quest > div { gap: 8px; }
+.quest header > * + * { margin-top: 6px; }
+.qtitle { font-size: 1.8rem; line-height: 1; }
+.qhud { padding: 4px 10px; }
+.arena { height: 56px; }
+.arena svg { height: 56px; }
+.qcard { padding-block: 8px; }
+.qcard [lang="en"] { margin-top: 2px; font-size: 2.1rem; line-height: 1.1; }
+.qlisten { margin-top: 6px; padding-block: 2px; font-size: 1rem; }
+.ans > * + * { margin-top: 10px; }
+.ans > button { padding-block: 6px; }
+.quest [aria-live] { min-height: 1.5rem; }
+.qbig { padding-block: 8px; }
+.quest footer > span { margin-top: 2px; }
