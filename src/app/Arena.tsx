@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const XP_KEY = "vocab_xp";
+const RANKS = ["Çaylaq", "Kəşfiyyatçı", "Döyüşçü", "Usta", "Əfsanə"];
+const MAX_HP = 3; // oyunçunun canı
+const FOE_HP = 10; // rəqib 10 doğru cavaba yıxılır
 
 const PAL={k:'#05060d',c:'#2c6e73',C:'#45c4b0',s:'#d9a47a',g:'#e8a84c',w:'#e9e6da',r:'#6b6f8c',R:'#474b68',e:'#ff5d5d'};
 const HERO=['....kkkk........','...kCCCCk.....w.','..kCCCCCCk...ww.','..kCkkkkCk..ww..','..kCsksksk.ww...','..kCsssskkww....','...kkkkkkgw.....','..kcCCCcgsg.....','.kccCCCckg......','.kcckggkck......','.kck cCck.......','..k.kcck........','....kccck.......','...kck.kck......','...kkk.kkk......'];
@@ -36,14 +41,71 @@ box('#f1d9a0',126,12,8,12);box('#f1d9a0',124,14,12,8);
   return <canvas ref={ref} className="sky" width={160} height={100} aria-hidden="true" />;
 }
 
-export default function Arena({ mood }: { mood: "idle" | "happy" | "sad" }) {
+export default function Arena({ mood, name }: { mood: "idle" | "happy" | "sad"; name?: string }) {
+  const [prev, setPrev] = useState(mood);
+  const [battle, setBattle] = useState({ hp: MAX_HP, hits: 0, combo: 0 });
+  const [xp, setXp] = useState<number | null>(null);
+
+  useEffect(() => {
+    let saved = 0;
+    try {
+      saved = Number(localStorage.getItem(XP_KEY)) || 0;
+    } catch {}
+    setXp(saved);
+  }, []);
+
+  useEffect(() => {
+    if (xp === null) return;
+    try {
+      localStorage.setItem(XP_KEY, String(xp));
+    } catch {}
+  }, [xp]);
+
+  // Hər yeni cavabda canları və xalı yenilə
+  if (mood !== prev) {
+    setPrev(mood);
+    const over = battle.hp === 0 || battle.hits === FOE_HP;
+    if (mood === "happy") {
+      const combo = battle.combo + 1;
+      setBattle({ ...battle, hits: battle.hits + 1, combo });
+      setXp((v) => (v ?? 0) + 10 + Math.min(combo - 1, 5) * 2);
+    } else if (mood === "sad") {
+      setBattle({ ...battle, hp: battle.hp - 1, combo: 0 });
+    } else if (over) {
+      setBattle({ hp: MAX_HP, hits: 0, combo: battle.combo }); // yeni döyüş
+    }
+  }
+
   return (
     <>
       <Sky />
+      {name !== undefined && (
+        <>
+          <div className="qhud flex justify-between gap-3">
+            <span className="truncate text-amber-400">
+              {name} · {RANKS[Math.min(RANKS.length - 1, Math.floor((xp ?? 0) / 200))]}
+            </span>
+            <span className="shrink-0">{xp ?? 0} XP</span>
+          </div>
+          <div className="flex justify-between">
+            <div className="hp" role="img" aria-label={`Sənin canın: ${battle.hp}/${MAX_HP}`}>
+              <i style={{ width: `${(battle.hp / MAX_HP) * 100}%`, background: "#45c4b0" }} />
+            </div>
+            <div className="hp" role="img" aria-label={`Rəqibin canı: ${FOE_HP - battle.hits}/${FOE_HP}`}>
+              <i style={{ width: `${(1 - battle.hits / FOE_HP) * 100}%`, background: "#d0505a" }} />
+            </div>
+          </div>
+        </>
+      )}
       <div className={`arena ${mood}`}>
         <Sprite map={HERO} label="Qəhrəman" />
         <Sprite map={FOE} label="Daş nəhəng" />
       </div>
+      {name !== undefined && (battle.hp === 0 || battle.hits === FOE_HP) && (
+        <p role="status" className="text-center text-2xl text-amber-400">
+          {battle.hp === 0 ? "Məğlubiyyət! Növbəti sözdə yeni döyüş." : "Qələbə! Rəqib yıxıldı."}
+        </p>
+      )}
     </>
   );
 }

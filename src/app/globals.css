@@ -57,3 +57,7 @@ body { background: #0d1020; color: #e9e6da; font-family: var(--font-handjet), mo
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+.hp { width: 40%; height: 12px; background: #000a; box-shadow: 0 0 0 3px #3a4266; }
+.hp i { display: block; height: 100%; transition: width 0.4s steps(8); }
+.qlisten { border: 3px solid #e8a84c; color: #e8a84c; background: #171b30; }

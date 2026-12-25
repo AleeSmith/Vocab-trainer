@@ -390,7 +390,7 @@ export default function HomePage() {
     <main className="min-h-dvh bg-neutral-950 text-neutral-100 flex justify-center px-5 py-4 sm:items-center">
       <div className="flex w-full max-w-md flex-col gap-4">
         <h1 className="qtitle">VOCAB <span>QUEST</span></h1>
-        <Arena mood={!currentWord || !answered ? "idle" : isAnswerRight ? "happy" : "sad"} />
+        <Arena mood={!currentWord || !answered ? "idle" : isAnswerRight ? "happy" : "sad"} name={displayName} />
 
         {/* Üst panel: dəstə seçimi və istifadəçi adı */}
         <header className="qhud space-y-3">
@@ -497,9 +497,9 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => handleSpeak(currentWord.en)}
-                className="mt-4 rounded-full border border-neutral-800 px-4 py-1.5 text-xs text-neutral-400 transition hover:border-neutral-600 hover:text-white cursor-pointer"
+                className="qlisten mt-4 px-6 py-2 text-lg cursor-pointer"
               >
-                🔊 Dinlə
+                ♪ Dinlə
               </button>
             </div>
 
