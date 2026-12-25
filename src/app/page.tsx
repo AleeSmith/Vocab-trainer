@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import wordsData from "@/app/data/words.json";
@@ -7,6 +7,7 @@ import Countdown from "@/app/Countdown";
 import Leaderboard from "@/app/Leaderboard";
 import AuthScreen, { type Account } from "@/app/AuthScreen";
 import Link from "next/link";
+import Arena from "@/app/Arena";
 
 type WordItem = {
   id: number;
@@ -361,10 +362,10 @@ export default function HomePage() {
   });
 
   const primaryButton =
-    "w-full rounded-2xl bg-neutral-100 py-3.5 text-sm font-medium text-neutral-950 transition hover:bg-white cursor-pointer";
+    "qbig w-full rounded-2xl bg-neutral-100 py-3.5 text-sm font-medium text-neutral-950 transition hover:bg-white cursor-pointer";
 
   if (!isAuthReady) {
-    return <main className="min-h-dvh bg-neutral-950" />;
+    return <main className="quest min-h-dvh" />;
   }
 
   if (showAuth) {
@@ -388,8 +389,11 @@ export default function HomePage() {
   return (
     <main className="min-h-dvh bg-neutral-950 text-neutral-100 flex justify-center px-5 py-4 sm:items-center">
       <div className="flex w-full max-w-md flex-col gap-4">
+        <h1 className="qtitle">VOCAB <span>QUEST</span></h1>
+        <Arena mood={!currentWord || !answered ? "idle" : isAnswerRight ? "happy" : "sad"} />
+
         {/* Üst panel: dəstə seçimi və istifadəçi adı */}
-        <header className="space-y-3">
+        <header className="qhud space-y-3">
           <div className="flex items-center justify-between gap-3">
             <DeckPicker
               decks={decks}
@@ -477,7 +481,7 @@ export default function HomePage() {
         ) : (
           <>
             {/* Söz */}
-            <div className="py-3 text-center">
+            <div key={currentWord.id} className="qcard py-6 px-3 text-center">
               <div className="text-xs text-neutral-500">
                 {currentIndex + 1} / {filteredWords.length}
                 {Object.prototype.hasOwnProperty.call(
@@ -516,7 +520,7 @@ export default function HomePage() {
             )}
 
             {/* Cavab variantları */}
-            <div className="space-y-2.5">
+            <div className="ans space-y-4">
               {currentWord.options.map((option, i) => {
                 const isPicked = selectedOption === option;
                 const isRight = option === currentWord.az;
@@ -542,6 +546,7 @@ export default function HomePage() {
                     key={option}
                     type="button"
                     disabled={answered}
+                    data-state={answered ? (isRight ? "good" : isPicked ? "bad" : "off") : undefined}
                     onClick={() => handleSelectOption(option)}
                     className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-base transition cursor-pointer disabled:cursor-default ${btnStyle}`}
                   >
