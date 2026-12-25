@@ -77,13 +77,35 @@ export async function getSession(): Promise<{ token: string; user: User } | null
 }
 
 export async function accountOf(token: string, user: User) {
-  const [profile, admin] = await Promise.all([
+  const [profile, info] = await Promise.all([
     supabaseFetch(`/rest/v1/vocab_profiles?select=name&id=eq.${user.id}`, {}, token),
-    supabaseFetch("/rest/v1/rpc/is_vocab_admin", { method: "POST", body: "{}" }, token),
+    supabaseFetch("/rest/v1/rpc/vocab_my_info", { method: "POST", body: "{}" }, token),
   ]);
   const rows = profile.ok ? await profile.json() : [];
+  const me = info.ok ? await info.json() : null;
   return {
     name: String(rows[0]?.name ?? user.user_metadata?.name ?? "İstifadəçi"),
-    isAdmin: admin.ok && (await admin.json()) === true,
+    isAdmin: me?.isAdmin === true,
+    isTeacher: me?.role === "teacher",
   };
+}
+
+// Daxil olmuş istifadəçi adından baza funksiyasını çağırır. İcazəni baza yoxlayır (42501)
+export async function rpc(
+  name: string,
+  args: Record<string, unknown> = {}
+): Promise<{ data: unknown; error?: "login" | "forbidden" | "unavailable"; status: number }> {
+  const session = await getSession();
+  if (!session) return { data: null, error: "login", status: 401 };
+  const res = await supabaseFetch(
+    `/rest/v1/rpc/${name}`,
+    { method: "POST", body: JSON.stringify(args) },
+    session.token
+  );
+  const text = await res.text();
+  if (res.ok) return { data: text ? JSON.parse(text) : null, status: 200 };
+  console.error(`${name} failed:`, res.status, text);
+  return text.includes("42501")
+    ? { data: null, error: "forbidden", status: 403 }
+    : { data: null, error: "unavailable", status: 502 };
 }

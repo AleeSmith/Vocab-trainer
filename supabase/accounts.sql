@@ -1,6 +1,7 @@
 -- Hesablar, aylıq reytinq və admin panel.
 -- Supabase → SQL Editor-də bütöv işə salın (təkrar işə salmaq təhlükəsizdir).
 -- Parollar burada saxlanmır: onları Supabase Auth şifrələnmiş (hash) halda özü saxlayır.
+-- Bundan sonra roles.sql faylını da işə salın.
 
 alter table public.quiz_attempts
   add column if not exists user_id uuid references auth.users(id) on delete set null,

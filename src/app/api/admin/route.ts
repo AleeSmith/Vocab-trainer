@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSession, supabaseFetch } from "@/lib/supabase";
+import { getSession, rpc, supabaseFetch } from "@/lib/supabase";
 
 export async function GET() {
   try {
@@ -22,6 +22,20 @@ export async function GET() {
       );
     }
     return NextResponse.json(await res.json());
+  } catch {
+    return NextResponse.json({ error: "unavailable" }, { status: 502 });
+  }
+}
+
+export async function POST(req: Request) {
+  const body = await req.json().catch(() => null);
+  const role = body?.role;
+  if (!body?.user_id || (role !== "student" && role !== "teacher")) {
+    return NextResponse.json({ error: "invalid" }, { status: 400 });
+  }
+  try {
+    const { error, status } = await rpc("vocab_set_role", { p_user: String(body.user_id), p_role: role });
+    return NextResponse.json(error ? { error } : { ok: true }, { status });
   } catch {
     return NextResponse.json({ error: "unavailable" }, { status: 502 });
   }

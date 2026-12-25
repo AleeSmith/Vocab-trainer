@@ -588,6 +588,8 @@ export default function HomePage() {
           <span className="mt-2 flex justify-center gap-4 text-neutral-400">
             {account ? (
               <>
+                <Link href="/me" className="hover:text-white">Nəticələrim</Link>
+                {account.isTeacher && <Link href="/teacher" className="hover:text-white">Müəllim paneli</Link>}
                 {account.isAdmin && <Link href="/admin" className="hover:text-white">Admin panel</Link>}
                 <button type="button" onClick={handleLogout} className="hover:text-white cursor-pointer">
                   Çıxış

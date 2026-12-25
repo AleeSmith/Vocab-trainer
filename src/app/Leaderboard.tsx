@@ -72,7 +72,7 @@ export default function Leaderboard({ onOpenChange }: Props) {
             </button>
           </div>
           <p className="text-xs text-neutral-500">
-            Bu ay doğru cavabladığınız hər fərqli söz 10 xaldır.
+            Bu ay doğru cavablanan hər fərqli söz 10 xaldır. Reytinqdə yalnız tələbələr görünür.
           </p>
 
           {failed ? (

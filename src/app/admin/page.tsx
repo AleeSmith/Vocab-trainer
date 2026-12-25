@@ -1,9 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
+import { Card, DailyChart, Page, StudentReport, date, percent, type Report } from "@/app/Report";
 
 type User = {
+  id: string;
+  role: "student" | "teacher";
+  is_admin: boolean;
   name: string;
   email: string;
   registered: string;
@@ -24,27 +27,17 @@ type Stats = {
   modes: { mode: string; answers: number; correct: number; avg_ms: number | null }[];
 };
 
-const percent = (part: number, total: number) => (total ? `${Math.round((part / total) * 100)}%` : "—");
-const date = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("az-AZ") : "—");
-
 const ERRORS: Record<string, string> = {
   login: "Əvvəlcə ana səhifədə hesabınıza daxil olun.",
   forbidden: "Bu səhifə yalnız admin üçündür.",
-  unavailable: "Məlumatı oxumaq olmadı. accounts.sql faylının işə salındığını yoxlayın.",
+  unavailable: "Məlumatı oxumaq olmadı. accounts.sql və roles.sql fayllarının işə salındığını yoxlayın.",
 };
-
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="space-y-3 rounded-2xl border border-neutral-800 p-4">
-      <h2 className="text-sm font-semibold">{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 export default function AdminPage() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [report, setReport] = useState<Report | null>(null);
 
   useEffect(() => {
     fetch("/api/admin")
@@ -56,16 +49,26 @@ export default function AdminPage() {
       .catch(() => setError("Şəbəkə xətası"));
   }, []);
 
-  const peak = Math.max(1, ...(stats?.daily.map((d) => d.answers) ?? []));
+  const setRole = async (user: User, role: User["role"]) => {
+    setNotice("");
+    const res = await fetch("/api/admin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_id: user.id, role }),
+    }).catch(() => null);
+    if (!res?.ok) return setNotice("Rol dəyişmədi, yenidən yoxlayın.");
+    setStats((s) => s && { ...s, users: s.users.map((u) => (u.id === user.id ? { ...u, role } : u)) });
+    setNotice(`${user.name}: ${role === "teacher" ? "müəllim" : "tələbə"} oldu.`);
+  };
+
+  const openReport = async (id: string) => {
+    const res = await fetch(`/api/teacher?student=${id}`).catch(() => null);
+    if (res?.ok) setReport(await res.json());
+    else setNotice("Hesabatı açmaq olmadı.");
+  };
 
   return (
-    <main className="min-h-dvh bg-neutral-950 px-5 py-8 text-neutral-100">
-      <div className="mx-auto w-full max-w-4xl space-y-4">
-        <div className="flex items-center justify-between">
-          <h1 className="text-xl font-semibold">Admin panel</h1>
-          <Link href="/" className="text-sm text-neutral-400 hover:text-white">← Proqrama qayıt</Link>
-        </div>
-
+    <Page title="Admin panel">
         {!stats ? (
           <p role="status" className="text-sm text-neutral-400">{error || "Yüklənir..."}</p>
         ) : (
@@ -87,27 +90,14 @@ export default function AdminPage() {
               Qonaqlar: {stats.totals.guests} brauzer, {stats.totals.guestAnswers} cavab
             </p>
 
-            <Card title="Son 14 gün (cavab sayı)">
-              <div className="flex h-32 items-end gap-1">
-                {stats.daily.map((d) => (
-                  <div key={d.day} title={`${d.day}: ${d.answers}`} className="flex h-full flex-1 flex-col justify-end">
-                    <div className="rounded-t bg-emerald-500" style={{ height: `${(d.answers / peak) * 100}%` }} />
-                  </div>
-                ))}
-              </div>
-              <div className="flex justify-between text-xs text-neutral-500">
-                <span>{stats.daily[0]?.day}</span>
-                <span>ən çox: {peak}</span>
-                <span>{stats.daily.at(-1)?.day}</span>
-              </div>
-            </Card>
+            <DailyChart daily={stats.daily} />
 
             <Card title="İstifadəçilər">
               <div className="overflow-x-auto">
                 <table className="w-full whitespace-nowrap text-left text-sm">
                   <thead className="text-xs text-neutral-500">
                     <tr>
-                      {["Ad", "E-poçt", "Qeydiyyat", "Son aktivlik", "Cavab", "Doğru", "Söz", "Ay xalı"].map((h) => (
+                      {["Ad", "Rol", "E-poçt", "Qeydiyyat", "Son aktivlik", "Cavab", "Doğru", "Söz", "Ay xalı"].map((h) => (
                         <th key={h} className="py-1.5 pr-4 font-normal">{h}</th>
                       ))}
                     </tr>
@@ -115,7 +105,24 @@ export default function AdminPage() {
                   <tbody>
                     {stats.users.map((u) => (
                       <tr key={u.email} className="border-t border-neutral-900">
-                        <td className="py-2 pr-4">{u.name}</td>
+                        <td className="py-2 pr-4">
+                          <button type="button" onClick={() => openReport(u.id)} className="underline decoration-neutral-700 underline-offset-4 hover:text-white cursor-pointer">
+                            {u.name}
+                          </button>
+                        </td>
+                        <td className="pr-4">
+                          {u.is_admin ? "Admin" : (
+                            <select
+                              aria-label={`${u.name} rolu`}
+                              value={u.role}
+                              onChange={(e) => setRole(u, e.target.value as User["role"])}
+                              className="rounded-lg border border-neutral-800 bg-neutral-900 px-2 py-1 text-sm"
+                            >
+                              <option value="student">Tələbə</option>
+                              <option value="teacher">Müəllim</option>
+                            </select>
+                          )}
+                        </td>
                         <td className="pr-4 text-neutral-400">{u.email}</td>
                         <td className="pr-4 text-neutral-400">{date(u.registered)}</td>
                         <td className="pr-4 text-neutral-400">{date(u.last_active)}</td>
@@ -128,7 +135,10 @@ export default function AdminPage() {
                   </tbody>
                 </table>
               </div>
+              {notice && <p role="status" className="text-sm text-amber-300">{notice}</p>}
             </Card>
+
+            {report && <StudentReport report={report} onClose={() => setReport(null)} />}
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Card title="Ən çətin sözlər">
@@ -157,7 +167,6 @@ export default function AdminPage() {
             </div>
           </>
         )}
-      </div>
-    </main>
+    </Page>
   );
 }

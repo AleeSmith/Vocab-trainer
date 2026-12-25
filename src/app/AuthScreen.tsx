@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 
-export type Account = { name: string; isAdmin: boolean };
+export type Account = { name: string; isAdmin: boolean; isTeacher: boolean };
 
 type View = "signup" | "login" | "recover" | "guest";
 
