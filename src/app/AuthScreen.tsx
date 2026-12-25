@@ -1,5 +1,7 @@
 "use client";
 
+import Arena from "@/app/Arena";
+
 import React, { useState } from "react";
 
 export type Account = { name: string; isAdmin: boolean; isTeacher: boolean };
@@ -70,9 +72,10 @@ export default function AuthScreen({ guestId, guestName, onSignedIn, onGuest, on
   };
 
   return (
-    <main className="min-h-dvh bg-neutral-950 text-neutral-100 flex items-center justify-center p-6">
+    <main className="quest min-h-dvh text-neutral-100 flex items-center justify-center p-6">
       <form onSubmit={submit} className="w-full max-w-xs space-y-3 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">Vocab Trainer</h1>
+        <h1 className="qtitle">VOCAB <span>QUEST</span></h1>
+        <Arena mood="idle" />
         <p className="pb-2 text-sm text-neutral-400">{TITLES[view][0]}</p>
 
         {view === "signup" && (
