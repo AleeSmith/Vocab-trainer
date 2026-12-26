@@ -21,7 +21,8 @@ export async function GET() {
         { status: forbidden ? 403 : 502 }
       );
     }
-    return NextResponse.json({ ...(await res.json()), me: session.user.id });
+    const { data: owner } = await rpc("vocab_owner", {});
+    return NextResponse.json({ ...(await res.json()), me: session.user.id, owner: owner ?? null });
   } catch {
     return NextResponse.json({ error: "unavailable" }, { status: 502 });
   }

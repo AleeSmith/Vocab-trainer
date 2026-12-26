@@ -36,15 +36,32 @@ language sql stable security definer set search_path = '' as $$
   from public.vocab_profiles p where p.id = auth.uid();
 $$;
 
+-- Baş admin: rolu dəyişdirilə bilməz; admin təyin etmək və çıxarmaq yalnız ona aiddir.
+-- Bir dəfə SQL Editor-da təyin edilir:
+--   update public.vocab_admins set is_owner = true where user_id = (select id from auth.users where email = '...');
+alter table public.vocab_admins add column if not exists is_owner boolean not null default false;
+create unique index if not exists vocab_admins_one_owner on public.vocab_admins (is_owner) where is_owner;
+
+-- Panel üçün: baş adminin ID-si (yalnız adminlərə)
+create or replace function public.vocab_owner() returns uuid
+language sql stable security definer set search_path = '' as $$
+  select user_id from public.vocab_admins where is_owner and public.is_vocab_admin();
+$$;
+
 create or replace function public.vocab_set_role(p_user uuid, p_role text) returns void
 language plpgsql security definer set search_path = '' as $$
+declare is_boss boolean;
 begin
   if not public.is_vocab_admin() then
     raise exception 'not an admin' using errcode = '42501';
   end if;
-  -- Admin öz rolunu dəyişə bilməz ki, təsadüfən panel adminsiz qalmasın
-  if p_user = auth.uid() then
-    raise exception 'own role' using errcode = '42501';
+  select exists (select 1 from public.vocab_admins where user_id = auth.uid() and is_owner) into is_boss;
+  -- Öz rolunu və baş adminin rolunu heç kim dəyişə bilməz
+  if p_user = auth.uid() or exists (select 1 from public.vocab_admins where user_id = p_user and is_owner) then
+    raise exception 'protected role' using errcode = '42501';
+  end if;
+  if not is_boss and (p_role = 'admin' or exists (select 1 from public.vocab_admins where user_id = p_user)) then
+    raise exception 'owner only' using errcode = '42501';
   end if;
   if p_role = 'admin' then
     insert into public.vocab_admins (user_id) values (p_user) on conflict do nothing;
@@ -252,3 +269,5 @@ grant execute on function public.vocab_my_group(), public.vocab_my_info(),
   public.vocab_set_role(uuid, text), public.vocab_join_group(text), public.vocab_leave_group(),
   public.vocab_my_report(), public.vocab_student_report(uuid), public.vocab_teacher_stats()
   to authenticated;
+revoke all on function public.vocab_owner() from public, anon;
+grant execute on function public.vocab_owner() to authenticated;

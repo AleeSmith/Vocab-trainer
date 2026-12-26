@@ -24,6 +24,7 @@ type Stats = {
   daily: { day: string; answers: number }[];
   users: User[];
   me: string;
+  owner: string | null;
   hardest: { word: string; answers: number; wrong: number }[];
   modes: { mode: string; answers: number; correct: number; avg_ms: number | null }[];
 };
@@ -117,7 +118,7 @@ export default function AdminPage() {
                           </button>
                         </td>
                         <td className="pr-4">
-                          {u.id === stats.me ? "Admin (siz)" : (
+                          {u.id === stats.owner ? "Baş admin" : u.id === stats.me || (u.is_admin && stats.me !== stats.owner) ? (u.is_admin ? "Admin" : u.role === "teacher" ? "Müəllim" : "Tələbə") : (
                             <select
                               aria-label={`${u.name} rolu`}
                               value={u.is_admin ? "admin" : u.role}
@@ -126,7 +127,7 @@ export default function AdminPage() {
                             >
                               <option value="student">Tələbə</option>
                               <option value="teacher">Müəllim</option>
-                              <option value="admin">Admin</option>
+                              {stats.me === stats.owner && <option value="admin">Admin</option>}
                             </select>
                           )}
                         </td>
