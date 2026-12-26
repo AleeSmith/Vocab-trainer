@@ -43,6 +43,7 @@ body { background: #0d1020; color: #e9e6da; font-family: var(--font-handjet), mo
 .qcard [lang="en"] { font-size: 3rem; font-weight: 600; }
 .ans > button { animation: in 0.3s steps(4) backwards; }
 .ans > button:not(:disabled):hover { --line: #e8a84c; transform: translateY(-2px); }
+.ans > button[data-state="picked"] { --line: #e8a84c; background: #3a2c14; }
 .ans > button[data-state="good"] { --line: #45c4b0; background: #12433f; }
 .ans > button[data-state="bad"] { --line: #d0505a; background: #4a1b28; }
 .ans > button[data-state="off"] { opacity: 0.6; }

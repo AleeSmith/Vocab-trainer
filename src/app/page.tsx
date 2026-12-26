@@ -154,6 +154,11 @@ export default function HomePage() {
   const currentWord =
     filteredWords[currentIndex] || filteredWords[0] || undefined;
 
+  // Adi rejimdə klik yalnız seçir; nəticə «Təsdiqlə»dən sonra görünür
+  const [pick, setPick] = useState<{ key: string; option: string } | null>(null);
+  const cardKey = `${cardNo}-${currentWord?.id}`;
+  const pending = mode === "normal" && pick?.key === cardKey ? pick.option : null;
+
   // Hər yeni kartda variantlar yenidən qarışır, cavab verilənə qədər sabit qalır
   const options = useMemo(
     // Server tərəfdə ön-render zamanı qurulmur (Math.random)
@@ -319,6 +324,18 @@ export default function HomePage() {
     sendAttempt(currentWord.id, option);
   };
 
+  const handleOptionClick = (option: string) => {
+    if (selectedOption !== null) return;
+    if (mode === "fast") handleSelectOption(option);
+    else setPick({ key: cardKey, option });
+  };
+
+  const handleConfirm = () => {
+    if (pending === null) return;
+    setPick(null);
+    handleSelectOption(pending);
+  };
+
   const handleNextWord = () => {
     if (filteredWords.length === 0) return;
     setCardNo((n) => n + 1);
@@ -355,9 +372,16 @@ export default function HomePage() {
 
       const option = options[Number(e.key) - 1];
       if (option) {
-        handleSelectOption(option);
+        handleOptionClick(option);
       } else if (e.key.toLowerCase() === "s") {
         handleSpeak(currentWord.en);
+      } else if (
+        e.key === "Enter" &&
+        pending !== null &&
+        (!target.closest("button") || target.closest('[data-state="picked"]'))
+      ) {
+        e.preventDefault();
+        handleConfirm();
       } else if (
         e.key === "Enter" &&
         selectedOption !== null &&
@@ -537,6 +561,8 @@ export default function HomePage() {
                 let btnStyle =
                   "border-neutral-800 hover:border-neutral-600 hover:bg-neutral-900";
                 let mark = String(i + 1);
+                const isPending = pending === option;
+                if (isPending) btnStyle = "border-neutral-100 bg-neutral-800";
 
                 if (answered) {
                   if (isRight) {
@@ -555,8 +581,9 @@ export default function HomePage() {
                     key={option}
                     type="button"
                     disabled={answered}
-                    data-state={answered ? (isRight ? "good" : isPicked ? "bad" : "off") : undefined}
-                    onClick={() => handleSelectOption(option)}
+                    data-state={answered ? (isRight ? "good" : isPicked ? "bad" : "off") : isPending ? "picked" : undefined}
+                    aria-pressed={mode === "normal" && !answered ? isPending : undefined}
+                    onClick={() => handleOptionClick(option)}
                     className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-base transition cursor-pointer disabled:cursor-default ${btnStyle}`}
                   >
                     <span aria-hidden className="w-4 shrink-0 text-center text-xs opacity-60">
@@ -582,6 +609,16 @@ export default function HomePage() {
                   <p className="mt-1 text-xs text-neutral-400">{mistakeNotice}</p>
                 )}
               </div>
+              {mode === "normal" && !answered && (
+                <button
+                  type="button"
+                  onClick={handleConfirm}
+                  disabled={pending === null}
+                  className={`${primaryButton} disabled:cursor-default disabled:opacity-40`}
+                >
+                  Təsdiqlə
+                </button>
+              )}
               <button
                 type="button"
                 onClick={handleNextWord}
