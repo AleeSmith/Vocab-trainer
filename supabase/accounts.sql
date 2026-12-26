@@ -170,3 +170,6 @@ grant execute on function public.vocab_claim_history(text), public.is_vocab_admi
 
 -- ADMIN TƏYİNİ: saytda qeydiyyatdan keçəndən SONRA e-poçtunuzu yazıb bu sətri ayrıca işə salın:
 -- insert into public.vocab_admins select id from auth.users where email = 'SIZIN-EPOCT' on conflict do nothing;
+
+-- Cavablar açıq açarla oxunmasın (tətbiq yalnız yazır)
+drop policy if exists "Allow anonymous read" on public.quiz_attempts;
