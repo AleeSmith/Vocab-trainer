@@ -89,7 +89,7 @@ export default function Arena({ mood, name, turn = 0 }: { mood: "idle" | "happy"
             </span>
             <span className="shrink-0">{xp ?? 0} XP</span>
           </div>
-          <div className="hprow flex justify-between">
+          <div className="flex justify-between">
             <div className="hp" role="img" aria-label={`Sənin canın: ${battle.hp}/${MAX_HP}`}>
               <i style={{ width: `${(battle.hp / MAX_HP) * 100}%`, background: "#45c4b0" }} />
             </div>
