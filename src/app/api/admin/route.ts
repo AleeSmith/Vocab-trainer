@@ -21,7 +21,7 @@ export async function GET() {
         { status: forbidden ? 403 : 502 }
       );
     }
-    return NextResponse.json(await res.json());
+    return NextResponse.json({ ...(await res.json()), me: session.user.id });
   } catch {
     return NextResponse.json({ error: "unavailable" }, { status: 502 });
   }
@@ -30,7 +30,7 @@ export async function GET() {
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   const role = body?.role;
-  if (!body?.user_id || (role !== "student" && role !== "teacher")) {
+  if (!body?.user_id || (role !== "student" && role !== "teacher" && role !== "admin")) {
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
   try {

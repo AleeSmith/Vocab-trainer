@@ -23,9 +23,13 @@ type Stats = {
   totals: { users: number; answers: number; correct: number; active7: number; guests: number; guestAnswers: number };
   daily: { day: string; answers: number }[];
   users: User[];
+  me: string;
   hardest: { word: string; answers: number; wrong: number }[];
   modes: { mode: string; answers: number; correct: number; avg_ms: number | null }[];
 };
+
+type Role = User["role"] | "admin";
+const ROLE_NAMES: Record<Role, string> = { student: "tələbə", teacher: "müəllim", admin: "admin" };
 
 const ERRORS: Record<string, string> = {
   login: "Əvvəlcə ana səhifədə hesabınıza daxil olun.",
@@ -49,16 +53,18 @@ export default function AdminPage() {
       .catch(() => setError("Şəbəkə xətası"));
   }, []);
 
-  const setRole = async (user: User, role: User["role"]) => {
+  const setRole = async (user: User, role: Role) => {
     setNotice("");
+    if (role === "admin" && !window.confirm(`${user.name} admin olsun? Admin bütün istifadəçiləri və e-poçtları görür, rolları dəyişə bilir.`)) return;
     const res = await fetch("/api/admin", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ user_id: user.id, role }),
     }).catch(() => null);
     if (!res?.ok) return setNotice("Rol dəyişmədi, yenidən yoxlayın.");
-    setStats((s) => s && { ...s, users: s.users.map((u) => (u.id === user.id ? { ...u, role } : u)) });
-    setNotice(`${user.name}: ${role === "teacher" ? "müəllim" : "tələbə"} oldu.`);
+    const change = role === "admin" ? { is_admin: true } : { is_admin: false, role };
+    setStats((s) => s && { ...s, users: s.users.map((u) => (u.id === user.id ? { ...u, ...change } : u)) });
+    setNotice(`${user.name}: ${ROLE_NAMES[role]} oldu.`);
   };
 
   const openReport = async (id: string) => {
@@ -111,15 +117,16 @@ export default function AdminPage() {
                           </button>
                         </td>
                         <td className="pr-4">
-                          {u.is_admin ? "Admin" : (
+                          {u.id === stats.me ? "Admin (siz)" : (
                             <select
                               aria-label={`${u.name} rolu`}
-                              value={u.role}
-                              onChange={(e) => setRole(u, e.target.value as User["role"])}
+                              value={u.is_admin ? "admin" : u.role}
+                              onChange={(e) => setRole(u, e.target.value as Role)}
                               className="rounded-lg border border-neutral-800 bg-neutral-900 px-2 py-1 text-sm"
                             >
                               <option value="student">Tələbə</option>
                               <option value="teacher">Müəllim</option>
+                              <option value="admin">Admin</option>
                             </select>
                           )}
                         </td>

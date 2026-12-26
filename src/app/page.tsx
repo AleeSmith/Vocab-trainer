@@ -8,6 +8,7 @@ import Leaderboard from "@/app/Leaderboard";
 import AuthScreen, { type Account } from "@/app/AuthScreen";
 import Link from "next/link";
 import Arena from "@/app/Arena";
+import { buildOptions } from "@/app/options";
 
 type WordItem = {
   id: number;
@@ -152,6 +153,14 @@ export default function HomePage() {
 
   const currentWord =
     filteredWords[currentIndex] || filteredWords[0] || undefined;
+
+  // Hər yeni kartda variantlar yenidən qarışır, cavab verilənə qədər sabit qalır
+  const options = useMemo(
+    // Server tərəfdə ön-render zamanı qurulmur (Math.random)
+    () => (isAuthReady && currentWord ? buildOptions(currentWord, allWords) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [currentWord?.id, cardNo, isAuthReady]
+  );
 
   const saveMistakeStreaks = (next: MistakeStreaks) => {
     setMistakeStreaks(next);
@@ -344,7 +353,7 @@ export default function HomePage() {
         return;
       }
 
-      const option = currentWord.options[Number(e.key) - 1];
+      const option = options[Number(e.key) - 1];
       if (option) {
         handleSelectOption(option);
       } else if (e.key.toLowerCase() === "s") {
@@ -521,7 +530,7 @@ export default function HomePage() {
 
             {/* Cavab variantları */}
             <div className="ans space-y-4">
-              {currentWord.options.map((option, i) => {
+              {options.map((option, i) => {
                 const isPicked = selectedOption === option;
                 const isRight = option === currentWord.az;
 

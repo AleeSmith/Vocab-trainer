@@ -42,6 +42,15 @@ begin
   if not public.is_vocab_admin() then
     raise exception 'not an admin' using errcode = '42501';
   end if;
+  -- Admin öz rolunu dəyişə bilməz ki, təsadüfən panel adminsiz qalmasın
+  if p_user = auth.uid() then
+    raise exception 'own role' using errcode = '42501';
+  end if;
+  if p_role = 'admin' then
+    insert into public.vocab_admins (user_id) values (p_user) on conflict do nothing;
+    return;
+  end if;
+  delete from public.vocab_admins where user_id = p_user;
   update public.vocab_profiles set role = p_role where id = p_user;
   if p_role = 'teacher' then
     insert into public.vocab_groups (teacher_id, code)
