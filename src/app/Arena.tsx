@@ -7,9 +7,10 @@ const RANKS = ["Çaylaq", "Kəşfiyyatçı", "Döyüşçü", "Usta", "Əfsanə"]
 const MAX_HP = 3; // oyunçunun canı
 const FOE_HP = 10; // rəqib 10 doğru cavaba yıxılır
 
-const PAL={k:'#05060d',c:'#2c6e73',C:'#45c4b0',s:'#d9a47a',g:'#e8a84c',w:'#e9e6da',r:'#6b6f8c',R:'#474b68',e:'#ff5d5d'};
-const HERO=['....kkkk........','...kCCCCk.....w.','..kCCCCCCk...ww.','..kCkkkkCk..ww..','..kCsksksk.ww...','..kCsssskkww....','...kkkkkkgw.....','..kcCCCcgsg.....','.kccCCCckg......','.kcckggkck......','.kck cCck.......','..k.kcck........','....kccck.......','...kck.kck......','...kkk.kkk......'];
-const FOE=['....kkkkkkk.....','...krrrrrrrk....','...krekrrekk....','...krrrrrrRk....','.kkkkRRRRRkkkk..','krrrkrrrrrkrrRk.','krrRkrrggrrkrRk.','krRk.krggrk.kRk.','krrk.krrrrk.krk.','kRRk.kRRRRk.kRk.','.kk..krkkrk..kk.','....krrk.krrk...','....kRRk.kRRk...','...kkkkk.kkkkk..'];
+const PAL={k:'#05060d',s:'#d9a47a',g:'#e8a84c',w:'#e9e6da',y:'#ffe66b',b:'#4a7bd0',B:'#2d4f8f',p:'#6b3f9e',P:'#3f2561',e:'#ff5d5d'};
+// Öz personajlarımız: ildırım döyüşçüsü və qaranlıq sehrbaz
+const HERO=['.............yy.','....kkkk....yy..','...kggggk..yy...','..kgggggkk.yyyy.','..kgkkkkgk...yy.','..kwskskwk..yy..','..kwsssswk.yy...','...kkwwkk..g....','..kbbbbbbkkg....','.kBbbyybbssg....','.kBbbbybbkkg....','.kBkggggk..g....','.kBkbbkbbk.g....','..kkBBkBBk......','...kkkkkkk......'];
+const FOE=['..e..........e..','..ee........ee..','..kekkkkkkkkek..','...kPPPPPPPPk...','.y.kPkkkkkkPk...','yyykPkekkekPk...','.y.kPkkkkkkPk...','.g.kkPPPPPPkk...','.gkPppPggPppPk..','.gsPpppggpppPk..','.gkPpppppppppk..','.g.kPpppppppPk..','.g.kPpppppppPk..','.gkPPppppppPPPk.','..kkkkkkkkkkkkk.'];
 
 function Sprite({ map, label }: { map: string[]; label: string }) {
   return (
@@ -88,7 +89,7 @@ export default function Arena({ mood, name, turn = 0 }: { mood: "idle" | "happy"
             </span>
             <span className="shrink-0">{xp ?? 0} XP</span>
           </div>
-          <div className="flex justify-between">
+          <div className="hprow flex justify-between">
             <div className="hp" role="img" aria-label={`Sənin canın: ${battle.hp}/${MAX_HP}`}>
               <i style={{ width: `${(battle.hp / MAX_HP) * 100}%`, background: "#45c4b0" }} />
             </div>
@@ -99,8 +100,8 @@ export default function Arena({ mood, name, turn = 0 }: { mood: "idle" | "happy"
         </>
       )}
       <div className={`arena ${mood}`}>
-        <Sprite map={HERO} label="Qəhrəman" />
-        <Sprite map={FOE} label="Daş nəhəng" />
+        <Sprite map={HERO} label="İldırım döyüşçüsü" />
+        <Sprite map={FOE} label="Qaranlıq sehrbaz" />
       </div>
       {name !== undefined && (battle.hp === 0 || battle.hits === FOE_HP) && (
         <p role="status" className="text-center text-2xl text-amber-400">
