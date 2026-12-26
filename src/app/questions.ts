@@ -16,8 +16,20 @@ export const KIND_TIME_MS: Record<Kind, number> = { en2az: 7000, az2en: 7000, wr
 const sentences: Record<string, string> = sentencesData;
 export const sentenceFor = (word: Word) => sentences[word.id] as string | undefined;
 
-// Ardıcıl iki sual eyni tipdə olmur
-export function pickKind(word: Word, previous: Kind | null): Kind {
+// İstifadəçinin seçdiyi bölmə
+export type Format = "translate" | "cloze" | "write" | "mixed";
+export const FORMATS: [Format, string][] = [
+  ["translate", "Tərcümə"],
+  ["cloze", "Cümlə"],
+  ["write", "Yazı"],
+  ["mixed", "Qarışıq"],
+];
+
+export function pickKind(word: Word, previous: Kind | null, format: Format): Kind {
+  if (format === "cloze" || format === "write") return format;
+  // Tərcümə: hər iki istiqamət
+  if (format === "translate") return Math.random() < 0.5 ? "en2az" : "az2en";
+  // Qarışıqda ardıcıl iki sual eyni tipdə olmur
   const kinds: Kind[] = ["en2az", "az2en", "write"];
   if (sentenceFor(word)) kinds.push("cloze");
   const rest = kinds.filter((k) => k !== previous);

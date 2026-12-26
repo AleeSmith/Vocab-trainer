@@ -8,7 +8,7 @@ import Leaderboard from "@/app/Leaderboard";
 import AuthScreen, { type Account } from "@/app/AuthScreen";
 import Link from "next/link";
 import Arena from "@/app/Arena";
-import { buildOptions, isCorrect, pickKind, sentenceFor, KIND_LABEL, KIND_TIME_MS, type Kind } from "@/app/questions";
+import { buildOptions, isCorrect, pickKind, sentenceFor, FORMATS, KIND_LABEL, KIND_TIME_MS, type Format, type Kind } from "@/app/questions";
 
 type WordItem = {
   id: number;
@@ -30,6 +30,7 @@ const MISTAKES_KEY = "vocab_mistake_streaks";
 const MISTAKES_DECK = "__MISTAKES__";
 const CLEAR_STREAK_TARGET = 2; // Səhv siyahısından çıxmaq üçün ardıcıl doğru sayı
 const MODE_KEY = "vocab_mode";
+const FORMAT_KEY = "vocab_format";
 const TIMED_OUT = ""; // selectedOption: vaxt bitdi, heç nə seçilmədi
 
 type Mode = "normal" | "fast";
@@ -49,6 +50,7 @@ export default function HomePage() {
   const [result, setResult] = useState<Result | null>(null);
   const [answerNo, setAnswerNo] = useState<number>(0);
   const [lastKind, setLastKind] = useState<Kind | null>(null);
+  const [format, setFormat] = useState<Format>("translate");
   const [learnedIds, setLearnedIds] = useState<number[]>([]);
   const [mistakeStreaks, setMistakeStreaks] = useState<MistakeStreaks>({});
   // «Səhv etdiklərim» dəstəsi: cavab zamanı siyahı sürüşməsin deyə ayrıca saxlanılır
@@ -75,6 +77,8 @@ export default function HomePage() {
     const savedNick = localStorage.getItem(NICKNAME_KEY) || "";
     setNickname(savedNick);
     if (localStorage.getItem(MODE_KEY) === "fast") setMode("fast");
+    const savedFormat = FORMATS.find(([f]) => f === localStorage.getItem(FORMAT_KEY));
+    if (savedFormat) setFormat(savedFormat[0]);
 
     try {
       const rawLearned = localStorage.getItem(LEARNED_KEY);
@@ -144,13 +148,19 @@ export default function HomePage() {
     [mistakeStreaks]
   );
 
-  const filteredWords = useMemo(() => {
+  const deckWords = useMemo(() => {
     if (selectedDeck === "All") return allWords;
     if (selectedDeck === MISTAKES_DECK) {
       return allWords.filter((w) => mistakeQueue.includes(w.id));
     }
     return allWords.filter((w) => w.deck === selectedDeck);
   }, [allWords, selectedDeck, mistakeQueue]);
+
+  // «Cümlə» bölməsində yalnız cümləsi olan sözlər
+  const filteredWords = useMemo(
+    () => (format === "cloze" ? deckWords.filter((w) => sentenceFor(w)) : deckWords),
+    [deckWords, format]
+  );
 
   const currentWord =
     filteredWords[currentIndex] || filteredWords[0] || undefined;
@@ -161,7 +171,7 @@ export default function HomePage() {
   // Server tərəfdə ön-render zamanı qurulmur (Math.random)
   const question = useMemo(() => {
     if (!isAuthReady || !currentWord) return null;
-    const kind = pickKind(currentWord, lastKind);
+    const kind = pickKind(currentWord, lastKind, format);
     return { kind, options: buildOptions(currentWord, allWords, kind) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentWord?.id, cardNo, isAuthReady]);
@@ -251,6 +261,16 @@ export default function HomePage() {
     setIsStarted(false);
     setMode(next);
     localStorage.setItem(MODE_KEY, next);
+  };
+
+  const handleFormatChange = (next: Format) => {
+    if (next === format) return;
+    setFormat(next);
+    localStorage.setItem(FORMAT_KEY, next);
+    setIsStarted(false);
+    setCardNo((n) => n + 1);
+    setCurrentIndex(0);
+    setResult(null);
   };
 
   const handleDeckChange = (newDeck: string) => {
@@ -444,6 +464,21 @@ export default function HomePage() {
               </button>
             ))}
           </div>
+          <div role="group" aria-label="Sual formatı" className="grid grid-cols-4 gap-1 text-sm">
+            {FORMATS.map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={format === value}
+                onClick={() => handleFormatChange(value)}
+                className={`rounded-full py-2 transition cursor-pointer ${
+                  format === value ? "bg-neutral-100 text-neutral-950" : "text-neutral-400 hover:text-white"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </header>
 
         {/* Əvvəlki sualın nəticəsi */}
@@ -465,11 +500,13 @@ export default function HomePage() {
         {!currentWord ? (
           <div className="space-y-6 py-16 text-center">
             <p className="text-neutral-300">
-              {selectedDeck === MISTAKES_DECK
+              {format === "cloze" && deckWords.length > 0
+                ? "Bu dəstədə hələ cümlə yoxdur. «Adjectives 1-50» dəstəsini və ya başqa formatı seçin."
+                : selectedDeck === MISTAKES_DECK
                 ? "Səhv etdiyiniz söz qalmayıb 🎉"
                 : "Söz bazası tapılmadı."}
             </p>
-            {selectedDeck === MISTAKES_DECK && (
+            {selectedDeck === MISTAKES_DECK && deckWords.length === 0 && (
               <button
                 type="button"
                 onClick={() => handleDeckChange("All")}
