@@ -8,7 +8,7 @@ import Leaderboard from "@/app/Leaderboard";
 import AuthScreen, { type Account } from "@/app/AuthScreen";
 import Link from "next/link";
 import Arena from "@/app/Arena";
-import { buildOptions } from "@/app/options";
+import { buildOptions, isCorrect, pickKind, sentenceFor, KIND_LABEL, KIND_TIME_MS, type Kind } from "@/app/questions";
 
 type WordItem = {
   id: number;
@@ -17,6 +17,9 @@ type WordItem = {
   az: string;
   options: string[];
 };
+
+// Cavabın nəticəsi növbəti sual açılandan sonra göstərilir
+type Result = { correct: boolean; timedOut: boolean; answer: string; en: string; az: string; note: string };
 
 type MistakeStreaks = Record<number, number>; // word.id -> ardıcıl doğru cavab sayı
 
@@ -27,9 +30,6 @@ const MISTAKES_KEY = "vocab_mistake_streaks";
 const MISTAKES_DECK = "__MISTAKES__";
 const CLEAR_STREAK_TARGET = 2; // Səhv siyahısından çıxmaq üçün ardıcıl doğru sayı
 const MODE_KEY = "vocab_mode";
-const ANSWER_TIME_MS = 7000; // Sürətli rejimdə cavab vaxtı
-const CORRECT_PAUSE_MS = 700; // Cavabdan sonra növbəti sözə qədər
-const WRONG_PAUSE_MS = 1500; // Doğru cavabı görmək üçün bir az çox
 const TIMED_OUT = ""; // selectedOption: vaxt bitdi, heç nə seçilmədi
 
 type Mode = "normal" | "fast";
@@ -46,12 +46,13 @@ export default function HomePage() {
 
   const [selectedDeck, setSelectedDeck] = useState<string>("All");
   const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
+  const [answerNo, setAnswerNo] = useState<number>(0);
+  const [lastKind, setLastKind] = useState<Kind | null>(null);
   const [learnedIds, setLearnedIds] = useState<number[]>([]);
   const [mistakeStreaks, setMistakeStreaks] = useState<MistakeStreaks>({});
   // «Səhv etdiklərim» dəstəsi: cavab zamanı siyahı sürüşməsin deyə ayrıca saxlanılır
   const [mistakeQueue, setMistakeQueue] = useState<number[]>([]);
-  const [mistakeNotice, setMistakeNotice] = useState<string>("");
   const [sessionScore, setSessionScore] = useState<number>(0);
 
   const [mode, setMode] = useState<Mode>("normal");
@@ -154,18 +155,22 @@ export default function HomePage() {
   const currentWord =
     filteredWords[currentIndex] || filteredWords[0] || undefined;
 
-  // Adi rejimdə klik yalnız seçir; nəticə «Təsdiqlə»dən sonra görünür
-  const [pick, setPick] = useState<{ key: string; option: string } | null>(null);
   const cardKey = `${cardNo}-${currentWord?.id}`;
-  const pending = mode === "normal" && pick?.key === cardKey ? pick.option : null;
 
-  // Hər yeni kartda variantlar yenidən qarışır, cavab verilənə qədər sabit qalır
-  const options = useMemo(
-    // Server tərəfdə ön-render zamanı qurulmur (Math.random)
-    () => (isAuthReady && currentWord ? buildOptions(currentWord, allWords) : []),
+  // Sual tipi və variantlar kart dəyişənə qədər sabit qalır.
+  // Server tərəfdə ön-render zamanı qurulmur (Math.random)
+  const question = useMemo(() => {
+    if (!isAuthReady || !currentWord) return null;
+    const kind = pickKind(currentWord, lastKind);
+    return { kind, options: buildOptions(currentWord, allWords, kind) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [currentWord?.id, cardNo, isAuthReady]
-  );
+  }, [currentWord?.id, cardNo, isAuthReady]);
+  const kind: Kind = question?.kind ?? "en2az";
+  const options = question?.options ?? [];
+
+  // Seçilən və ya yazılan, hələ göndərilməmiş cavab
+  const [draft, setDraft] = useState<{ key: string; value: string }>({ key: "", value: "" });
+  const answer = draft.key === cardKey ? draft.value : "";
 
   const saveMistakeStreaks = (next: MistakeStreaks) => {
     setMistakeStreaks(next);
@@ -206,7 +211,7 @@ export default function HomePage() {
     setIsStarted(false);
   };
 
-  const sendAttempt = async (wordId: number, option: string) => {
+  const sendAttempt = async (wordId: number, option: string, asked: Kind) => {
     if (!playerId || !displayName) return;
     try {
       const res = await fetch("/api/attempt", {
@@ -217,6 +222,7 @@ export default function HomePage() {
           nickname: displayName,
           word_id: wordId,
           selected_option: option,
+          kind: asked,
           mode,
           answer_ms: Date.now() - shownAtRef.current,
         }),
@@ -236,7 +242,7 @@ export default function HomePage() {
   const isWaiting = mode === "fast" && !isStarted;
 
   const handleStart = () => {
-    if (selectedOption !== null) handleNextWord();
+    setCardNo((n) => n + 1);
     setIsStarted(true);
   };
 
@@ -247,22 +253,13 @@ export default function HomePage() {
     localStorage.setItem(MODE_KEY, next);
   };
 
-  const handleTimeout = () => {
-    if (!currentWord || selectedOption !== null) return;
-    setSelectedOption(TIMED_OUT);
-    saveMistakeStreaks({ ...mistakeStreaks, [currentWord.id]: 0 });
-    setMistakeNotice("«Səhv etdiklərim» siyahısına əlavə edildi");
-    sendAttempt(currentWord.id, TIMED_OUT);
-  };
-
   const handleDeckChange = (newDeck: string) => {
     setSelectedDeck(newDeck);
     setIsStarted(false);
     setCardNo((n) => n + 1);
     if (newDeck === MISTAKES_DECK) setMistakeQueue(mistakeIds);
     setCurrentIndex(0);
-    setSelectedOption(null);
-    setMistakeNotice("");
+    setResult(null);
   };
 
   const handleSpeak = (text: string) => {
@@ -274,91 +271,69 @@ export default function HomePage() {
     window.speechSynthesis.speak(utterance);
   };
 
-  const handleSelectOption = (option: string) => {
-    if (!currentWord || selectedOption !== null) return;
+  // Növbəti karta keçid. Siyahıdan çıxmış söz «Səhv etdiklərim» növbəsindən silinir
+  const advance = (removeCurrent: boolean) => {
+    if (filteredWords.length === 0) return;
+    setCardNo((n) => n + 1);
+    setLastKind(kind);
+    if (removeCurrent && currentWord) {
+      setMistakeQueue((prev) => prev.filter((id) => id !== currentWord.id));
+      setCurrentIndex((prev) => (prev < filteredWords.length - 1 ? prev : 0));
+      return;
+    }
+    setCurrentIndex((prev) => (prev + 1) % filteredWords.length);
+  };
 
-    setSelectedOption(option);
-    setMistakeNotice("");
-    const isCorrect = option === currentWord.az;
-    const wasInMistakes = Object.prototype.hasOwnProperty.call(
-      mistakeStreaks,
-      currentWord.id
-    );
+  const submit = (value: string) => {
+    if (!currentWord) return;
+    const correct = isCorrect(kind, currentWord, value, allWords);
+    const streaks = { ...mistakeStreaks };
+    let note = "";
 
-    if (isCorrect) {
+    if (correct) {
       setSessionScore((prev) => prev + 1);
       if (!learnedIds.includes(currentWord.id)) {
         const updated = [...learnedIds, currentWord.id];
         setLearnedIds(updated);
         localStorage.setItem(LEARNED_KEY, JSON.stringify(updated));
       }
-
-      if (wasInMistakes) {
-        const nextStreak = (mistakeStreaks[currentWord.id] || 0) + 1;
+      if (currentWord.id in streaks) {
+        const nextStreak = (streaks[currentWord.id] || 0) + 1;
         if (nextStreak >= CLEAR_STREAK_TARGET) {
-          const updatedStreaks = { ...mistakeStreaks };
-          delete updatedStreaks[currentWord.id];
-          saveMistakeStreaks(updatedStreaks);
-          setMistakeNotice("Səhv etdiklərim siyahısından çıxarıldı!");
+          delete streaks[currentWord.id];
+          note = "Səhv etdiklərim siyahısından çıxarıldı!";
         } else {
-          const updatedStreaks = {
-            ...mistakeStreaks,
-            [currentWord.id]: nextStreak,
-          };
-          saveMistakeStreaks(updatedStreaks);
-          const remaining = CLEAR_STREAK_TARGET - nextStreak;
-          setMistakeNotice(
-            `Siyahıdan çıxmaq üçün ardıcıl ${remaining} dəfə də doğru cavab verin`
-          );
+          streaks[currentWord.id] = nextStreak;
+          note = `Siyahıdan çıxmaq üçün ardıcıl ${CLEAR_STREAK_TARGET - nextStreak} dəfə də doğru cavab verin`;
         }
       }
     } else {
-      const updatedStreaks: MistakeStreaks = {
-        ...mistakeStreaks,
-        [currentWord.id]: 0,
-      };
-      saveMistakeStreaks(updatedStreaks);
-      setMistakeNotice("«Səhv etdiklərim» siyahısına əlavə edildi");
+      streaks[currentWord.id] = 0;
+      note = "«Səhv etdiklərim» siyahısına əlavə edildi";
     }
-
-    sendAttempt(currentWord.id, option);
+    saveMistakeStreaks(streaks);
+    setResult({ correct, timedOut: value === TIMED_OUT, answer: value, en: currentWord.en, az: currentWord.az, note });
+    setAnswerNo((n) => n + 1);
+    sendAttempt(currentWord.id, value, kind);
+    advance(selectedDeck === MISTAKES_DECK && !(currentWord.id in streaks));
   };
 
-  const handleOptionClick = (option: string) => {
-    if (selectedOption !== null) return;
-    if (mode === "fast") handleSelectOption(option);
-    else setPick({ key: cardKey, option });
+  const skip = () => {
+    setResult(null);
+    advance(false);
   };
 
-  const handleConfirm = () => {
-    if (pending === null) return;
-    setPick(null);
-    handleSelectOption(pending);
+  const confirmAnswer = () => {
+    if (answer.trim()) submit(answer);
   };
 
-  const handleNextWord = () => {
-    if (filteredWords.length === 0) return;
-    setCardNo((n) => n + 1);
-    setSelectedOption(null);
-    setMistakeNotice("");
-
-    // Siyahıdan çıxmış sözü yalnız indi növbədən sil; indeks artıq növbəti sözü göstərir
-    if (
-      selectedDeck === MISTAKES_DECK &&
-      currentWord &&
-      !mistakeIds.includes(currentWord.id)
-    ) {
-      setMistakeQueue((prev) => prev.filter((id) => id !== currentWord.id));
-      setCurrentIndex((prev) =>
-        prev < filteredWords.length - 1 ? prev : 0
-      );
-      return;
-    }
-
-    setCurrentIndex((prev) => (prev + 1) % filteredWords.length);
+  // Sürətli rejimdə variant kliki dərhal cavab sayılır
+  const chooseOption = (option: string) => {
+    if (mode === "fast") submit(option);
+    else setDraft({ key: cardKey, value: option });
   };
 
-  // Klaviatura: 1–4 cavab, Enter növbəti söz, S tələffüz
+  // Klaviatura: 1–4 seçim, Enter cavabı göndərir, S tələffüz (yalnız ingiliscə söz görünəndə)
   useEffect(() => {
     if (showAuth) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -372,22 +347,16 @@ export default function HomePage() {
 
       const option = options[Number(e.key) - 1];
       if (option) {
-        handleOptionClick(option);
-      } else if (e.key.toLowerCase() === "s") {
+        chooseOption(option);
+      } else if (e.key.toLowerCase() === "s" && kind === "en2az") {
         handleSpeak(currentWord.en);
       } else if (
         e.key === "Enter" &&
-        pending !== null &&
+        answer &&
         (!target.closest("button") || target.closest('[data-state="picked"]'))
       ) {
         e.preventDefault();
-        handleConfirm();
-      } else if (
-        e.key === "Enter" &&
-        selectedOption !== null &&
-        !target.closest("button")
-      ) {
-        handleNextWord();
+        confirmAnswer();
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -413,8 +382,6 @@ export default function HomePage() {
     );
   }
 
-  const answered = selectedOption !== null;
-  const isAnswerRight = answered && selectedOption === currentWord?.az;
   const progress = currentWord
     ? ((currentIndex + 1) / filteredWords.length) * 100
     : 0;
@@ -423,7 +390,7 @@ export default function HomePage() {
     <main className="min-h-dvh bg-neutral-950 text-neutral-100 flex justify-center px-5 py-4 sm:items-center">
       <div className="flex w-full max-w-md flex-col gap-4">
         <h1 className="qtitle">VOCAB <span>QUEST</span></h1>
-        <Arena mood={!currentWord || !answered ? "idle" : isAnswerRight ? "happy" : "sad"} name={displayName} />
+        <Arena mood={!result ? "idle" : result.correct ? "happy" : "sad"} turn={answerNo} name={displayName} />
 
         {/* Üst panel: dəstə seçimi və istifadəçi adı */}
         <header className="qhud space-y-3">
@@ -460,7 +427,7 @@ export default function HomePage() {
           <div className="flex gap-1 rounded-full bg-neutral-900 p-1 text-sm">
             {([
               ["normal", "Adi"],
-              ["fast", "⚡ Sürətli · 7 san"],
+              ["fast", "⚡ Sürətli"],
             ] as const).map(([value, label]) => (
               <button
                 key={value}
@@ -478,6 +445,22 @@ export default function HomePage() {
             ))}
           </div>
         </header>
+
+        {/* Əvvəlki sualın nəticəsi */}
+        <div aria-live="polite">
+          {result && (
+            <div className={`qresult rounded-2xl border px-4 py-3 text-sm ${result.correct ? "border-emerald-600 text-emerald-300" : "border-rose-600 text-rose-300"}`}>
+              <p>
+                Əvvəlki sual: {result.correct ? "Doğru ✓" : result.timedOut ? "Vaxt bitdi ✗" : `Səhv ✗ (cavabınız: ${result.answer})`}
+              </p>
+              <p className="text-neutral-200">
+                <span lang="en">{result.en}</span> — {result.az}{" "}
+                <button type="button" aria-label="Dinlə" onClick={() => handleSpeak(result.en)} className="cursor-pointer">♪</button>
+              </p>
+              {result.note && <p className="text-xs text-neutral-400">{result.note}</p>}
+            </div>
+          )}
+        </div>
 
         {!currentWord ? (
           <div className="space-y-6 py-16 text-center">
@@ -501,7 +484,7 @@ export default function HomePage() {
             <div className="space-y-2">
               <p className="text-lg font-semibold">Hazırsınız?</p>
               <p className="text-sm text-neutral-400">
-                Əvvəlcə yuxarıdan dəstəni seçin. Hər sözə 7 saniyə veriləcək.
+                Əvvəlcə yuxarıdan dəstəni seçin. Vaxt məhduddur: seçim 7, cümlə 12, yazı 15 saniyə.
               </p>
               <p className="text-xs text-neutral-500">
                 Seçilmiş dəstədə {filteredWords.length} söz
@@ -513,122 +496,103 @@ export default function HomePage() {
           </div>
         ) : (
           <>
-            {/* Söz */}
-            <div key={currentWord.id} className="qcard py-6 px-3 text-center">
+            {/* Sual */}
+            <div key={`q-${cardKey}`} className="qcard py-6 px-3 text-center">
               <div className="text-xs text-neutral-500">
                 {currentIndex + 1} / {filteredWords.length}
-                {Object.prototype.hasOwnProperty.call(
-                  mistakeStreaks,
-                  currentWord.id
-                )
+                {currentWord.id in mistakeStreaks
                   ? ` · təkrar ${mistakeStreaks[currentWord.id]}/${CLEAR_STREAK_TARGET}`
                   : ""}
               </div>
-              <div lang="en" className="mt-3 break-words text-4xl font-semibold tracking-tight">
-                {currentWord.en}
-              </div>
-              <button
-                type="button"
-                onClick={() => handleSpeak(currentWord.en)}
-                className="qlisten mt-4 px-6 py-2 text-lg cursor-pointer"
-              >
-                ♪ Dinlə
-              </button>
-            </div>
-
-            {/* Sürətli rejim: cavab vaxtı və avtomatik keçid */}
-            {mode === "fast" && !isPickerOpen && (
-              <Countdown
-                key={`${cardNo}-${answered ? "next" : "answer"}`}
-                ms={
-                  !answered
-                    ? ANSWER_TIME_MS
-                    : isAnswerRight
-                      ? CORRECT_PAUSE_MS
-                      : WRONG_PAUSE_MS
-                }
-                onDone={answered ? handleNextWord : handleTimeout}
-                showBar={!answered}
-              />
-            )}
-
-            {/* Cavab variantları */}
-            <div className="ans space-y-4">
-              {options.map((option, i) => {
-                const isPicked = selectedOption === option;
-                const isRight = option === currentWord.az;
-
-                let btnStyle =
-                  "border-neutral-800 hover:border-neutral-600 hover:bg-neutral-900";
-                let mark = String(i + 1);
-                const isPending = pending === option;
-                if (isPending) btnStyle = "border-neutral-100 bg-neutral-800";
-
-                if (answered) {
-                  if (isRight) {
-                    btnStyle = "border-emerald-600 bg-emerald-950/50 text-emerald-200";
-                    mark = "✓";
-                  } else if (isPicked) {
-                    btnStyle = "border-rose-600 bg-rose-950/50 text-rose-200";
-                    mark = "✗";
-                  } else {
-                    btnStyle = "border-neutral-900 text-neutral-600";
-                  }
-                }
-
-                return (
-                  <button
-                    key={option}
-                    type="button"
-                    disabled={answered}
-                    data-state={answered ? (isRight ? "good" : isPicked ? "bad" : "off") : isPending ? "picked" : undefined}
-                    aria-pressed={mode === "normal" && !answered ? isPending : undefined}
-                    onClick={() => handleOptionClick(option)}
-                    className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-base transition cursor-pointer disabled:cursor-default ${btnStyle}`}
-                  >
-                    <span aria-hidden className="w-4 shrink-0 text-center text-xs opacity-60">
-                      {mark}
-                    </span>
-                    {option}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Nəticə və növbəti söz */}
-            <div className="space-y-3">
-              <div aria-live="polite" className="min-h-10 text-center text-sm">
-                {answered && (
-                  <p className={isAnswerRight ? "text-emerald-300" : "text-rose-300"}>
-                    {isAnswerRight
-                      ? "Doğru!"
-                      : `${selectedOption === TIMED_OUT ? "Vaxt bitdi" : "Səhv"}. Doğru cavab: ${currentWord.az}`}
-                  </p>
-                )}
-                {mistakeNotice && (
-                  <p className="mt-1 text-xs text-neutral-400">{mistakeNotice}</p>
-                )}
-              </div>
-              {mode === "normal" && !answered && (
+              <div className="mt-2 text-sm text-neutral-400">{KIND_LABEL[kind]}</div>
+              {kind === "cloze" ? (
+                <p lang="en" className="qsentence mt-3 break-words">
+                  {sentenceFor(currentWord)?.replace("___", answer ? `[ ${answer} ]` : "______")}
+                </p>
+              ) : (
+                <div lang={kind === "en2az" ? "en" : "az"} className="mt-3 break-words text-4xl font-semibold tracking-tight">
+                  {kind === "en2az" ? currentWord.en : currentWord.az}
+                </div>
+              )}
+              {kind === "en2az" && (
                 <button
                   type="button"
-                  onClick={handleConfirm}
-                  disabled={pending === null}
+                  onClick={() => handleSpeak(currentWord.en)}
+                  className="qlisten mt-4 px-6 py-2 text-lg cursor-pointer"
+                >
+                  ♪ Dinlə
+                </button>
+              )}
+            </div>
+
+            {/* Sürətli rejim: cavab vaxtı */}
+            {mode === "fast" && !isPickerOpen && (
+              <Countdown key={`t-${cardKey}`} ms={KIND_TIME_MS[kind]} onDone={() => submit(TIMED_OUT)} showBar />
+            )}
+
+            {kind === "write" ? (
+              <form
+                key={`f-${cardKey}`}
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  confirmAnswer();
+                }}
+              >
+                <input
+                  autoFocus
+                  value={answer}
+                  onChange={(e) => setDraft({ key: cardKey, value: e.target.value })}
+                  maxLength={100}
+                  lang="en"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  aria-label="İngiliscə cavab"
+                  placeholder="İngiliscə sözü yazın"
+                  className="w-full rounded-2xl border border-neutral-700 bg-neutral-900 px-4 py-3.5 text-center text-lg"
+                />
+              </form>
+            ) : (
+              <div className="ans space-y-4">
+                {options.map((option, i) => {
+                  const isPending = answer === option;
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      data-state={isPending ? "picked" : undefined}
+                      aria-pressed={mode === "normal" ? isPending : undefined}
+                      onClick={() => chooseOption(option)}
+                      className="flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-left text-base transition cursor-pointer"
+                    >
+                      <span aria-hidden className="w-4 shrink-0 text-center text-xs opacity-60">
+                        {i + 1}
+                      </span>
+                      {option}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="space-y-3">
+              {(mode === "normal" || kind === "write") && (
+                <button
+                  type="button"
+                  onClick={confirmAnswer}
+                  disabled={!answer.trim()}
                   className={`${primaryButton} disabled:cursor-default disabled:opacity-40`}
                 >
-                  Təsdiqlə
+                  Cavabla →
                 </button>
               )}
               <button
                 type="button"
-                onClick={handleNextWord}
-                className={
-                  answered
-                    ? primaryButton
-                    : "w-full py-3.5 text-sm text-neutral-500 hover:text-neutral-200 cursor-pointer"
-                }
+                onClick={skip}
+                className="w-full py-3.5 text-sm text-neutral-500 hover:text-neutral-200 cursor-pointer"
               >
-                {answered ? "Növbəti söz →" : "Keç →"}
+                Keç →
               </button>
             </div>
           </>

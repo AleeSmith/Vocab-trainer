@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import wordsData from "@/app/data/words.json";
+import { isCorrect, sentenceFor, type Kind } from "@/app/questions";
 import { accountOf, config, getSession, supabaseFetch } from "@/lib/supabase";
 
 const words = new Map(wordsData.map((w) => [w.id, w]));
@@ -7,7 +8,7 @@ const words = new Map(wordsData.map((w) => [w.id, w]));
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { player_id, nickname, word_id, selected_option, mode, answer_ms } = body;
+    const { player_id, nickname, word_id, selected_option, mode, answer_ms, kind: body_kind } = body;
 
     // Reytinq saxtalaşdırılmasın deyə söz və cavabın doğruluğu serverdə müəyyən edilir
     const word = words.get(Number(word_id));
@@ -27,6 +28,9 @@ export async function POST(req: Request) {
     const session = await getSession();
     const account = session ? await accountOf(session.token, session.user) : null;
 
+    const asked: Kind = ["az2en", "write", "cloze"].includes(body_kind) ? body_kind : "en2az";
+    const kind: Kind = asked === "cloze" && !sentenceFor(word) ? "en2az" : asked;
+
     const row = {
       player_id: session ? session.user.id : String(player_id).slice(0, 100),
       nickname: account ? account.name : String(nickname).trim().slice(0, 50),
@@ -34,7 +38,7 @@ export async function POST(req: Request) {
       word_id: word.id,
       word_en: word.en,
       selected_option: String(selected_option || "").slice(0, 200),
-      is_correct: selected_option === word.az,
+      is_correct: isCorrect(kind, word, String(selected_option || ""), wordsData),
     };
     const analytics = {
       mode: mode === "fast" ? "fast" : "normal",

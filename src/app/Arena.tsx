@@ -41,8 +41,10 @@ box('#f1d9a0',126,12,8,12);box('#f1d9a0',124,14,12,8);
   return <canvas ref={ref} className="sky" width={160} height={100} aria-hidden="true" />;
 }
 
-export default function Arena({ mood, name }: { mood: "idle" | "happy" | "sad"; name?: string }) {
-  const [prev, setPrev] = useState(mood);
+export default function Arena({ mood, name, turn = 0 }: { mood: "idle" | "happy" | "sad"; name?: string; turn?: number }) {
+  // turn: eyni nəticə ardıcıl gələndə də yeni cavab sayılsın
+  const signal = `${turn}:${mood}`;
+  const [prev, setPrev] = useState(signal);
   const [battle, setBattle] = useState({ hp: MAX_HP, hits: 0, combo: 0 });
   const [xp, setXp] = useState<number | null>(null);
 
@@ -62,17 +64,16 @@ export default function Arena({ mood, name }: { mood: "idle" | "happy" | "sad"; 
   }, [xp]);
 
   // Hər yeni cavabda canları və xalı yenilə
-  if (mood !== prev) {
-    setPrev(mood);
+  if (signal !== prev) {
+    setPrev(signal);
     const over = battle.hp === 0 || battle.hits === FOE_HP;
+    const base = over ? { hp: MAX_HP, hits: 0, combo: battle.combo } : battle; // yeni döyüş
     if (mood === "happy") {
-      const combo = battle.combo + 1;
-      setBattle({ ...battle, hits: battle.hits + 1, combo });
+      const combo = base.combo + 1;
+      setBattle({ ...base, hits: base.hits + 1, combo });
       setXp((v) => (v ?? 0) + 10 + Math.min(combo - 1, 5) * 2);
     } else if (mood === "sad") {
-      setBattle({ ...battle, hp: battle.hp - 1, combo: 0 });
-    } else if (over) {
-      setBattle({ hp: MAX_HP, hits: 0, combo: battle.combo }); // yeni döyüş
+      setBattle({ ...base, hp: base.hp - 1, combo: 0 });
     }
   }
 
