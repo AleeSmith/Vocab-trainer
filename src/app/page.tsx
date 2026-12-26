@@ -384,7 +384,7 @@ export default function HomePage() {
   });
 
   const primaryButton =
-    "qbig w-full rounded-2xl bg-neutral-100 py-3.5 text-sm font-medium text-neutral-950 transition hover:bg-white cursor-pointer";
+    "qbig w-full rounded-2xl bg-neutral-100 py-2 text-sm font-medium text-neutral-950 transition hover:bg-white cursor-pointer";
 
   if (!isAuthReady) {
     return <main className="quest min-h-dvh" />;
@@ -407,13 +407,13 @@ export default function HomePage() {
     : 0;
 
   return (
-    <main className="min-h-dvh bg-neutral-950 text-neutral-100 flex justify-center px-5 py-4 sm:items-center">
-      <div className="flex w-full max-w-md flex-col gap-4">
+    <main className="qgame min-h-dvh bg-neutral-950 text-neutral-100 flex justify-center px-4 py-2 sm:items-center">
+      <div className="flex w-full max-w-md flex-col gap-2.5">
         <h1 className="qtitle">VOCAB <span>QUEST</span></h1>
         <Arena mood={!result ? "idle" : result.correct ? "happy" : "sad"} turn={answerNo} name={displayName} />
 
         {/* Üst panel: dəstə seçimi və istifadəçi adı */}
-        <header className="qhud space-y-3">
+        <header className="qhud space-y-1.5">
           <div className="flex items-center justify-between gap-3">
             <DeckPicker
               decks={decks}
@@ -433,7 +433,7 @@ export default function HomePage() {
               }}
               disabled={account !== null}
               title={account ? undefined : "Qeydiyyat / giriş"}
-              className="truncate py-2 text-sm text-neutral-400 hover:text-white cursor-pointer"
+              className="truncate py-0.5 text-sm text-neutral-400 hover:text-white cursor-pointer"
             >
               {displayName}
             </button>
@@ -454,7 +454,7 @@ export default function HomePage() {
                 type="button"
                 aria-pressed={mode === value}
                 onClick={() => handleModeChange(value)}
-                className={`flex-1 rounded-full py-2 transition cursor-pointer ${
+                className={`flex-1 rounded-full py-0.5 transition cursor-pointer ${
                   mode === value
                     ? "bg-neutral-100 text-neutral-950"
                     : "text-neutral-400 hover:text-white"
@@ -471,7 +471,7 @@ export default function HomePage() {
                 type="button"
                 aria-pressed={format === value}
                 onClick={() => handleFormatChange(value)}
-                className={`rounded-full py-2 transition cursor-pointer ${
+                className={`rounded-full py-0.5 transition cursor-pointer ${
                   format === value ? "bg-neutral-100 text-neutral-950" : "text-neutral-400 hover:text-white"
                 }`}
               >
@@ -534,20 +534,20 @@ export default function HomePage() {
         ) : (
           <>
             {/* Sual */}
-            <div key={`q-${cardKey}`} className="qcard py-6 px-3 text-center">
+            <div key={`q-${cardKey}`} className="qcard py-2.5 px-3 text-center">
               <div className="text-xs text-neutral-500">
                 {currentIndex + 1} / {filteredWords.length}
                 {currentWord.id in mistakeStreaks
                   ? ` · təkrar ${mistakeStreaks[currentWord.id]}/${CLEAR_STREAK_TARGET}`
                   : ""}
               </div>
-              <div className="mt-2 text-sm text-neutral-400">{KIND_LABEL[kind]}</div>
+              <div className="text-sm text-neutral-400">{KIND_LABEL[kind]}</div>
               {kind === "cloze" ? (
-                <p lang="en" className="qsentence mt-3 break-words">
+                <p lang="en" className="qsentence mt-1.5 break-words">
                   {sentenceFor(currentWord)?.replace("___", answer ? `[ ${answer} ]` : "______")}
                 </p>
               ) : (
-                <div lang={kind === "en2az" ? "en" : "az"} className="mt-3 break-words text-4xl font-semibold tracking-tight">
+                <div lang={kind === "en2az" ? "en" : "az"} className="mt-1 break-words text-4xl font-semibold tracking-tight">
                   {kind === "en2az" ? currentWord.en : currentWord.az}
                 </div>
               )}
@@ -555,7 +555,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => handleSpeak(currentWord.en)}
-                  className="qlisten mt-4 px-6 py-2 text-lg cursor-pointer"
+                  className="qlisten mt-1.5 px-4 py-0.5 text-sm cursor-pointer"
                 >
                   ♪ Dinlə
                 </button>
@@ -591,7 +591,7 @@ export default function HomePage() {
                 />
               </form>
             ) : (
-              <div className="ans space-y-4">
+              <div className="ans space-y-2.5">
                 {options.map((option, i) => {
                   const isPending = answer === option;
                   return (
@@ -601,7 +601,7 @@ export default function HomePage() {
                       data-state={isPending ? "picked" : undefined}
                       aria-pressed={mode === "normal" ? isPending : undefined}
                       onClick={() => chooseOption(option)}
-                      className="flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-left text-base transition cursor-pointer"
+                      className="flex w-full items-center gap-3 rounded-2xl px-4 py-2 text-left text-base transition cursor-pointer"
                     >
                       <span aria-hidden className="w-4 shrink-0 text-center text-xs opacity-60">
                         {i + 1}
@@ -613,7 +613,7 @@ export default function HomePage() {
               </div>
             )}
 
-            <div className="space-y-3">
+            <div className="space-y-1">
               {(mode === "normal" || kind === "write") && (
                 <button
                   type="button"
@@ -627,7 +627,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={skip}
-                className="w-full py-3.5 text-sm text-neutral-500 hover:text-neutral-200 cursor-pointer"
+                className="w-full py-1 text-sm text-neutral-500 hover:text-neutral-200 cursor-pointer"
               >
                 Keç →
               </button>
