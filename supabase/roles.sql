@@ -4,10 +4,13 @@
 
 create table if not exists public.vocab_groups (
   id uuid primary key default gen_random_uuid(),
-  teacher_id uuid not null unique references auth.users(id) on delete cascade,
+  teacher_id uuid not null references auth.users(id) on delete cascade,
   code text not null unique,
   created_at timestamptz not null default now()
 );
+-- Bir müəllimin bir neçə adlı qrupu ola bilər
+alter table public.vocab_groups drop constraint if exists vocab_groups_teacher_id_key;
+alter table public.vocab_groups add column if not exists name text not null default 'Qrup';
 -- RLS qaydası yoxdur: API ilə birbaşa oxumaq və yazmaq olmur, yalnız aşağıdakı funksiyalar
 alter table public.vocab_groups enable row level security;
 
@@ -16,12 +19,10 @@ alter table public.vocab_profiles
     check (role in ('student', 'teacher')),
   add column if not exists group_id uuid references public.vocab_groups(id) on delete set null;
 
--- Müəllimin qrupu (rol geri alınıbsa, boş)
-create or replace function public.vocab_my_group() returns uuid
+-- Daxil olan istifadəçi müəllimdirmi
+create or replace function public.vocab_is_teacher() returns boolean
 language sql stable security definer set search_path = '' as $$
-  select g.id from public.vocab_groups g
-  join public.vocab_profiles p on p.id = g.teacher_id and p.role = 'teacher'
-  where g.teacher_id = auth.uid();
+  select exists (select 1 from public.vocab_profiles where id = auth.uid() and role = 'teacher');
 $$;
 
 create or replace function public.vocab_my_info() returns jsonb
@@ -29,7 +30,6 @@ language sql stable security definer set search_path = '' as $$
   select jsonb_build_object(
     'isAdmin', public.is_vocab_admin(),
     'role', p.role,
-    'code', (select code from public.vocab_groups where id = public.vocab_my_group()),
     'teacher', (select t.name from public.vocab_groups g
                 join public.vocab_profiles t on t.id = g.teacher_id and t.role = 'teacher'
                 where g.id = p.group_id))
@@ -69,11 +69,6 @@ begin
   end if;
   delete from public.vocab_admins where user_id = p_user;
   update public.vocab_profiles set role = p_role where id = p_user;
-  if p_role = 'teacher' then
-    insert into public.vocab_groups (teacher_id, code)
-    values (p_user, upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)))
-    on conflict (teacher_id) do nothing;
-  end if;
 end $$;
 
 -- Tələbə müəllimin verdiyi kodla qrupa qoşulur; səhv kodda null qaytarır
@@ -135,22 +130,103 @@ $$;
 create or replace function public.vocab_student_report(p_user uuid) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 begin
-  if not (public.is_vocab_admin() or exists (
-    select 1 from public.vocab_profiles
-    where id = p_user and group_id = public.vocab_my_group())) then
+  if not (public.is_vocab_admin() or (public.vocab_is_teacher() and exists (
+    select 1 from public.vocab_profiles p
+    join public.vocab_groups g on g.id = p.group_id and g.teacher_id = auth.uid()
+    where p.id = p_user))) then
     raise exception 'not your student' using errcode = '42501';
   end if;
   return public.vocab_report(p_user);
 end $$;
 
-create or replace function public.vocab_teacher_stats() returns jsonb
-language plpgsql stable security definer set search_path = '' as $$
-declare gid uuid := public.vocab_my_group();
+-- Qrupu yalnız müəllimin özü idarə edir
+create or replace function public.vocab_create_group(p_name text) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare gid uuid; title text := left(trim(coalesce(p_name, '')), 40);
 begin
-  if gid is null then
+  if not public.vocab_is_teacher() then
     raise exception 'not a teacher' using errcode = '42501';
   end if;
+  if title = '' then
+    raise exception 'name required';
+  end if;
+  insert into public.vocab_groups (teacher_id, name, code)
+  values (auth.uid(), title, upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)))
+  returning id into gid;
+  return gid;
+end $$;
+
+create or replace function public.vocab_delete_group(p_group uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  delete from public.vocab_groups
+  where id = p_group and teacher_id = auth.uid() and public.vocab_is_teacher();
+  if not found then
+    raise exception 'not your group' using errcode = '42501';
+  end if;
+end $$;
+
+-- Boş tələbə: heç bir fəal müəllimin qrupunda deyil. Adminlər tələbə siyahısına düşmür
+create or replace function public.vocab_is_free(p_user uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (
+    select 1 from public.vocab_profiles p
+    where p.id = p_user and p.role = 'student'
+      and not exists (select 1 from public.vocab_admins x where x.user_id = p.id)
+      and not exists (
+        select 1 from public.vocab_groups g
+        join public.vocab_profiles t on t.id = g.teacher_id and t.role = 'teacher'
+        where g.id = p.group_id));
+$$;
+
+-- Müəllim boş tələbəni, ya da öz başqa qrupundakı tələbəni əlavə edir
+create or replace function public.vocab_add_student(p_group uuid, p_user uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not (public.vocab_is_teacher() and exists (
+    select 1 from public.vocab_groups where id = p_group and teacher_id = auth.uid())) then
+    raise exception 'not your group' using errcode = '42501';
+  end if;
+  update public.vocab_profiles p set group_id = p_group
+  where p.id = p_user and p.role = 'student'
+    and (public.vocab_is_free(p.id) or exists (
+      select 1 from public.vocab_groups g where g.id = p.group_id and g.teacher_id = auth.uid()));
+  if not found then
+    raise exception 'not available' using errcode = '42501';
+  end if;
+end $$;
+
+create or replace function public.vocab_remove_student(p_user uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  update public.vocab_profiles p set group_id = null
+  from public.vocab_groups g
+  where p.id = p_user and g.id = p.group_id and g.teacher_id = auth.uid()
+    and public.vocab_is_teacher();
+  if not found then
+    raise exception 'not your student' using errcode = '42501';
+  end if;
+end $$;
+
+-- Müəllim paneli: qruplar, seçilmiş qrupun tələbələri və əlavə edilə bilənlər
+drop function if exists public.vocab_teacher_stats();
+create or replace function public.vocab_teacher_stats(p_group uuid default null) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare gid uuid;
+begin
+  if not public.vocab_is_teacher() then
+    raise exception 'not a teacher' using errcode = '42501';
+  end if;
+  select id into gid from public.vocab_groups
+  where teacher_id = auth.uid() and (p_group is null or id = p_group)
+  order by created_at, id limit 1;
   return jsonb_build_object(
+    'groups', (select coalesce(jsonb_agg(jsonb_build_object(
+          'id', g.id, 'name', g.name,
+          'size', (select count(*) from public.vocab_profiles p where p.group_id = g.id))
+        order by g.created_at, g.id), '[]'::jsonb)
+      from public.vocab_groups g where g.teacher_id = auth.uid()),
+    'group', gid,
     'code', (select code from public.vocab_groups where id = gid),
     'students', (select coalesce(jsonb_agg(to_jsonb(s) order by s.answers desc, s.name), '[]'::jsonb)
       from (
@@ -166,6 +242,14 @@ begin
         where p.group_id = gid
         group by p.id
       ) s),
+    'available', (select coalesce(jsonb_agg(to_jsonb(f) order by f.name), '[]'::jsonb)
+      from (
+        -- E-poçtun yalnız əvvəli: eyni adlıları ayırmaq üçün
+        select p.id, p.name, left(au.email, 3) || '***@' || split_part(au.email, '@', 2) as hint
+        from public.vocab_profiles p
+        join auth.users au on au.id = p.id
+        where public.vocab_is_free(p.id)
+      ) f),
     'hardest', (select coalesce(jsonb_agg(to_jsonb(h)), '[]'::jsonb)
       from (
         select a.word_en as word, count(*) as answers, count(*) filter (where not a.is_correct) as wrong
@@ -260,14 +344,19 @@ begin
   );
 end $$;
 
-revoke all on function public.vocab_report(uuid) from public, anon, authenticated;
-revoke all on function public.vocab_my_group(), public.vocab_my_info(),
+drop function if exists public.vocab_my_group();
+revoke all on function public.vocab_report(uuid), public.vocab_is_free(uuid) from public, anon, authenticated;
+revoke all on function public.vocab_is_teacher(), public.vocab_my_info(),
   public.vocab_set_role(uuid, text), public.vocab_join_group(text), public.vocab_leave_group(),
-  public.vocab_my_report(), public.vocab_student_report(uuid), public.vocab_teacher_stats()
+  public.vocab_my_report(), public.vocab_student_report(uuid), public.vocab_teacher_stats(uuid),
+  public.vocab_create_group(text), public.vocab_delete_group(uuid),
+  public.vocab_add_student(uuid, uuid), public.vocab_remove_student(uuid)
   from public, anon;
-grant execute on function public.vocab_my_group(), public.vocab_my_info(),
+grant execute on function public.vocab_is_teacher(), public.vocab_my_info(),
   public.vocab_set_role(uuid, text), public.vocab_join_group(text), public.vocab_leave_group(),
-  public.vocab_my_report(), public.vocab_student_report(uuid), public.vocab_teacher_stats()
+  public.vocab_my_report(), public.vocab_student_report(uuid), public.vocab_teacher_stats(uuid),
+  public.vocab_create_group(text), public.vocab_delete_group(uuid),
+  public.vocab_add_student(uuid, uuid), public.vocab_remove_student(uuid)
   to authenticated;
 revoke all on function public.vocab_owner() from public, anon;
 grant execute on function public.vocab_owner() to authenticated;
