@@ -90,6 +90,17 @@ language sql security definer set search_path = '' as $$
   update public.vocab_profiles set group_id = null where id = auth.uid();
 $$;
 
+-- Hər söz üzrə vəziyyət. «Möhkəm»: ən azı 2 ayrı gündə doğru və sonuncu cavab da doğru
+create or replace function public.vocab_word_stats(p_user uuid)
+returns table (word_id int, deck text, known boolean, mastered boolean)
+language sql stable security definer set search_path = '' as $$
+  select a.word_id::int, min(a.deck), bool_or(a.is_correct),
+    count(distinct (a.created_at at time zone 'Asia/Baku')::date) filter (where a.is_correct) >= 2
+      and (array_agg(a.is_correct order by a.created_at desc))[1]
+  from public.quiz_attempts a where a.user_id = p_user
+  group by a.word_id;
+$$;
+
 -- Bir istifadəçinin hesabatı. Birbaşa çağırılmır (icazə yoxdur)
 create or replace function public.vocab_report(p_user uuid) returns jsonb
 language sql stable security definer set search_path = '' as $$
@@ -99,9 +110,24 @@ language sql stable security definer set search_path = '' as $$
         'answers', count(*),
         'correct', count(*) filter (where is_correct),
         'words', count(distinct word_id) filter (where is_correct),
+        'mastered', (select count(*) from public.vocab_word_stats(p.id) w where w.mastered),
+        'days7', count(distinct (created_at at time zone 'Asia/Baku')::date) filter (
+          where (created_at at time zone 'Asia/Baku')::date > (now() at time zone 'Asia/Baku')::date - 7),
         'points', count(distinct word_id) filter (where is_correct and created_at >=
           date_trunc('month', now() at time zone 'Asia/Baku') at time zone 'Asia/Baku') * 10)
       from public.quiz_attempts where user_id = p.id),
+    'kinds', (select coalesce(jsonb_agg(to_jsonb(k)), '[]'::jsonb)
+      from (
+        select kind, count(*) as answers, count(*) filter (where is_correct) as correct
+        from public.quiz_attempts where user_id = p.id and kind is not null group by kind order by kind
+      ) k),
+    'decks', (select coalesce(jsonb_agg(to_jsonb(d) order by d.deck), '[]'::jsonb)
+      from (
+        select w.deck, count(*) as practiced,
+               count(*) filter (where w.known) as known,
+               count(*) filter (where w.mastered) as mastered
+        from public.vocab_word_stats(p.id) w group by w.deck
+      ) d),
     'daily', (select jsonb_agg(jsonb_build_object('day', d.day, 'answers', d.answers) order by d.day)
       from (
         select g::date as day, count(a.created_at) as answers
@@ -111,7 +137,11 @@ language sql stable security definer set search_path = '' as $$
           on a.user_id = p.id and (a.created_at at time zone 'Asia/Baku')::date = g::date
         group by g
       ) d),
-    'hardest', (select coalesce(jsonb_agg(to_jsonb(h)), '[]'::jsonb)
+    'hardest', (select coalesce(jsonb_agg(to_jsonb(h) || jsonb_build_object('given', (
+          select coalesce(jsonb_agg(x.selected_option), '[]'::jsonb) from (
+            select selected_option from public.quiz_attempts
+            where user_id = p.id and word_en = h.word and not is_correct and selected_option <> ''
+            group by selected_option order by max(created_at) desc limit 3) x))), '[]'::jsonb)
       from (
         select word_en as word, count(*) as answers, count(*) filter (where not is_correct) as wrong
         from public.quiz_attempts where user_id = p.id group by word_en
@@ -236,7 +266,16 @@ begin
                count(distinct a.word_id) filter (where a.is_correct) as words,
                count(distinct a.word_id) filter (where a.is_correct and a.created_at >=
                  date_trunc('month', now() at time zone 'Asia/Baku') at time zone 'Asia/Baku') * 10 as points,
-               max(a.created_at) as last_active
+               max(a.created_at) as last_active,
+               (select count(*) from public.vocab_word_stats(p.id) w where w.mastered) as mastered,
+               count(distinct (a.created_at at time zone 'Asia/Baku')::date) filter (
+                 where (a.created_at at time zone 'Asia/Baku')::date > (now() at time zone 'Asia/Baku')::date - 7) as days7,
+               count(*) filter (where a.created_at > now() - interval '7 days') as recent,
+               count(*) filter (where a.created_at > now() - interval '7 days' and a.is_correct) as recent_correct,
+               count(*) filter (where a.created_at <= now() - interval '7 days'
+                 and a.created_at > now() - interval '14 days') as previous,
+               count(*) filter (where a.created_at <= now() - interval '7 days'
+                 and a.created_at > now() - interval '14 days' and a.is_correct) as previous_correct
         from public.vocab_profiles p
         left join public.quiz_attempts a on a.user_id = p.id
         where p.group_id = gid
@@ -345,7 +384,8 @@ begin
 end $$;
 
 drop function if exists public.vocab_my_group();
-revoke all on function public.vocab_report(uuid), public.vocab_is_free(uuid) from public, anon, authenticated;
+revoke all on function public.vocab_report(uuid), public.vocab_word_stats(uuid), public.vocab_is_free(uuid)
+  from public, anon, authenticated;
 revoke all on function public.vocab_is_teacher(), public.vocab_my_info(),
   public.vocab_set_role(uuid, text), public.vocab_join_group(text), public.vocab_leave_group(),
   public.vocab_my_report(), public.vocab_student_report(uuid), public.vocab_teacher_stats(uuid),

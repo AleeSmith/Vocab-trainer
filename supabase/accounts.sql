@@ -6,6 +6,7 @@
 alter table public.quiz_attempts
   add column if not exists user_id uuid references auth.users(id) on delete set null,
   add column if not exists mode text,
+  add column if not exists kind text check (kind in ('en2az', 'az2en', 'write', 'cloze')),
   add column if not exists response_time_ms int,
   add column if not exists created_at timestamptz default now();
 

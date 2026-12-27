@@ -42,6 +42,7 @@ export async function POST(req: Request) {
     };
     const analytics = {
       mode: mode === "fast" ? "fast" : "normal",
+      kind,
       response_time_ms: Math.min(Math.max(Math.round(Number(answer_ms)) || 0, 0), 600_000),
     };
 

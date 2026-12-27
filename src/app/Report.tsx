@@ -1,13 +1,16 @@
 // Panel səhifələrinin (admin, müəllim, tələbə) ortaq hissələri
 import React from "react";
 import Link from "next/link";
+import wordsData from "@/app/data/words.json";
 
 export type Daily = { day: string; answers: number }[];
-export type Hard = { word: string; answers: number; wrong: number }[];
+export type Hard = { word: string; answers: number; wrong: number; given?: string[] }[];
 
 export type Report = {
   name: string;
-  totals: { answers: number; correct: number; words: number; points: number };
+  totals: { answers: number; correct: number; words: number; mastered: number; days7: number; points: number };
+  kinds: { kind: string; answers: number; correct: number }[];
+  decks: { deck: string; practiced: number; known: number; mastered: number }[];
   daily: Daily;
   hardest: Hard;
 };
@@ -72,17 +75,70 @@ export function DailyChart({ daily }: { daily: Daily }) {
   );
 }
 
-export function HardWords({ words }: { words: Hard }) {
+export function HardWords({ words, title = "Ən çətin sözlər" }: { words: Hard; title?: string }) {
   return (
-    <Card title="Ən çətin sözlər">
+    <Card title={title}>
       {words.length === 0 && <p className="text-sm text-neutral-500">Hələ səhv yoxdur.</p>}
       <ul className="space-y-1 text-sm">
         {words.map((h) => (
-          <li key={h.word} className="flex justify-between">
-            <span>{h.word}</span>
-            <span className="text-neutral-400">{h.wrong} səhv / {h.answers}</span>
+          <li key={h.word} className="flex justify-between gap-3">
+            <span>
+              {h.word}
+              {!!h.given?.length && <span className="block text-xs text-neutral-500">səhv cavab: {h.given.join("; ")}</span>}
+            </span>
+            <span className="shrink-0 text-neutral-400">{h.wrong} səhv / {h.answers}</span>
           </li>
         ))}
+      </ul>
+    </Card>
+  );
+}
+
+const KINDS: Record<string, string> = {
+  en2az: "Tərcümə: ingilis → Azərbaycan",
+  az2en: "Tərcümə: Azərbaycan → ingilis",
+  write: "Yazı",
+  cloze: "Cümlə",
+};
+const DECK_SIZE = new Map<string, number>();
+for (const w of wordsData) DECK_SIZE.set(w.deck, (DECK_SIZE.get(w.deck) ?? 0) + 1);
+
+function Kinds({ kinds }: { kinds: Report["kinds"] }) {
+  return (
+    <Card title="Sual tipinə görə">
+      {kinds.length === 0 && <p className="text-sm text-neutral-500">Hələ məlumat yoxdur.</p>}
+      <ul className="space-y-1 text-sm">
+        {kinds.map((k) => (
+          <li key={k.kind} className="flex justify-between gap-3">
+            <span>{KINDS[k.kind] ?? k.kind}</span>
+            <span className="shrink-0 text-neutral-400">{percent(k.correct, k.answers)} ({k.correct}/{k.answers})</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+function Decks({ decks }: { decks: Report["decks"] }) {
+  const sorted = [...decks].sort((a, b) => a.deck.localeCompare(b.deck, "az", { numeric: true }));
+  return (
+    <Card title="Dəstələr üzrə irəliləyiş">
+      {sorted.length === 0 && <p className="text-sm text-neutral-500">Hələ heç bir dəstəyə başlamayıb.</p>}
+      <ul className="space-y-2 text-sm">
+        {sorted.map((d) => {
+          const size = DECK_SIZE.get(d.deck) ?? d.practiced;
+          return (
+            <li key={d.deck}>
+              <div className="flex justify-between gap-3">
+                <span>{d.deck}</span>
+                <span className="shrink-0 text-neutral-400">doğru {d.known}/{size} · möhkəm {d.mastered}</span>
+              </div>
+              <div className="h-1.5 bg-neutral-800">
+                <div className="h-full bg-emerald-500" style={{ width: `${Math.min(100, (d.known / size) * 100)}%` }} />
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </Card>
   );
@@ -104,12 +160,17 @@ export function StudentReport({ report, onClose }: { report: Report; onClose?: (
         items={[
           ["Cavab", t.answers],
           ["Doğru", percent(t.correct, t.answers)],
-          ["Öyrənilən söz", t.words],
+          ["Doğru bildiyi söz", t.words],
+          ["Möhkəm öyrənilən", t.mastered],
+          ["Son 7 gündə aktiv gün", `${t.days7}/7`],
           ["Bu ayın xalı", t.points],
         ]}
       />
+      <p className="text-xs text-neutral-500">Möhkəm: ən azı 2 ayrı gündə doğru və sonuncu cavabı da doğru.</p>
+      <Kinds kinds={report.kinds} />
+      <Decks decks={report.decks} />
       <DailyChart daily={report.daily} />
-      <HardWords words={report.hardest} />
+      <HardWords words={report.hardest} title="Təkrarlanan səhvlər" />
     </div>
   );
 }

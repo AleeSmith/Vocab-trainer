@@ -16,6 +16,12 @@ type Stats = {
     words: number;
     points: number;
     last_active: string | null;
+    mastered: number;
+    days7: number;
+    recent: number;
+    recent_correct: number;
+    previous: number;
+    previous_correct: number;
   }[];
   hardest: Hard;
 };
@@ -25,6 +31,16 @@ const ERRORS: Record<string, string> = {
   forbidden: "Bu səhifə yalnız müəllimlər üçündür.",
   unavailable: "Məlumatı oxumaq olmadı, bir az sonra yoxlayın.",
 };
+
+// Müəllimin baxmalı olduğu hallar
+function warning(s: Stats["students"][number]) {
+  if (!s.last_active) return "hələ başlamayıb";
+  if (Date.now() - new Date(s.last_active).getTime() > 3 * 86_400_000) return "3 gündən çoxdur girmir";
+  if (s.recent >= 10 && s.previous >= 10 && s.previous_correct / s.previous - s.recent_correct / s.recent >= 0.15) {
+    return "nəticəsi düşüb";
+  }
+  return "";
+}
 
 export default function TeacherPage() {
   const [stats, setStats] = useState<Stats | null>(null);
@@ -166,7 +182,7 @@ export default function TeacherPage() {
                 <table className="w-full whitespace-nowrap text-left text-sm">
                   <thead className="text-xs text-neutral-500">
                     <tr>
-                      {["Ad", "Son aktivlik", "Cavab", "Doğru", "Söz", "Ay xalı"].map((h) => (
+                      {["Ad", "Son aktivlik", "7 gündə", "Cavab", "Doğru", "Möhkəm söz", "Ay xalı"].map((h) => (
                         <th key={h} className="py-1.5 pr-4 font-normal">{h}</th>
                       ))}
                     </tr>
@@ -184,11 +200,13 @@ export default function TeacherPage() {
                             className="ml-3 text-xs text-neutral-500 underline hover:text-white cursor-pointer">
                             Çıxar
                           </button>
+                          {warning(s) && <span className="block text-xs text-amber-300">⚠ {warning(s)}</span>}
                         </td>
                         <td className="pr-4 text-neutral-400">{date(s.last_active)}</td>
+                        <td className="pr-4 tabular-nums">{s.days7}/7</td>
                         <td className="pr-4 tabular-nums">{s.answers}</td>
                         <td className="pr-4 tabular-nums">{percent(s.correct, s.answers)}</td>
-                        <td className="pr-4 tabular-nums">{s.words}</td>
+                        <td className="pr-4 tabular-nums">{s.mastered}</td>
                         <td className="tabular-nums">{s.points}</td>
                       </tr>
                     ))}
