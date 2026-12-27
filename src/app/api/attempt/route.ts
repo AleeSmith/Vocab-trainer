@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import wordsData from "@/app/data/words.json";
-import { isCorrect, sentenceFor, type Kind } from "@/app/questions";
-import { accountOf, config, getSession, supabaseFetch } from "@/lib/supabase";
+import { isCorrect, sentenceFor, TEACHER_WORD_ID, type Kind, type Word } from "@/app/questions";
+import { accountOf, config, getSession, rpc, supabaseFetch } from "@/lib/supabase";
 
 const words = new Map(wordsData.map((w) => [w.id, w]));
 
@@ -11,7 +11,11 @@ export async function POST(req: Request) {
     const { player_id, nickname, word_id, selected_option, mode, answer_ms, kind: body_kind } = body;
 
     // Reytinq saxtalaşdırılmasın deyə söz və cavabın doğruluğu serverdə müəyyən edilir
-    const word = words.get(Number(word_id));
+    // Müəllim sözü yalnız onu görə bilən istifadəçi üçün tapılır
+    const id = Number(word_id);
+    const custom: Word[] =
+      id >= TEACHER_WORD_ID && config() ? (((await rpc("vocab_my_words")).data as Word[] | null) ?? []) : [];
+    const word = words.get(id) ?? custom.find((w) => w.id === id);
     if (!player_id || !nickname || !word) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
@@ -38,7 +42,7 @@ export async function POST(req: Request) {
       word_id: word.id,
       word_en: word.en,
       selected_option: String(selected_option || "").slice(0, 200),
-      is_correct: isCorrect(kind, word, String(selected_option || ""), wordsData),
+      is_correct: isCorrect(kind, word, String(selected_option || ""), [...wordsData, ...custom]),
     };
     const analytics = {
       mode: mode === "fast" ? "fast" : "normal",

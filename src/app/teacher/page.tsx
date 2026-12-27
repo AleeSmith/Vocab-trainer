@@ -2,9 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import { Card, HardWords, Page, StudentReport, date, percent, type Hard, type Report } from "@/app/Report";
+import Decks, { type Group } from "./Decks";
+
+const BRANCHES = ["Elmlər", "28 May"];
 
 type Stats = {
-  groups: { id: string; name: string; size: number }[];
+  groups: Group[];
   group: string | null;
   code: string | null;
   available: { id: string; name: string; hint: string }[];
@@ -47,6 +50,7 @@ export default function TeacherPage() {
   const [report, setReport] = useState<Report | null>(null);
   const [error, setError] = useState("");
   const [newName, setNewName] = useState("");
+  const [chosenBranch, setChosenBranch] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -89,7 +93,17 @@ export default function TeacherPage() {
     else setError("Hesabatı açmaq olmadı.");
   };
 
-  const current = stats?.groups.find((g) => g.id === stats.group);
+  const branch = chosenBranch ?? stats?.groups.find((g) => g.id === stats.group)?.branch ?? BRANCHES[0];
+  const branchGroups = stats?.groups.filter((g) => g.branch === branch) ?? [];
+  const current = branchGroups.find((g) => g.id === stats?.group);
+  const students = current ? (stats?.students ?? []) : [];
+
+  const showBranch = (next: string) => {
+    setChosenBranch(next);
+    setSearch("");
+    const first = stats?.groups.find((g) => g.branch === next);
+    if (first) load(first.id);
+  };
   const query = search.trim().toLocaleLowerCase("az");
   const matches = stats?.available.filter((s) => s.name.toLocaleLowerCase("az").includes(query)) ?? [];
   const field =
@@ -105,10 +119,21 @@ export default function TeacherPage() {
         <StudentReport report={report} onClose={() => setReport(null)} />
       ) : (
         <>
-          <Card title="Qruplarım">
-            {stats.groups.length > 0 && (
+          <div role="group" aria-label="Filial" className="grid grid-cols-2 gap-2">
+            {BRANCHES.map((b) => (
+              <button key={b} type="button" aria-pressed={branch === b} onClick={() => showBranch(b)}
+                className={`rounded-xl border border-neutral-800 py-2 text-sm cursor-pointer ${
+                  branch === b ? "bg-neutral-100 text-neutral-950" : "text-neutral-400 hover:text-white"
+                }`}>
+                {b} filialı
+              </button>
+            ))}
+          </div>
+
+          <Card title={`${branch}: qruplarım`}>
+            {branchGroups.length > 0 && (
               <div className="flex flex-wrap gap-2">
-                {stats.groups.map((g) => (
+                {branchGroups.map((g) => (
                   <button key={g.id} type="button" aria-pressed={g.id === stats.group}
                     onClick={() => load(g.id)}
                     className={`rounded-full border border-neutral-800 px-3 py-1 text-sm cursor-pointer ${
@@ -122,7 +147,8 @@ export default function TeacherPage() {
             <form className="flex gap-2"
               onSubmit={async (e) => {
                 e.preventDefault();
-                if (await change({ action: "create", name: newName })) setNewName("");
+                setChosenBranch(branch);
+                if (await change({ action: "create", name: newName, branch })) setNewName("");
               }}>
               <input value={newName} onChange={(e) => setNewName(e.target.value)} aria-label="Yeni qrupun adı"
                 placeholder="Yeni qrupun adı (məs. 9A)" maxLength={40} required pattern=".*\S.*" className={field} />
@@ -172,8 +198,8 @@ export default function TeacherPage() {
             </Card>
           )}
 
-          <Card title={`Tələbələr (${stats.students.length})`}>
-            {stats.students.length === 0 ? (
+          <Card title={`Tələbələr (${students.length})`}>
+            {students.length === 0 ? (
               <p className="text-sm text-neutral-500">
                 {current ? "Bu qrupda hələ tələbə yoxdur." : "Əvvəlcə qrup yaradın."}
               </p>
@@ -188,7 +214,7 @@ export default function TeacherPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {stats.students.map((s) => (
+                    {students.map((s) => (
                       <tr key={s.id} className="border-t border-neutral-900">
                         <td className="py-2 pr-4">
                           <button type="button" onClick={() => openReport(s.id)}
@@ -216,7 +242,9 @@ export default function TeacherPage() {
             )}
           </Card>
 
-          <HardWords words={stats.hardest} />
+          <HardWords words={current ? stats.hardest : []} />
+
+          <Decks groups={stats.groups} />
         </>
       )}
     </Page>

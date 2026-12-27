@@ -1,6 +1,9 @@
 // Sual tipləri, variantlar və cavabın yoxlanması (həm brauzer, həm server işlədir)
 import sentencesData from "@/app/data/sentences.json";
 
+// Müəllimin əlavə etdiyi sözlərin ID-ləri buradan başlayır
+export const TEACHER_WORD_ID = 1_000_000;
+
 export type Word = { id: number; deck: string; en: string; az: string };
 export type Kind = "en2az" | "az2en" | "write" | "cloze";
 

@@ -14,6 +14,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   Adjectives: "Sifətlər",
   Verbs: "Fellər",
   "Essential Words": "Əsas sözlər",
+  "Müəllim": "Müəllim sözləri",
 };
 
 export const categoryLabel = (category: string) =>
@@ -44,7 +45,7 @@ export default function DeckPicker({
   const [tab, setTab] = useState<string>(categories[0]);
 
   const title = current
-    ? `${categoryLabel(current.category)} ${current.range}`
+    ? current.category === "Müəllim" ? current.name : `${categoryLabel(current.category)} ${current.range}`
     : selected === mistakesValue
       ? "Səhv etdiklərim"
       : "Bütün sözlər";

@@ -126,6 +126,7 @@ function Decks({ decks }: { decks: Report["decks"] }) {
       {sorted.length === 0 && <p className="text-sm text-neutral-500">Hələ heç bir dəstəyə başlamayıb.</p>}
       <ul className="space-y-2 text-sm">
         {sorted.map((d) => {
+          // Müəllim dəstəsinin ümumi ölçüsü burada məlum deyil: işlədiyi sözlərə görə göstərilir
           const size = DECK_SIZE.get(d.deck) ?? d.practiced;
           return (
             <li key={d.deck}>

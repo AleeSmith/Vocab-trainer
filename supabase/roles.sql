@@ -1,6 +1,6 @@
 -- Rollar (admin, müəllim, tələbə) və müəllim qrupları.
 -- accounts.sql-dən SONRA bütöv işə salın (təkrar işə salmaq təhlükəsizdir).
--- accounts.sql-i yenidən işə salsanız, bu faylı da yenidən salın.
+-- accounts.sql-i və ya bu faylı yenidən salsanız, decks.sql-i də yenidən salın.
 
 create table if not exists public.vocab_groups (
   id uuid primary key default gen_random_uuid(),

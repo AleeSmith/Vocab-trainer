@@ -8,7 +8,7 @@ import Leaderboard from "@/app/Leaderboard";
 import AuthScreen, { type Account } from "@/app/AuthScreen";
 import Link from "next/link";
 import Arena from "@/app/Arena";
-import { buildOptions, isCorrect, pickKind, sentenceFor, FORMATS, KIND_LABEL, KIND_TIME_MS, type Format, type Kind } from "@/app/questions";
+import { buildOptions, isCorrect, pickKind, sentenceFor, FORMATS, KIND_LABEL, KIND_TIME_MS, TEACHER_WORD_ID, type Format, type Kind } from "@/app/questions";
 
 type WordItem = {
   id: number;
@@ -35,8 +35,10 @@ const TIMED_OUT = ""; // selectedOption: vaxt bitdi, heç nə seçilmədi
 
 type Mode = "normal" | "fast";
 
+const baseWords = wordsData as WordItem[];
+
 export default function HomePage() {
-  const allWords = wordsData as WordItem[];
+  const [teacherWords, setTeacherWords] = useState<WordItem[]>([]);
 
   const [playerId, setPlayerId] = useState<string>("");
   const [nickname, setNickname] = useState<string>("");
@@ -121,6 +123,19 @@ export default function HomePage() {
       .finally(() => setIsAuthReady(true));
   }, []);
 
+  useEffect(() => {
+    if (!account) return;
+    fetch("/api/words")
+      .then((res) => res.json())
+      .then((words: Omit<WordItem, "options">[]) => setTeacherWords(words.map((w) => ({ ...w, options: [] }))))
+      .catch(() => {});
+  }, [account]);
+
+  const allWords = useMemo(
+    () => (account && teacherWords.length ? [...baseWords, ...teacherWords] : baseWords),
+    [account, teacherWords]
+  );
+
   // Hesab varsa onun adı, yoxdursa qonaq adı
   const displayName = account?.name ?? nickname;
   const showAuth = isAuthOpen || !displayName;
@@ -131,8 +146,9 @@ export default function HomePage() {
     const names = Array.from(new Set(allWords.map((w) => w.deck)));
     return names.map((name) => {
       const words = allWords.filter((w) => w.deck === name);
-      const [, category = name, range = name] =
-        name.match(/^(.*) (\d+-\d+)$/) ?? [];
+      const [, category = name, range = name] = name.startsWith("★ ")
+        ? [name, "Müəllim", name.slice(2)]
+        : (name.match(/^(.*) (\d+-\d+)$/) ?? []);
       return {
         name,
         category,
@@ -149,7 +165,8 @@ export default function HomePage() {
   );
 
   const deckWords = useMemo(() => {
-    if (selectedDeck === "All") return allWords;
+    // «Bütün sözlər» əsas sözlərdir; müəllim dəstəsi ayrıca seçilir
+    if (selectedDeck === "All") return baseWords;
     if (selectedDeck === MISTAKES_DECK) {
       return allWords.filter((w) => mistakeQueue.includes(w.id));
     }
@@ -172,7 +189,7 @@ export default function HomePage() {
   const question = useMemo(() => {
     if (!isAuthReady || !currentWord) return null;
     const kind = pickKind(currentWord, lastKind, format);
-    return { kind, options: buildOptions(currentWord, allWords, kind) };
+    return { kind, options: buildOptions(currentWord, currentWord.id < TEACHER_WORD_ID ? baseWords : allWords, kind) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentWord?.id, cardNo, isAuthReady]);
   const kind: Kind = question?.kind ?? "en2az";
@@ -218,6 +235,8 @@ export default function HomePage() {
     localStorage.removeItem(NICKNAME_KEY);
     setNickname("");
     setAccount(null);
+    setTeacherWords([]);
+    setSelectedDeck("All");
     setIsStarted(false);
   };
 
@@ -636,7 +655,7 @@ export default function HomePage() {
         )}
 
         <footer className="text-center text-xs text-neutral-500">
-          Öyrənilib {learnedIds.length}/{allWords.length} · Sessiyada doğru {sessionScore}
+          Öyrənilib {learnedIds.filter((id) => id < TEACHER_WORD_ID).length}/{baseWords.length} · Sessiyada doğru {sessionScore}
           <span className="mt-2 flex justify-center gap-4 text-neutral-400">
             {account ? (
               <>
