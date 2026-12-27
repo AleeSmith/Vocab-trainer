@@ -70,14 +70,18 @@ export default function AdminPage() {
 
   const openReport = async (id: string) => {
     const res = await fetch(`/api/teacher?student=${id}`).catch(() => null);
-    if (res?.ok) setReport(await res.json());
-    else setNotice("Hesabatı açmaq olmadı.");
+    if (res?.ok) {
+      setReport(await res.json());
+      window.scrollTo(0, 0);
+    } else setNotice("Hesabatı açmaq olmadı.");
   };
 
   return (
     <Page title="Admin panel">
         {!stats ? (
           <p role="status" className="text-sm text-neutral-400">{error || "Yüklənir..."}</p>
+        ) : report ? (
+          <StudentReport report={report} onClose={() => setReport(null)} />
         ) : (
           <>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -100,6 +104,7 @@ export default function AdminPage() {
             <DailyChart daily={stats.daily} />
 
             <Card title="İstifadəçilər">
+              <p className="text-xs text-neutral-500">Nəticələrə baxmaq üçün istifadəçinin adına klikləyin.</p>
               <div className="overflow-x-auto">
                 <table className="w-full whitespace-nowrap text-left text-sm">
                   <thead className="text-xs text-neutral-500">
@@ -145,8 +150,6 @@ export default function AdminPage() {
               </div>
               {notice && <p role="status" className="text-sm text-amber-300">{notice}</p>}
             </Card>
-
-            {report && <StudentReport report={report} onClose={() => setReport(null)} />}
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Card title="Ən çətin sözlər">
