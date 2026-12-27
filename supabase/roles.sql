@@ -19,10 +19,18 @@ alter table public.vocab_profiles
     check (role in ('student', 'teacher')),
   add column if not exists group_id uuid references public.vocab_groups(id) on delete set null;
 
--- Daxil olan istifadəçi müəllimdirmi
+-- Müəllim imkanları: müəllimlər və adminlər
+create or replace function public.vocab_can_teach(p_user uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.vocab_profiles where id = p_user and role = 'teacher')
+      or exists (select 1 from public.vocab_admins where user_id = p_user);
+$$;
+revoke all on function public.vocab_can_teach(uuid) from public, anon, authenticated;
+
+-- Daxil olan istifadəçi müəllimdirmi (və ya admin)
 create or replace function public.vocab_is_teacher() returns boolean
 language sql stable security definer set search_path = '' as $$
-  select exists (select 1 from public.vocab_profiles where id = auth.uid() and role = 'teacher');
+  select public.vocab_can_teach(auth.uid());
 $$;
 
 create or replace function public.vocab_my_info() returns jsonb
@@ -31,7 +39,7 @@ language sql stable security definer set search_path = '' as $$
     'isAdmin', public.is_vocab_admin(),
     'role', p.role,
     'teacher', (select t.name from public.vocab_groups g
-                join public.vocab_profiles t on t.id = g.teacher_id and t.role = 'teacher'
+                join public.vocab_profiles t on t.id = g.teacher_id and public.vocab_can_teach(t.id)
                 where g.id = p.group_id))
   from public.vocab_profiles p where p.id = auth.uid();
 $$;
@@ -78,7 +86,7 @@ declare found_id uuid; teacher_name text;
 begin
   select g.id, t.name into found_id, teacher_name
   from public.vocab_groups g
-  join public.vocab_profiles t on t.id = g.teacher_id and t.role = 'teacher'
+  join public.vocab_profiles t on t.id = g.teacher_id and public.vocab_can_teach(t.id)
   where g.code = upper(trim(p_code)) and g.teacher_id <> auth.uid();
   if found_id is null then return null; end if;
   update public.vocab_profiles set group_id = found_id where id = auth.uid();
@@ -205,7 +213,7 @@ language sql stable security definer set search_path = '' as $$
       and not exists (select 1 from public.vocab_admins x where x.user_id = p.id)
       and not exists (
         select 1 from public.vocab_groups g
-        join public.vocab_profiles t on t.id = g.teacher_id and t.role = 'teacher'
+        join public.vocab_profiles t on t.id = g.teacher_id and public.vocab_can_teach(t.id)
         where g.id = p.group_id));
 $$;
 

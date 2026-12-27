@@ -133,7 +133,7 @@ language sql stable security definer set search_path = '' as $$
                             order by d.name, w.id), '[]'::jsonb)
   from public.vocab_deck_words w
   join public.vocab_decks d on d.id = w.deck_id
-  join public.vocab_profiles t on t.id = d.teacher_id and t.role = 'teacher'
+  join public.vocab_profiles t on t.id = d.teacher_id and public.vocab_can_teach(t.id)
   where d.teacher_id = auth.uid() or exists (
     select 1 from public.vocab_deck_groups g
     join public.vocab_profiles p on p.group_id = g.group_id

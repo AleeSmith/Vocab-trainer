@@ -660,7 +660,7 @@ export default function HomePage() {
             {account ? (
               <>
                 <Link href="/me" className="hover:text-white">Nəticələrim</Link>
-                {account.isTeacher && <Link href="/teacher" className="hover:text-white">Müəllim paneli</Link>}
+                {(account.isTeacher || account.isAdmin) && <Link href="/teacher" className="hover:text-white">Müəllim paneli</Link>}
                 {account.isAdmin && <Link href="/admin" className="hover:text-white">Admin panel</Link>}
                 <button type="button" onClick={handleLogout} className="hover:text-white cursor-pointer">
                   Çıxış

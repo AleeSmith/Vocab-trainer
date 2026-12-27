@@ -31,7 +31,7 @@ type Stats = {
 
 const ERRORS: Record<string, string> = {
   login: "Əvvəlcə ana səhifədə hesabınıza daxil olun.",
-  forbidden: "Bu səhifə yalnız müəllimlər üçündür.",
+  forbidden: "Bu səhifə yalnız müəllimlər və adminlər üçündür.",
   unavailable: "Məlumatı oxumaq olmadı, bir az sonra yoxlayın.",
 };
 
