@@ -1,7 +1,24 @@
 @import "tailwindcss";
 
-/* Vocab Quest: piksel döyüş üslubu */
-@theme {
+@theme inline {
+  --font-sans: var(--font-handjet, ui-sans-serif, system-ui, sans-serif);
+}
+
+body { background: #0a0a0a; color: #f5f5f5; }
+
+/* Sadə test görünüşü */
+html:not([data-game]) {
+  .qcard { border: 1px solid #262626; border-radius: 1rem; }
+  .qcard [lang="en"] { font-weight: 600; }
+  .qcard .qsentence { font-size: 1.25rem; line-height: 1.5; font-weight: 500; }
+  .qlisten { border: 1px solid #404040; border-radius: 9999px; color: #a3a3a3; }
+  .ans > button { border: 1px solid #262626; }
+  .ans > button:hover { border-color: #525252; }
+  .ans > button[data-state="picked"] { border-color: #f5f5f5; background: #262626; }
+}
+
+/* Vocab Quest: piksel döyüş üslubu (game.ts-də GAME = true olanda) */
+html[data-game] {
   --color-neutral-100: #e9e6da;
   --color-neutral-200: #e9e6da;
   --color-neutral-300: #e9e6da;
@@ -12,43 +29,54 @@
   --color-neutral-800: #3a4266;
   --color-neutral-900: #171b30;
   --color-neutral-950: #0d1020;
+
+  & { font-size: 17px; }
+  body { background: #0d1020; color: #e9e6da; font-family: var(--font-handjet), monospace; letter-spacing: 1px; }
+  .quest *, dialog, dialog * { border-radius: 0 !important; }
+  .sky { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; z-index: -1; }
+
+  .qtitle { text-align: center; font-size: 3rem; font-weight: 600; letter-spacing: 6px; text-shadow: 4px 4px #7a3b2e; }
+  .qtitle span { color: #e8a84c; }
+
+  .arena { display: flex; flex: none; justify-content: space-between; align-items: flex-end; height: 100px; padding: 0 6%; }
+  .arena svg { height: 96px; shape-rendering: crispEdges; animation: idle 1.2s steps(2) infinite; }
+  .arena.happy svg:first-child { --d: 60px; animation: atk 0.5s steps(5); }
+  .arena.happy svg:last-child { animation: hit 0.5s steps(6); }
+  .arena.sad svg:first-child { animation: hit 0.5s steps(6); }
+  .arena.sad svg:last-child { --d: -60px; animation: atk 0.5s steps(5); }
+
+  .qhud, .qcard, .ans > button, .qbig {
+    background: #171b30ee;
+    box-shadow: 0 -3px var(--line, #3a4266), 0 3px var(--line, #3a4266), -3px 0 var(--line, #3a4266), 3px 0 var(--line, #3a4266);
+    border: 0;
+    margin-inline: 3px;
+  }
+  .qhud { padding: 10px 12px; }
+  .qcard [lang="en"] { font-size: 3rem; font-weight: 600; }
+  .ans > button { animation: in 0.3s steps(4) backwards; }
+  .ans > button:not(:disabled):hover { --line: #e8a84c; transform: translateY(-2px); }
+  .ans > button[data-state="picked"] { --line: #e8a84c; background: #3a2c14; }
+  .ans > button[data-state="good"] { --line: #45c4b0; background: #12433f; }
+  .ans > button[data-state="bad"] { --line: #d0505a; background: #4a1b28; }
+  .ans > button[data-state="off"] { opacity: 0.6; }
+  .quest .qbig, .qgame .qbig { --line: #8a5520; background: #e8a84c; color: #1b1206; font-weight: 600; }
+  .qbig:active { transform: translateY(2px); }
+
+
+  .hp { width: 40%; height: 12px; background: #000a; box-shadow: 0 0 0 3px #3a4266; }
+  .hp i { display: block; height: 100%; transition: width 0.4s steps(8); }
+  .qlisten { border: 3px solid #e8a84c; color: #e8a84c; background: #171b30; }
+
+  .qcard .qsentence { font-size: 1.6rem; line-height: 1.35; }
+
+  .qgame .qtitle { font-size: 1.6rem; line-height: 1.1; letter-spacing: 4px; text-shadow: 2px 2px #7a3b2e; }
+  .qgame .arena { height: 48px; }
+  .qgame .arena svg { height: 46px; }
+  .qgame .hp { height: 6px; }
+  .qgame .qhud { padding: 5px 10px; }
+  .qgame .qcard [lang="en"] { font-size: 2.2rem; line-height: 1.2; }
+  .qgame .qcard .qsentence { font-size: 1.35rem; line-height: 1.3; }
 }
-
-@theme inline {
-  --font-sans: var(--font-handjet);
-}
-
-html { font-size: 17px; }
-body { background: #0d1020; color: #e9e6da; font-family: var(--font-handjet), monospace; letter-spacing: 1px; }
-.quest *, dialog, dialog * { border-radius: 0 !important; }
-.sky { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; z-index: -1; }
-
-.qtitle { text-align: center; font-size: 3rem; font-weight: 600; letter-spacing: 6px; text-shadow: 4px 4px #7a3b2e; }
-.qtitle span { color: #e8a84c; }
-
-.arena { display: flex; flex: none; justify-content: space-between; align-items: flex-end; height: 100px; padding: 0 6%; }
-.arena svg { height: 96px; shape-rendering: crispEdges; animation: idle 1.2s steps(2) infinite; }
-.arena.happy svg:first-child { --d: 60px; animation: atk 0.5s steps(5); }
-.arena.happy svg:last-child { animation: hit 0.5s steps(6); }
-.arena.sad svg:first-child { animation: hit 0.5s steps(6); }
-.arena.sad svg:last-child { --d: -60px; animation: atk 0.5s steps(5); }
-
-.qhud, .qcard, .ans > button, .qbig {
-  background: #171b30ee;
-  box-shadow: 0 -3px var(--line, #3a4266), 0 3px var(--line, #3a4266), -3px 0 var(--line, #3a4266), 3px 0 var(--line, #3a4266);
-  border: 0;
-  margin-inline: 3px;
-}
-.qhud { padding: 10px 12px; }
-.qcard [lang="en"] { font-size: 3rem; font-weight: 600; }
-.ans > button { animation: in 0.3s steps(4) backwards; }
-.ans > button:not(:disabled):hover { --line: #e8a84c; transform: translateY(-2px); }
-.ans > button[data-state="picked"] { --line: #e8a84c; background: #3a2c14; }
-.ans > button[data-state="good"] { --line: #45c4b0; background: #12433f; }
-.ans > button[data-state="bad"] { --line: #d0505a; background: #4a1b28; }
-.ans > button[data-state="off"] { opacity: 0.6; }
-.quest .qbig, .qgame .qbig { --line: #8a5520; background: #e8a84c; color: #1b1206; font-weight: 600; }
-.qbig:active { transform: translateY(2px); }
 
 @keyframes idle { 50% { translate: 0 -4px; } }
 @keyframes atk { 50% { translate: var(--d) 0; } }
@@ -58,18 +86,3 @@ body { background: #0d1020; color: #e9e6da; font-family: var(--font-handjet), mo
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
-
-.hp { width: 40%; height: 12px; background: #000a; box-shadow: 0 0 0 3px #3a4266; }
-.hp i { display: block; height: 100%; transition: width 0.4s steps(8); }
-.qlisten { border: 3px solid #e8a84c; color: #e8a84c; background: #171b30; }
-
-.qcard .qsentence { font-size: 1.6rem; line-height: 1.35; }
-
-/* Oyun ekranı yığcam: sual və variantlar sürüşdürmədən görünsün */
-.qgame .qtitle { font-size: 1.6rem; line-height: 1.1; letter-spacing: 4px; text-shadow: 2px 2px #7a3b2e; }
-.qgame .arena { height: 48px; }
-.qgame .arena svg { height: 46px; }
-.qgame .hp { height: 6px; }
-.qgame .qhud { padding: 5px 10px; }
-.qgame .qcard [lang="en"] { font-size: 2.2rem; line-height: 1.2; }
-.qgame .qcard .qsentence { font-size: 1.35rem; line-height: 1.3; }

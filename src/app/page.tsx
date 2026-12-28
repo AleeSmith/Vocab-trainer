@@ -8,6 +8,7 @@ import Leaderboard from "@/app/Leaderboard";
 import AuthScreen, { type Account } from "@/app/AuthScreen";
 import Link from "next/link";
 import Arena from "@/app/Arena";
+import { GAME } from "@/app/game";
 import { buildOptions, isCorrect, pickKind, sentenceFor, FORMATS, KIND_LABEL, KIND_TIME_MS, TEACHER_WORD_ID, type Format, type Kind } from "@/app/questions";
 
 type WordItem = {
@@ -428,8 +429,12 @@ export default function HomePage() {
   return (
     <main className="qgame min-h-dvh bg-neutral-950 text-neutral-100 flex justify-center px-4 py-2 sm:items-center">
       <div className="flex w-full max-w-md flex-col gap-2.5">
-        <h1 className="qtitle">VOCAB <span>QUEST</span></h1>
-        <Arena mood={!result ? "idle" : result.correct ? "happy" : "sad"} turn={answerNo} name={displayName} />
+        {GAME && (
+          <>
+            <h1 className="qtitle">VOCAB <span>QUEST</span></h1>
+            <Arena mood={!result ? "idle" : result.correct ? "happy" : "sad"} turn={answerNo} name={displayName} />
+          </>
+        )}
 
         {/* Üst panel: dəstə seçimi və istifadəçi adı */}
         <header className="qhud space-y-1.5">

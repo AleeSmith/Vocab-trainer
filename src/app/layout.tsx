@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Handjet } from "next/font/google";
+import { APP_NAME, GAME } from "./game";
 import "./globals.css";
 
 const handjet = Handjet({
@@ -8,7 +9,7 @@ const handjet = Handjet({
 });
 
 export const metadata: Metadata = {
-  title: "Vocab Quest",
+  title: APP_NAME,
   description: "İngilis sözlərini Azərbaycan dilində öyrənin",
 };
 
@@ -16,7 +17,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="az"
-      className={`${handjet.variable} h-full antialiased`}
+      data-game={GAME ? "" : undefined}
+      className={`${GAME ? handjet.variable : ""} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

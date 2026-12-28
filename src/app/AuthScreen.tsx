@@ -1,6 +1,7 @@
 "use client";
 
 import Arena from "@/app/Arena";
+import { GAME } from "@/app/game";
 
 import React, { useState } from "react";
 
@@ -74,8 +75,14 @@ export default function AuthScreen({ guestId, guestName, onSignedIn, onGuest, on
   return (
     <main className="quest min-h-dvh text-neutral-100 flex items-center justify-center p-6">
       <form onSubmit={submit} className="w-full max-w-xs space-y-3 text-center">
-        <h1 className="qtitle">VOCAB <span>QUEST</span></h1>
-        <Arena mood="idle" />
+        {GAME ? (
+          <>
+            <h1 className="qtitle">VOCAB <span>QUEST</span></h1>
+            <Arena mood="idle" />
+          </>
+        ) : (
+          <h1 className="text-center text-2xl font-semibold">Söz testi</h1>
+        )}
         <p className="pb-2 text-sm text-neutral-400">{TITLES[view][0]}</p>
 
         {view === "signup" && (
