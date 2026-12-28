@@ -1,8 +1,6 @@
 "use client";
 
-import Arena from "@/app/Arena";
-import { GAME } from "@/app/game";
-
+import WordWall from "@/app/WordWall";
 import React, { useState } from "react";
 
 export type Account = { name: string; isAdmin: boolean; isTeacher: boolean };
@@ -16,10 +14,6 @@ type Props = {
   onGuest: (name: string) => void;
   onCancel?: () => void;
 };
-
-const input =
-  "w-full rounded-2xl border border-neutral-800 bg-neutral-900 px-4 py-3.5 text-center text-base focus:border-neutral-500 focus:outline-none";
-const link = "text-sm text-neutral-400 hover:text-neutral-200 cursor-pointer";
 
 const TITLES: Record<View, [string, string]> = {
   signup: ["Qeydiyyat", "Qeydiyyatdan keç"],
@@ -73,52 +67,49 @@ export default function AuthScreen({ guestId, guestName, onSignedIn, onGuest, on
   };
 
   return (
-    <main className="quest min-h-dvh text-neutral-100 flex items-center justify-center p-6">
-      <form onSubmit={submit} className="w-full max-w-xs space-y-3 text-center">
-        {GAME ? (
-          <>
-            <h1 className="qtitle">VOCAB <span>QUEST</span></h1>
-            <Arena mood="idle" />
-          </>
-        ) : (
-          <h1 className="text-center text-2xl font-semibold">Söz testi</h1>
-        )}
-        <p className="pb-2 text-sm text-neutral-400">{TITLES[view][0]}</p>
+    <main className="auth">
+      <WordWall />
+      <div className="auth-intro">
+        <div className="auth-brand">Extere<i>um</i></div>
+        <h1>Hər söz yeni<br />bir qapı açır.</h1>
+        <p>İngilis sözlərini hər gün bir az öyrənin, nəticənizi izləyin.</p>
+      </div>
+      <form onSubmit={submit} className="auth-form">
+        <h2>{TITLES[view][0]}</h2>
 
         {view === "signup" && (
-          <>
-            <input className={input} value={name} onChange={(e) => setName(e.target.value)}
+          <div className="auth-row">
+            <input value={name} onChange={(e) => setName(e.target.value)}
               placeholder="Ad" aria-label="Ad" autoComplete="given-name" maxLength={30} required />
-            <input className={input} value={lastName} onChange={(e) => setLastName(e.target.value)}
+            <input value={lastName} onChange={(e) => setLastName(e.target.value)}
               placeholder="Soyad" aria-label="Soyad" autoComplete="family-name" maxLength={30} required />
-          </>
+          </div>
         )}
         {view === "guest" && (
-          <input className={input} value={name} onChange={(e) => setName(e.target.value)}
+          <input value={name} onChange={(e) => setName(e.target.value)}
             placeholder="Ad və ya ləqəb" aria-label="Ad və ya ləqəb" autoComplete="nickname" maxLength={40} required />
         )}
         {view !== "guest" && (
-          <input className={input} type="email" value={email} onChange={(e) => setEmail(e.target.value)}
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
             placeholder="E-poçt" aria-label="E-poçt" autoComplete="email" required />
         )}
         {(view === "signup" || view === "login") && (
-          <input className={input} type="password" value={password} onChange={(e) => setPassword(e.target.value)}
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
             placeholder={view === "signup" ? "Parol (ən azı 8 simvol)" : "Parol"} aria-label="Parol"
             autoComplete={view === "signup" ? "new-password" : "current-password"} minLength={8} required />
         )}
 
-        <button type="submit" disabled={busy}
-          className="w-full rounded-2xl bg-neutral-100 py-3.5 text-sm font-medium text-neutral-950 hover:bg-white cursor-pointer disabled:opacity-60">
+        <button type="submit" disabled={busy} className="auth-submit">
           {busy ? "Gözləyin..." : TITLES[view][1]}
         </button>
-        {message && <p role="status" className="text-sm text-amber-300">{message}</p>}
+        {message && <p role="status" className="auth-message">{message}</p>}
 
-        <div className="flex flex-col items-center gap-2 pt-3">
-          {view !== "login" && <button type="button" className={link} onClick={() => go("login")}>Hesabım var, daxil ol</button>}
-          {view !== "signup" && <button type="button" className={link} onClick={() => go("signup")}>Qeydiyyatdan keç</button>}
-          {view === "login" && <button type="button" className={link} onClick={() => go("recover")}>Parolu unutdum</button>}
-          {view !== "guest" && <button type="button" className={link} onClick={() => go("guest")}>Qonaq kimi davam et (reytinqsiz)</button>}
-          {onCancel && <button type="button" className={link} onClick={onCancel}>Ləğv et</button>}
+        <div className="auth-links">
+          {view !== "login" && <button type="button" onClick={() => go("login")}>Hesabım var, daxil ol</button>}
+          {view !== "signup" && <button type="button" onClick={() => go("signup")}>Qeydiyyatdan keç</button>}
+          {view === "login" && <button type="button" onClick={() => go("recover")}>Parolu unutdum</button>}
+          {view !== "guest" && <button type="button" onClick={() => go("guest")}>Qonaq kimi davam et (reytinqsiz)</button>}
+          {onCancel && <button type="button" onClick={onCancel}>Ləğv et</button>}
         </div>
       </form>
     </main>
