@@ -429,6 +429,7 @@ export default function HomePage() {
   return (
     <main className="qgame min-h-dvh bg-neutral-950 text-neutral-100 flex justify-center px-4 py-2 sm:items-center">
       <div className="flex w-full max-w-md flex-col gap-2.5">
+        {!GAME && <div className="auth-brand text-center">Extere<i>um</i></div>}
         {GAME && (
           <>
             <h1 className="qtitle">VOCAB <span>QUEST</span></h1>
