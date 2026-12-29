@@ -2,6 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import wordsData from "@/app/data/words.json";
+import Timeline from "@/components/Charts";
 
 export type Daily = { day: string; answers: number }[];
 export type Hard = { word: string; answers: number; wrong: number; given?: string[] }[];
@@ -145,7 +146,7 @@ function Decks({ decks }: { decks: Report["decks"] }) {
   );
 }
 
-export function StudentReport({ report, onClose }: { report: Report; onClose?: () => void }) {
+export function StudentReport({ report, onClose, statsUrl }: { report: Report; onClose?: () => void; statsUrl?: string }) {
   const t = report.totals;
   return (
     <div className="space-y-4">
@@ -170,6 +171,7 @@ export function StudentReport({ report, onClose }: { report: Report; onClose?: (
       <p className="text-xs text-neutral-500">Möhkəm: ən azı 2 ayrı gündə doğru və sonuncu cavabı da doğru.</p>
       <Kinds kinds={report.kinds} />
       <Decks decks={report.decks} />
+      {statsUrl && <Timeline url={statsUrl} />}
       <DailyChart daily={report.daily} />
       <HardWords words={report.hardest} title="Təkrarlanan səhvlər" />
     </div>

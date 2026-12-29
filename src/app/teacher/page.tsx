@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Card, HardWords, Page, StudentReport, date, percent, type Hard, type Report } from "@/app/Report";
 import Decks, { type Group } from "./Decks";
 import Tests from "./Tests";
+import Timeline from "@/components/Charts";
 
 const BRANCHES = ["Elmlər", "28 May"];
 
@@ -49,6 +50,7 @@ function warning(s: Stats["students"][number]) {
 export default function TeacherPage() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [report, setReport] = useState<Report | null>(null);
+  const [studentId, setStudentId] = useState("");
   const [error, setError] = useState("");
   const [newName, setNewName] = useState("");
   const [chosenBranch, setChosenBranch] = useState<string | null>(null);
@@ -90,7 +92,10 @@ export default function TeacherPage() {
   const openReport = async (id: string) => {
     setError("");
     const res = await fetch(`/api/teacher?student=${id}`).catch(() => null);
-    if (res?.ok) setReport(await res.json());
+    if (res?.ok) {
+      setStudentId(id);
+      setReport(await res.json());
+    }
     else setError("Hesabatı açmaq olmadı.");
   };
 
@@ -117,7 +122,7 @@ export default function TeacherPage() {
       {!stats ? (
         <p role="status" className="text-sm text-neutral-400">{error || "Yüklənir..."}</p>
       ) : report ? (
-        <StudentReport report={report} onClose={() => setReport(null)} />
+        <StudentReport report={report} statsUrl={`/api/stats?student=${studentId}`} onClose={() => setReport(null)} />
       ) : (
         <>
           <div role="group" aria-label="Filial" className="grid grid-cols-2 gap-2">
@@ -242,6 +247,12 @@ export default function TeacherPage() {
               </div>
             )}
           </Card>
+
+          {current && (
+            <Card title={`«${current.name}» qrupunun statistikası`}>
+              <Timeline url={`/api/stats?group=${current.id}`} />
+            </Card>
+          )}
 
           <HardWords words={current ? stats.hardest : []} />
 

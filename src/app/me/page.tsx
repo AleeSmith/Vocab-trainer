@@ -53,7 +53,7 @@ export default function MyResultsPage() {
         <p role="status" className="text-sm text-neutral-400">{error || "Yüklənir..."}</p>
       ) : (
         <>
-          <StudentReport report={data.report} />
+          <StudentReport report={data.report} statsUrl="/api/stats" />
           {data.info.role === "student" && !data.info.isAdmin && (
             <Card title={data.group ? `Qrupum: ${data.group.name}` : "Müəllim qrupu"}>
               {data.info.teacher ? (
