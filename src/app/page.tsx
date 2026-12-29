@@ -9,7 +9,7 @@ import AuthScreen, { type Account } from "@/app/AuthScreen";
 import Link from "next/link";
 import Arena from "@/app/Arena";
 import { GAME } from "@/app/game";
-import { buildOptions, isCorrect, pickKind, sentenceFor, FORMATS, KIND_LABEL, KIND_TIME_MS, TEACHER_WORD_ID, type Format, type Kind } from "@/app/questions";
+import { buildOptions, isCorrect, pickKind, sentenceFor, DIRECTIONS, FORMATS, KIND_LABEL, KIND_TIME_MS, TEACHER_WORD_ID, type Direction, type Format, type Kind } from "@/app/questions";
 
 type WordItem = {
   id: number;
@@ -32,6 +32,7 @@ const MISTAKES_DECK = "__MISTAKES__";
 const CLEAR_STREAK_TARGET = 2; // Səhv siyahısından çıxmaq üçün ardıcıl doğru sayı
 const MODE_KEY = "vocab_mode";
 const FORMAT_KEY = "vocab_format";
+const DIRECTION_KEY = "vocab_direction";
 const TIMED_OUT = ""; // selectedOption: vaxt bitdi, heç nə seçilmədi
 
 type Mode = "normal" | "fast";
@@ -54,6 +55,7 @@ export default function HomePage() {
   const [answerNo, setAnswerNo] = useState<number>(0);
   const [lastKind, setLastKind] = useState<Kind | null>(null);
   const [format, setFormat] = useState<Format>("translate");
+  const [direction, setDirection] = useState<Direction>("mixed");
   const [learnedIds, setLearnedIds] = useState<number[]>([]);
   const [mistakeStreaks, setMistakeStreaks] = useState<MistakeStreaks>({});
   // «Səhv etdiklərim» dəstəsi: cavab zamanı siyahı sürüşməsin deyə ayrıca saxlanılır
@@ -82,6 +84,8 @@ export default function HomePage() {
     if (localStorage.getItem(MODE_KEY) === "fast") setMode("fast");
     const savedFormat = FORMATS.find(([f]) => f === localStorage.getItem(FORMAT_KEY));
     if (savedFormat) setFormat(savedFormat[0]);
+    const savedDirection = DIRECTIONS.find(([d]) => d === localStorage.getItem(DIRECTION_KEY));
+    if (savedDirection) setDirection(savedDirection[0]);
 
     try {
       const rawLearned = localStorage.getItem(LEARNED_KEY);
@@ -189,7 +193,7 @@ export default function HomePage() {
   // Server tərəfdə ön-render zamanı qurulmur (Math.random)
   const question = useMemo(() => {
     if (!isAuthReady || !currentWord) return null;
-    const kind = pickKind(currentWord, lastKind, format);
+    const kind = pickKind(currentWord, lastKind, format, direction);
     return { kind, options: buildOptions(currentWord, currentWord.id < TEACHER_WORD_ID ? baseWords : allWords, kind) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentWord?.id, cardNo, isAuthReady]);
@@ -287,6 +291,16 @@ export default function HomePage() {
     if (next === format) return;
     setFormat(next);
     localStorage.setItem(FORMAT_KEY, next);
+    setIsStarted(false);
+    setCardNo((n) => n + 1);
+    setCurrentIndex(0);
+    setResult(null);
+  };
+
+  const handleDirectionChange = (next: Direction) => {
+    if (next === direction) return;
+    setDirection(next);
+    localStorage.setItem(DIRECTION_KEY, next);
     setIsStarted(false);
     setCardNo((n) => n + 1);
     setCurrentIndex(0);
@@ -546,6 +560,22 @@ export default function HomePage() {
               </button>
             ))}
           </div>
+          {setup && <p className="setup-label">İstiqamət</p>}
+          <div role="group" aria-label="İstiqamət" className="seg grid grid-cols-3 gap-1 text-sm">
+            {DIRECTIONS.map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={direction === value}
+                onClick={() => handleDirectionChange(value)}
+                className={`rounded-full py-0.5 transition cursor-pointer ${
+                  direction === value ? "bg-neutral-100 text-neutral-950" : "text-neutral-400 hover:text-white"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </header>
 
         {/* Əvvəlki sualın nəticəsi */}
@@ -623,11 +653,11 @@ export default function HomePage() {
                   {sentenceFor(currentWord)?.replace("___", answer ? `[ ${answer} ]` : "______")}
                 </p>
               ) : (
-                <div lang={kind === "en2az" ? "en" : "az"} className="mt-1 break-words text-4xl font-semibold tracking-tight">
-                  {kind === "en2az" ? currentWord.en : currentWord.az}
+                <div lang={kind === "en2az" || kind === "writeaz" ? "en" : "az"} className="mt-1 break-words text-4xl font-semibold tracking-tight">
+                  {kind === "en2az" || kind === "writeaz" ? currentWord.en : currentWord.az}
                 </div>
               )}
-              {kind === "en2az" && (
+              {(kind === "en2az" || kind === "writeaz") && (
                 <button
                   type="button"
                   onClick={() => handleSpeak(currentWord.en)}
@@ -643,7 +673,7 @@ export default function HomePage() {
               <Countdown key={`t-${cardKey}`} ms={KIND_TIME_MS[kind]} onDone={() => submit(TIMED_OUT)} showBar />
             )}
 
-            {kind === "write" ? (
+            {kind === "write" || kind === "writeaz" ? (
               <form
                 key={`f-${cardKey}`}
                 onSubmit={(e) => {
@@ -656,13 +686,13 @@ export default function HomePage() {
                   value={answer}
                   onChange={(e) => setDraft({ key: cardKey, value: e.target.value })}
                   maxLength={100}
-                  lang="en"
+                  lang={kind === "writeaz" ? "az" : "en"}
                   autoComplete="off"
                   autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck={false}
-                  aria-label="İngiliscə cavab"
-                  placeholder="İngiliscə sözü yazın"
+                  aria-label={kind === "writeaz" ? "Azərbaycanca cavab" : "İngiliscə cavab"}
+                  placeholder={kind === "writeaz" ? "Azərbaycanca qarşılığını yazın" : "İngiliscə sözü yazın"}
                   className="w-full rounded-2xl border border-neutral-700 bg-neutral-900 px-4 py-3.5 text-center text-lg"
                 />
               </form>
@@ -690,7 +720,7 @@ export default function HomePage() {
             )}
 
             <div className="space-y-1">
-              {(mode === "normal" || kind === "write") && (
+              {(mode === "normal" || kind === "write" || kind === "writeaz") && (
                 <button
                   type="button"
                   onClick={confirmAnswer}

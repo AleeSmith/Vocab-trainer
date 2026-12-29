@@ -5,16 +5,17 @@ import sentencesData from "@/app/data/sentences.json";
 export const TEACHER_WORD_ID = 1_000_000;
 
 export type Word = { id: number; deck: string; en: string; az: string };
-export type Kind = "en2az" | "az2en" | "write" | "cloze";
+export type Kind = "en2az" | "az2en" | "write" | "writeaz" | "cloze";
 
 export const KIND_LABEL: Record<Kind, string> = {
   en2az: "Azərbaycanca qarşılığını seçin",
   az2en: "İngiliscə qarşılığını seçin",
   write: "İngiliscə yazın",
+  writeaz: "Azərbaycanca yazın",
   cloze: "Boşluğa uyğun sözü seçin",
 };
 // Sürətli rejimdə cavab vaxtı: yazmaq və cümlə oxumaq daha uzun çəkir
-export const KIND_TIME_MS: Record<Kind, number> = { en2az: 7000, az2en: 7000, write: 15000, cloze: 12000 };
+export const KIND_TIME_MS: Record<Kind, number> = { en2az: 7000, az2en: 7000, write: 15000, writeaz: 15000, cloze: 12000 };
 
 const sentences: Record<string, string> = sentencesData;
 export const sentenceFor = (word: Word) => sentences[word.id] as string | undefined;
@@ -26,10 +27,19 @@ export const FORMATS: [Format, string][] = [
   ["write", "Yazı"],
 ];
 
-export function pickKind(word: Word, previous: Kind | null, format: Format): Kind {
-  if (format === "cloze" || format === "write") return format;
-  // Tərcümə: hər iki istiqamət
-  if (format === "translate") return Math.random() < 0.5 ? "en2az" : "az2en";
+// Sualın istiqaməti: göstərilən dil → cavab dili
+export type Direction = "enaz" | "azen" | "mixed";
+export const DIRECTIONS: [Direction, string][] = [
+  ["enaz", "EN → AZ"],
+  ["azen", "AZ → EN"],
+  ["mixed", "Qarışıq"],
+];
+
+export function pickKind(word: Word, previous: Kind | null, format: Format, direction: Direction): Kind {
+  if (format === "cloze") return format;
+  const toAz = direction === "enaz" || (direction === "mixed" && Math.random() < 0.5);
+  if (format === "write") return toAz ? "writeaz" : "write";
+  if (format === "translate") return toAz ? "en2az" : "az2en";
   // Qarışıqda ardıcıl iki sual eyni tipdə olmur
   const kinds: Kind[] = ["en2az", "az2en", "write"];
   if (sentenceFor(word)) kinds.push("cloze");
@@ -50,7 +60,7 @@ function shuffle<T>(items: T[]) {
 }
 
 export function buildOptions(word: Word, all: Word[], kind: Kind) {
-  if (kind === "write") return [];
+  if (kind === "write" || kind === "writeaz") return [];
   const side = kind === "en2az" ? "az" : "en";
   // Yanlış variantlar eyni bölmədən və eyni formadan (fel / fel olmayan) seçilir ki, asan seçilməsin
   const pool = shuffle(all.filter((w) => category(w) === category(word) && isVerb(w) === isVerb(word)));
@@ -69,6 +79,9 @@ export function buildOptions(word: Word, all: Word[], kind: Kind) {
 
 const clean = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim().replace(/^to /, "");
 
+// Mötərizədəki izah yazılmasa da olar
+const cleanAz = (s: string) => s.replace(/\([^)]*\)/g, "").toLocaleLowerCase("az").replace(/\s+/g, " ").trim();
+
 // «depend (on)» → depend, depend on;  «broaden/expand» → broaden, expand
 function variants(en: string) {
   return [en, ...en.split(/[/;]/)].flatMap((part) =>
@@ -78,6 +91,13 @@ function variants(en: string) {
 
 export function isCorrect(kind: Kind, word: Word, answer: string, all: Word[]) {
   if (kind === "en2az") return answer === word.az;
+  if (kind === "writeaz") {
+    const typed = cleanAz(answer);
+    // Mənalardan biri kifayətdir; eyni yazılışlı başqa sözün mənası da qəbul edilir
+    return !!typed && all.some(
+      (w) => (w.id === word.id || clean(w.en) === clean(word.en)) && [w.az, ...w.az.split(/[,;/]/)].some((m) => cleanAz(m) === typed)
+    );
+  }
   if (kind !== "write") return answer === word.en;
   const typed = clean(answer);
   if (!typed) return false;

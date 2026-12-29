@@ -32,7 +32,7 @@ export async function POST(req: Request) {
     const session = await getSession();
     const account = session ? await accountOf(session.token, session.user) : null;
 
-    const asked: Kind = ["az2en", "write", "cloze"].includes(body_kind) ? body_kind : "en2az";
+    const asked: Kind = ["az2en", "write", "writeaz", "cloze"].includes(body_kind) ? body_kind : "en2az";
     const kind: Kind = asked === "cloze" && !sentenceFor(word) ? "en2az" : asked;
 
     const row = {
@@ -46,7 +46,8 @@ export async function POST(req: Request) {
     };
     const analytics = {
       mode: mode === "fast" ? "fast" : "normal",
-      kind,
+      // Bazada iki yazı istiqaməti bir «write» tipi kimi saxlanılır
+      kind: kind === "writeaz" ? "write" : kind,
       response_time_ms: Math.min(Math.max(Math.round(Number(answer_ms)) || 0, 0), 600_000),
     };
 
