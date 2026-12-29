@@ -54,7 +54,7 @@ export default function Arena({ mood, name, turn = 0 }: { mood: "idle" | "happy"
     try {
       saved = Number(localStorage.getItem(XP_KEY)) || 0;
     } catch {}
-    setXp(saved);
+    queueMicrotask(() => setXp(saved));
   }, []);
 
   useEffect(() => {

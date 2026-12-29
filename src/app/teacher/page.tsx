@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Card, HardWords, Page, StudentReport, date, percent, type Hard, type Report } from "@/app/Report";
 import Decks, { type Group } from "./Decks";
+import Tests from "./Tests";
 
 const BRANCHES = ["Elmlər", "28 May"];
 
@@ -243,6 +244,8 @@ export default function TeacherPage() {
           </Card>
 
           <HardWords words={current ? stats.hardest : []} />
+
+          <Tests groups={stats.groups} students={students.map((s) => ({ id: s.id, name: s.name }))} />
 
           <Decks groups={stats.groups} />
         </>

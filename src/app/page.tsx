@@ -85,6 +85,8 @@ export default function HomePage() {
 
   // Təkrar girişdə istifadəçini və yadda saxlanılan proqresi bərpa et
   useEffect(() => {
+    // Brauzerin yaddaşı yalnız mount-dan sonra oxunur (SSR ilə uyğunluq üçün)
+    queueMicrotask(() => {
     let existingId = localStorage.getItem(PLAYER_ID_KEY);
     if (!existingId) {
       existingId =
@@ -145,6 +147,7 @@ export default function HomePage() {
     } catch {
       // LocalStorage parse xətasını ötür
     }
+    });
   }, []);
 
   useEffect(() => {
@@ -525,6 +528,7 @@ export default function HomePage() {
   const accountLinks = account ? (
     <>
       <Link href="/me" className="hover:text-white">Nəticələrim</Link>
+      <Link href="/tests" className="hover:text-white">Testlərim</Link>
       {(account.isTeacher || account.isAdmin) && <Link href="/teacher" className="hover:text-white">Müəllim paneli</Link>}
       {account.isAdmin && <Link href="/admin" className="hover:text-white">Admin panel</Link>}
       <button type="button" onClick={handleLogout} className="hover:text-white cursor-pointer">
