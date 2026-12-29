@@ -10,6 +10,7 @@ import AuthScreen, { type Account } from "@/app/AuthScreen";
 import Link from "next/link";
 import Arena from "@/app/Arena";
 import { GAME } from "@/app/game";
+import { EMPTY_PROGRESS, useProgressSync, type Progress } from "@/app/progress";
 import { buildOptions, isCorrect, pickKind, sentenceFor, DIRECTIONS, FORMATS, KIND_LABEL, KIND_TIME_MS, TEACHER_WORD_ID, type Direction, type Format, type Kind } from "@/app/questions";
 
 type WordItem = {
@@ -257,6 +258,25 @@ export default function HomePage() {
     }
   };
 
+  const applyProgress = (next: Progress) => {
+    setLearnedIds(next.learned);
+    setLearnedBy(next.by);
+    saveMistakeStreaks(next.mistakes);
+    setPositions(next.positions);
+    setStreak(next.streak);
+    localStorage.setItem(LEARNED_KEY, JSON.stringify(next.learned));
+    localStorage.setItem(LEARNED_DIR_KEY, JSON.stringify(next.by));
+    localStorage.setItem(POSITIONS_KEY, JSON.stringify(next.positions));
+    localStorage.setItem(STREAK_KEY, JSON.stringify(next.streak));
+  };
+
+  const leaveProgress = useProgressSync({
+    signedIn: account !== null,
+    paused: isStarted,
+    progress: { learned: learnedIds, by: learnedBy, mistakes: mistakeStreaks, positions, streak },
+    apply: applyProgress,
+  });
+
   const handleSignedIn = (next: Account, claimed: number) => {
     setAccount(next);
     setIsAuthOpen(false);
@@ -275,6 +295,7 @@ export default function HomePage() {
   };
 
   const handleLogout = async () => {
+    const saved = await leaveProgress();
     const res = await fetch("/api/auth", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -282,6 +303,7 @@ export default function HomePage() {
     }).catch(() => null);
     if (!res?.ok) return;
     localStorage.removeItem(NICKNAME_KEY);
+    if (saved) applyProgress(EMPTY_PROGRESS);
     setNickname("");
     setAccount(null);
     setTeacherWords([]);
