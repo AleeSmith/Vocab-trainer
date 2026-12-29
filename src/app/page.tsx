@@ -328,6 +328,7 @@ export default function HomePage() {
   const isWaiting = !isStarted && (!GAME || mode === "fast");
 
   const handleStart = () => {
+    window.scrollTo(0, 0); // telefonda test yuxarıdan açılsın
     if (activeDeck === MISTAKES_DECK) setMistakeQueue(mistakeIds);
     setCardNo((n) => n + 1);
     setIsStarted(true);
