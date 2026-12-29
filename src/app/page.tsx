@@ -406,6 +406,42 @@ export default function HomePage() {
   const primaryButton =
     "qbig w-full rounded-2xl bg-neutral-100 py-2 text-sm font-medium text-neutral-950 transition hover:bg-white cursor-pointer";
 
+  const openAuth = () => {
+    setIsAuthOpen(true);
+    setIsStarted(false);
+  };
+
+  const nameButton = (
+    <button
+      type="button"
+      onClick={openAuth}
+      disabled={account !== null}
+      title={account ? undefined : "Qeydiyyat / giriş"}
+      className="truncate py-0.5 text-sm text-neutral-400 hover:text-white cursor-pointer"
+    >
+      {displayName}
+    </button>
+  );
+
+  const accountLinks = account ? (
+    <>
+      <Link href="/me" className="hover:text-white">Nəticələrim</Link>
+      {(account.isTeacher || account.isAdmin) && <Link href="/teacher" className="hover:text-white">Müəllim paneli</Link>}
+      {account.isAdmin && <Link href="/admin" className="hover:text-white">Admin panel</Link>}
+      <button type="button" onClick={handleLogout} className="hover:text-white cursor-pointer">
+        Çıxış
+      </button>
+    </>
+  ) : (
+    <button type="button" onClick={openAuth} className="hover:text-white cursor-pointer">
+      Qeydiyyat / Daxil ol
+    </button>
+  );
+
+  // Sadə görünüşdə başlamazdan əvvəl seçimlər bir kartda göstərilir
+  const setup = !GAME && isWaiting && Boolean(currentWord);
+  const learnedCount = learnedIds.filter((id) => id < TEACHER_WORD_ID).length;
+
   if (!isAuthReady) {
     return <main className="quest min-h-dvh" />;
   }
@@ -427,9 +463,18 @@ export default function HomePage() {
     : 0;
 
   return (
-    <main className="qgame min-h-dvh bg-neutral-950 text-neutral-100 flex justify-center px-4 py-2 sm:items-center">
-      <div className="flex w-full max-w-md flex-col gap-2.5">
-        {!GAME && <div className="auth-brand text-center">Extere<i>um</i></div>}
+    <main className={`qgame min-h-dvh bg-neutral-950 text-neutral-100 ${GAME ? "flex justify-center px-4 py-2 sm:items-center" : ""}`}>
+      {!GAME && (
+        <nav className="topbar">
+          <div className="auth-brand">Extere<i>um</i></div>
+          <div className="topbar-links">
+            <Leaderboard onOpenChange={setIsPickerOpen} />
+            {account && <span className="wide-only topbar-name">{displayName}</span>}
+            <span className="wide-only">{accountLinks}</span>
+          </div>
+        </nav>
+      )}
+      <div className={`flex w-full flex-col gap-2.5 ${GAME ? "max-w-md" : `mx-auto px-4 py-4 ${setup ? "max-w-xl" : "max-w-md"}`}`}>
         {GAME && (
           <>
             <h1 className="qtitle">VOCAB <span>QUEST</span></h1>
@@ -437,9 +482,11 @@ export default function HomePage() {
           </>
         )}
 
+        <div className={setup ? "setup-card" : "contents"}>
         {/* Üst panel: dəstə seçimi və istifadəçi adı */}
         <header className="qhud space-y-1.5">
-          <div className="flex items-center justify-between gap-3">
+          {setup && <p className="setup-label">Söz dəstəsi · {filteredWords.length} söz</p>}
+          <div className="deck-field flex items-center justify-between gap-3">
             <DeckPicker
               decks={decks}
               selected={selectedDeck}
@@ -449,27 +496,21 @@ export default function HomePage() {
               onSelect={handleDeckChange}
               onOpenChange={setIsPickerOpen}
             />
-            <Leaderboard onOpenChange={setIsPickerOpen} />
-            <button
-              type="button"
-              onClick={() => {
-                setIsAuthOpen(true);
-                setIsStarted(false);
-              }}
-              disabled={account !== null}
-              title={account ? undefined : "Qeydiyyat / giriş"}
-              className="truncate py-0.5 text-sm text-neutral-400 hover:text-white cursor-pointer"
-            >
-              {displayName}
-            </button>
+            {GAME && (
+              <>
+                <Leaderboard onOpenChange={setIsPickerOpen} />
+                {nameButton}
+              </>
+            )}
           </div>
-          <div className="h-1 overflow-hidden rounded-full bg-neutral-900">
+          <div className="progress h-1 overflow-hidden rounded-full bg-neutral-900">
             <div
               className="h-full rounded-full bg-neutral-500 transition-all"
               style={{ width: `${progress}%` }}
             />
           </div>
-          <div className="flex gap-1 rounded-full bg-neutral-900 p-1 text-sm">
+          {setup && <p className="setup-label">Rejim</p>}
+          <div className="seg flex gap-1 rounded-full bg-neutral-900 p-1 text-sm">
             {([
               ["normal", "Adi"],
               ["fast", "⚡ Sürətli"],
@@ -489,7 +530,8 @@ export default function HomePage() {
               </button>
             ))}
           </div>
-          <div role="group" aria-label="Sual formatı" className="grid grid-cols-4 gap-1 text-sm">
+          {setup && <p className="setup-label">Sual formatı</p>}
+          <div role="group" aria-label="Sual formatı" className="seg grid grid-cols-4 gap-1 text-sm">
             {FORMATS.map(([value, label]) => (
               <button
                 key={value}
@@ -540,6 +582,15 @@ export default function HomePage() {
                 Bütün sözlərə qayıt
               </button>
             )}
+          </div>
+        ) : isWaiting && setup ? (
+          <div className="space-y-2 pt-2 text-center">
+            <button type="button" onClick={handleStart} className={primaryButton}>
+              Başla
+            </button>
+            <p className="text-xs text-neutral-500">
+              Vaxt məhduddur: seçim 7, cümlə 12, yazı 15 saniyə.
+            </p>
           </div>
         ) : isWaiting ? (
           <div className="space-y-6 py-12 text-center">
@@ -660,30 +711,20 @@ export default function HomePage() {
           </>
         )}
 
+        </div>
+
+        {setup && (
+          <div className="stats">
+            <div><b>{learnedCount}</b><span>Öyrənilən söz</span></div>
+            <div><b>{baseWords.length}</b><span>Cəmi söz</span></div>
+            <div><b>{sessionScore}</b><span>Bu sessiyada doğru</span></div>
+          </div>
+        )}
+
         <footer className="text-center text-xs text-neutral-500">
-          Öyrənilib {learnedIds.filter((id) => id < TEACHER_WORD_ID).length}/{baseWords.length} · Sessiyada doğru {sessionScore}
-          <span className="mt-2 flex justify-center gap-4 text-neutral-400">
-            {account ? (
-              <>
-                <Link href="/me" className="hover:text-white">Nəticələrim</Link>
-                {(account.isTeacher || account.isAdmin) && <Link href="/teacher" className="hover:text-white">Müəllim paneli</Link>}
-                {account.isAdmin && <Link href="/admin" className="hover:text-white">Admin panel</Link>}
-                <button type="button" onClick={handleLogout} className="hover:text-white cursor-pointer">
-                  Çıxış
-                </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setIsAuthOpen(true);
-                  setIsStarted(false);
-                }}
-                className="hover:text-white cursor-pointer"
-              >
-                Qeydiyyat / Daxil ol
-              </button>
-            )}
+          {!setup && `Öyrənilib ${learnedCount}/${baseWords.length} · Sessiyada doğru ${sessionScore}`}
+          <span className={`mt-2 flex flex-wrap justify-center gap-4 text-neutral-400 ${GAME ? "" : "phone-only"}`}>
+            {accountLinks}
           </span>
         </footer>
       </div>
