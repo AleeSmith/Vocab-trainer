@@ -531,7 +531,7 @@ export default function HomePage() {
             ))}
           </div>
           {setup && <p className="setup-label">Sual formatı</p>}
-          <div role="group" aria-label="Sual formatı" className="seg grid grid-cols-4 gap-1 text-sm">
+          <div role="group" aria-label="Sual formatı" className="seg grid grid-cols-2 gap-1 text-sm">
             {FORMATS.map(([value, label]) => (
               <button
                 key={value}
@@ -589,7 +589,7 @@ export default function HomePage() {
               Başla
             </button>
             <p className="text-xs text-neutral-500">
-              Vaxt məhduddur: seçim 7, cümlə 12, yazı 15 saniyə.
+              Vaxt məhduddur: seçim 7, yazı 15 saniyə.
             </p>
           </div>
         ) : isWaiting ? (
@@ -597,7 +597,7 @@ export default function HomePage() {
             <div className="space-y-2">
               <p className="text-lg font-semibold">Hazırsınız?</p>
               <p className="text-sm text-neutral-400">
-                Əvvəlcə yuxarıdan dəstəni seçin. Vaxt məhduddur: seçim 7, cümlə 12, yazı 15 saniyə.
+                Əvvəlcə yuxarıdan dəstəni seçin. Vaxt məhduddur: seçim 7, yazı 15 saniyə.
               </p>
               <p className="text-xs text-neutral-500">
                 Seçilmiş dəstədə {filteredWords.length} söz
@@ -712,14 +712,6 @@ export default function HomePage() {
         )}
 
         </div>
-
-        {setup && (
-          <div className="stats">
-            <div><b>{learnedCount}</b><span>Öyrənilən söz</span></div>
-            <div><b>{baseWords.length}</b><span>Cəmi söz</span></div>
-            <div><b>{sessionScore}</b><span>Bu sessiyada doğru</span></div>
-          </div>
-        )}
 
         <footer className="text-center text-xs text-neutral-500">
           {!setup && `Öyrənilib ${learnedCount}/${baseWords.length} · Sessiyada doğru ${sessionScore}`}

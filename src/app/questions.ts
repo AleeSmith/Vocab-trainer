@@ -23,9 +23,7 @@ export const sentenceFor = (word: Word) => sentences[word.id] as string | undefi
 export type Format = "translate" | "cloze" | "write" | "mixed";
 export const FORMATS: [Format, string][] = [
   ["translate", "Tərcümə"],
-  ["cloze", "Cümlə"],
   ["write", "Yazı"],
-  ["mixed", "Qarışıq"],
 ];
 
 export function pickKind(word: Word, previous: Kind | null, format: Format): Kind {

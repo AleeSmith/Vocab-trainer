@@ -164,10 +164,6 @@ html[data-game] {
 .setup-card .deck-field > button { width: 100%; display: flex; justify-content: space-between; padding: 0.75rem 0.9rem; font-weight: 600; background: #fff; border: 1px solid #ddd0b3; border-radius: 12px; }
 .setup-card .seg { background: #eadfc6; padding: 0.25rem; border-radius: 14px; }
 .setup-card .seg > button { padding-block: 0.5rem; border-radius: 10px; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; text-align: center; }
-.stats > div { display: grid; align-content: start; padding: 0.75rem 0.5rem; background: #fffaf0; border: 1px solid #e2d5ba; border-radius: 16px; }
-.stats b { font: 700 1.6rem Georgia, "Times New Roman", serif; color: #17140f; }
-.stats span { font-size: 0.75rem; color: #776b54; }
 @media (min-width: 800px) {
   .topbar { padding: 0.6rem 2rem; }
   .wide-only { display: flex; align-items: center; gap: 1.5rem; }
