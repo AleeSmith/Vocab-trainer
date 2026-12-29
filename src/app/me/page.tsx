@@ -6,6 +6,7 @@ import { Card, Page, StudentReport, type Report } from "@/app/Report";
 type Data = {
   info: { role: "student" | "teacher"; isAdmin: boolean; teacher: string | null };
   report: Report;
+  group: { name: string; branch: string; teacher: string; members: { name: string; me: boolean }[] } | null;
 };
 
 const ERRORS: Record<string, string> = {
@@ -41,7 +42,9 @@ export default function MyResultsPage() {
       return setMessage(result?.error === "code" ? "Belə kod yoxdur." : "Alınmadı, yenidən yoxlayın.");
     }
     setCode("");
-    setData((d) => d && { ...d, info: { ...d.info, teacher: result.teacher } });
+    // Qrup məlumatı yeni vəziyyətə görə yenidən oxunur
+    const fresh = await fetch("/api/me").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    setData((d) => fresh ?? (d && { ...d, group: null, info: { ...d.info, teacher: result.teacher } }));
   };
 
   return (
@@ -52,7 +55,7 @@ export default function MyResultsPage() {
         <>
           <StudentReport report={data.report} />
           {data.info.role === "student" && !data.info.isAdmin && (
-            <Card title="Müəllim qrupu">
+            <Card title={data.group ? `Qrupum: ${data.group.name}` : "Müəllim qrupu"}>
               {data.info.teacher ? (
                 <p className="text-sm">
                   Müəlliminiz: <strong>{data.info.teacher}</strong>. Nəticələrinizi görür.{" "}
@@ -81,6 +84,20 @@ export default function MyResultsPage() {
                     </button>
                   </div>
                 </form>
+              )}
+              {data.group && (
+                <>
+                  <p className="text-xs text-neutral-500">
+                    {data.group.branch} filialı · {data.group.members.length} tələbə
+                  </p>
+                  <ul className="text-sm">
+                    {data.group.members.map((m, i) => (
+                      <li key={i} className="border-t border-neutral-900 py-1.5">
+                        {m.name} {m.me && <span className="text-xs text-neutral-500">(siz)</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </>
               )}
               {message && <p role="status" className="text-sm text-amber-300">{message}</p>}
             </Card>

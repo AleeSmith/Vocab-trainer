@@ -3,6 +3,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Card } from "@/app/Report";
+import { downloadWords, readWords, type Word } from "./files";
 
 type Deck = { id: string; name: string; words: { id: number; en: string; az: string }[]; groups: string[] };
 export type Group = { id: string; name: string; branch: string; size: number };
@@ -64,19 +65,38 @@ export default function Decks({ groups }: { groups: Group[] }) {
 
   const deck = decks?.find((d) => d.id === selected) ?? decks?.[0];
 
+  // Çox söz hissə-hissə göndərilir
+  const send = async (deckId: string, words: Word[]) => {
+    for (let i = 0; i < words.length; i += 500) {
+      if (!(await change({ action: "addWords", deck: deckId, words: words.slice(i, i + 500) }))) return false;
+    }
+    return true;
+  };
+
   const addWords = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!deck) return;
     const { words, bad } = parse(text);
     if (words.length === 0) return setMessage("Hər sətirdə «english - tərcümə» yazın.");
-    // Çox söz hissə-hissə göndərilir
-    for (let i = 0; i < words.length; i += 500) {
-      if (!(await change({ action: "addWords", deck: deck.id, words: words.slice(i, i + 500) }))) return;
-    }
+    if (!(await send(deck.id, words))) return;
     setText(bad.join("\n"));
     setMessage(
       `${words.length} söz yazıldı.` + (bad.length ? ` ${bad.length} sətir oxunmadı, xanada qaldı.` : "")
     );
+  };
+
+  const addFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const input = e.target;
+    const file = input.files?.[0];
+    input.value = ""; // eyni faylı təkrar seçmək mümkün olsun
+    if (!file || !deck) return;
+    setMessage("");
+    const result = await readWords(file).catch(() => null);
+    if (!result) return setMessage("Fayl oxunmadı. .xlsx və ya «CSV UTF-8» formatında saxlayın.");
+    const { words, skipped } = result;
+    if (words.length === 0) return setMessage("Faylda söz tapılmadı: 1-ci sütun ingiliscə, 2-ci sütun tərcümə olmalıdır.");
+    if (!(await send(deck.id, words))) return;
+    setMessage(`Fayldan ${words.length} söz yazıldı.` + (skipped ? ` ${skipped} yarımçıq sətir keçildi.` : ""));
   };
 
   return (
@@ -141,7 +161,27 @@ export default function Decks({ groups }: { groups: Group[] }) {
                   className={`${field} w-full`} />
                 <button type="submit" disabled={busy || !text.trim()} className={button}>Sözləri əlavə et</button>
               </form>
+              <label className="block space-y-1 text-sm">
+                <span className="text-xs text-neutral-500">
+                  Və ya Excel (.xlsx) / CSV faylı seçin: 1-ci sütun ingiliscə, 2-ci sütun tərcümə
+                </span>
+                <input type="file" accept=".xlsx,.csv" disabled={busy} onChange={addFile}
+                  className={`${field} w-full cursor-pointer`} />
+              </label>
               {message && <p role="status" className="text-sm text-amber-300">{message}</p>}
+
+              {deck.words.length > 0 && (
+                <div className="flex gap-3 text-sm">
+                  <span className="text-neutral-500">Dəstəni endir:</span>
+                  {(["xlsx", "csv"] as const).map((type) => (
+                    <button key={type} type="button"
+                      onClick={() => downloadWords(deck.name, deck.words, type).catch(() => setMessage("Fayl hazırlanmadı."))}
+                      className="underline hover:text-white cursor-pointer">
+                      {type === "xlsx" ? "Excel" : "CSV"}
+                    </button>
+                  ))}
+                </div>
+              )}
 
               {deck.words.length > 0 && (
                 <ul className="max-h-72 overflow-y-auto text-sm">
