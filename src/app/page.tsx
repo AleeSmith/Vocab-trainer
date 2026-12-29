@@ -13,6 +13,7 @@ import SettingsPanel from "@/app/SettingsPanel";
 import { GAME } from "@/app/game";
 import { CLEAR_STREAK_TARGET, cleanMistakes, countDay, directionOf, updateMistakes, visibleStreak, type Learned, type MistakeStreaks, type Streak } from "@/app/quiz/logic";
 import { EMPTY_PROGRESS, useProgressSync, type Progress } from "@/app/progress";
+import { LEITNER_KEY, parseDeck, type Deck } from "@/lib/leitner";
 import { buildOptions, isCorrect, pickKind, sentenceFor, DIRECTIONS, FORMATS, KIND_LABEL, KIND_TIME_MS, TEACHER_WORD_ID, type Direction, type Format, type Kind } from "@/app/questions";
 
 type WordItem = {
@@ -58,6 +59,7 @@ export default function HomePage() {
   const [selectedDeck, setSelectedDeck] = useState<string>("All");
   const [positions, setPositions] = useState<Record<string, number>>({});
   const [streak, setStreak] = useState<Streak>({ day: "", count: 0 });
+  const [reviewDeck, setReviewDeck] = useState<Deck>({});
   const [result, setResult] = useState<Result | null>(null);
   const [answerNo, setAnswerNo] = useState<number>(0);
   const [lastKind, setLastKind] = useState<Kind | null>(null);
@@ -99,6 +101,7 @@ export default function HomePage() {
 
     setSelectedDeck(localStorage.getItem(DECK_KEY) || "All");
     try {
+      setReviewDeck(parseDeck(localStorage.getItem(LEITNER_KEY)));
       setPositions(JSON.parse(localStorage.getItem(POSITIONS_KEY) || "{}") ?? {});
       const savedStreak = JSON.parse(localStorage.getItem(STREAK_KEY) || "null");
       if (savedStreak) setStreak(savedStreak);
@@ -245,16 +248,18 @@ export default function HomePage() {
     saveMistakeStreaks(next.mistakes);
     setPositions(next.positions);
     setStreak(next.streak);
+    setReviewDeck(next.review);
+    localStorage.setItem(LEITNER_KEY, JSON.stringify(next.review));
     localStorage.setItem(LEARNED_KEY, JSON.stringify(next.learned));
     localStorage.setItem(LEARNED_DIR_KEY, JSON.stringify(next.by));
     localStorage.setItem(POSITIONS_KEY, JSON.stringify(next.positions));
     localStorage.setItem(STREAK_KEY, JSON.stringify(next.streak));
   };
 
-  const leaveProgress = useProgressSync({
+  const { leave: leaveProgress } = useProgressSync({
     signedIn: account !== null,
     paused: isStarted,
-    progress: { learned: learnedIds, by: learnedBy, mistakes: mistakeStreaks, positions, streak },
+    progress: { learned: learnedIds, by: learnedBy, mistakes: mistakeStreaks, positions, streak, review: reviewDeck },
     apply: applyProgress,
   });
 

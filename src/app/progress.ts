@@ -1,5 +1,6 @@
 // İrəliləyişin hesabla sinxronlaşdırılması. Brauzerdəki nüsxə localStorage-də qalır
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { LEITNER_KEY, parseDeck, type Deck } from "@/lib/leitner";
 
 export type Progress = {
   learned: number[];
@@ -7,6 +8,7 @@ export type Progress = {
   mistakes: Record<number, number>;
   positions: Record<string, number>;
   streak: { day: string; count: number };
+  review: Deck; // «Təkrar» bölməsinin qutuları
 };
 
 export const EMPTY_PROGRESS: Progress = {
@@ -15,6 +17,7 @@ export const EMPTY_PROGRESS: Progress = {
   mistakes: {},
   positions: {},
   streak: { day: "", count: 0 },
+  review: {},
 };
 
 const USER_KEY = "vocab_progress_user"; // bu brauzerdəki nüsxə kimindir
@@ -26,6 +29,38 @@ type Server = {
   history: { learned: number[]; enaz: number[]; azen: number[] };
 };
 
+// page.tsx ilə eyni açarlar
+const KEYS = {
+  learned: "vocab_learned_ids",
+  by: "vocab_learned_by_direction",
+  mistakes: "vocab_mistake_streaks",
+  positions: "vocab_positions",
+  streak: "vocab_streak",
+};
+
+export function readProgress(): Progress {
+  const get = <T,>(key: string, fallback: T): T => {
+    try {
+      return (JSON.parse(localStorage.getItem(key) || "null") as T) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  };
+  return {
+    learned: get(KEYS.learned, EMPTY_PROGRESS.learned),
+    by: { ...EMPTY_PROGRESS.by, ...get(KEYS.by, EMPTY_PROGRESS.by) },
+    mistakes: get(KEYS.mistakes, EMPTY_PROGRESS.mistakes),
+    positions: get(KEYS.positions, EMPTY_PROGRESS.positions),
+    streak: get(KEYS.streak, EMPTY_PROGRESS.streak),
+    review: parseDeck(localStorage.getItem(LEITNER_KEY)),
+  };
+}
+
+export function writeProgress(p: Progress) {
+  for (const [name, key] of Object.entries(KEYS)) localStorage.setItem(key, JSON.stringify(p[name as keyof typeof KEYS]));
+  localStorage.setItem(LEITNER_KEY, JSON.stringify(p.review));
+}
+
 const union = (...lists: (number[] | undefined)[]) => [...new Set(lists.flatMap((l) => l ?? []))].sort((a, b) => a - b);
 const encode = (p: Progress) =>
   JSON.stringify({
@@ -34,6 +69,8 @@ const encode = (p: Progress) =>
     mistakes: p.mistakes,
     positions: p.positions,
     streak: p.streak,
+    // Boş olanda yazılmır ki, əvvəlki nüsxələrlə müqayisə pozulmasın
+    review: Object.keys(p.review).length ? p.review : undefined,
   });
 
 // owner: brauzerdəki nüsxənin sahibi (null = qonaq və ya köhnə versiya)
@@ -42,9 +79,12 @@ export function resolve(local: Progress, owner: string | null, saved: string | n
   // Başqa hesabın məlumatı götürülmür
   const mine = owner === null || owner === server.userId ? local : EMPTY_PROGRESS;
   // Yazılmamış dəyişiklik varsa brauzer üstündür, sahibsiz nüsxə bazaya əlavə olunur, qalan halda baza
-  const unsaved = owner === server.userId && saved !== null && encode(local) !== saved;
+  // «review»-suz yazılmış köhnə nüsxə onsuz müqayisə olunur
+  const compared = saved?.includes('"review":') ? local : { ...local, review: {} };
+  const unsaved = owner === server.userId && saved !== null && encode(compared) !== saved;
   const keep = unsaved || owner === null ? mine : EMPTY_PROGRESS;
-  const pick = <T extends object>(a: T, b: T): T => (unsaved ? b : { ...a, ...b });
+  // Üst-üstə düşən açarlarda: yazılmamış dəyişiklik varsa brauzer, yoxdursa baza
+  const pick = <T extends object>(browser: T, base: T): T => (unsaved ? { ...base, ...browser } : { ...browser, ...base });
   return {
     learned: union(remote.learned, server.history.learned, keep.learned),
     by: {
@@ -54,6 +94,8 @@ export function resolve(local: Progress, owner: string | null, saved: string | n
     mistakes: unsaved ? keep.mistakes : pick(keep.mistakes, remote.mistakes),
     positions: pick(keep.positions, remote.positions),
     streak: keep.streak.day > remote.streak.day ? keep.streak : remote.streak,
+    // Kartlar silinmir, ona görə bu hesabın brauzerdəki kartları həmişə saxlanılır
+    review: pick(mine.review, parseDeck(JSON.stringify(remote.review))),
   };
 }
 
@@ -67,6 +109,7 @@ type Options = {
 export function useProgressSync({ signedIn, paused, progress, apply }: Options) {
   const latest = useRef({ progress, apply, paused });
   const userId = useRef<string | null>(null);
+  const [ready, setReady] = useState(false); // bazadan ilk oxuma cəhdi bitib
   useEffect(() => {
     latest.current = { progress, apply, paused };
   });
@@ -102,7 +145,9 @@ export function useProgressSync({ signedIn, paused, progress, apply }: Options) 
       latest.current.apply(next);
       await push();
     };
-    pull();
+    pull()
+      .catch(() => {})
+      .finally(() => setReady(true));
     // Başqa cihazdan qayıdanda təzələnir
     const onVisible = () => {
       if (document.visibilityState !== "visible") push();
@@ -123,11 +168,12 @@ export function useProgressSync({ signedIn, paused, progress, apply }: Options) 
   }, [value]);
 
   // Çıxışdan əvvəl: yazılıbsa brauzerdəki nüsxə silinir ki, başqası görməsin
-  return async function leave() {
+  const leave = async () => {
     if (!userId.current || !(await push())) return false;
     userId.current = null;
     localStorage.removeItem(USER_KEY);
     localStorage.removeItem(SAVED_KEY);
     return true;
   };
+  return { leave, ready };
 }

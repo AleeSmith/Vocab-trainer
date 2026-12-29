@@ -43,7 +43,9 @@ begin
     'learned', public.vocab_union_ids(p.data->'learned', excluded.data->'learned'),
     'by', jsonb_build_object(
       'enaz', public.vocab_union_ids(p.data->'by'->'enaz', excluded.data->'by'->'enaz'),
-      'azen', public.vocab_union_ids(p.data->'by'->'azen', excluded.data->'by'->'azen')));
+      'azen', public.vocab_union_ids(p.data->'by'->'azen', excluded.data->'by'->'azen')),
+    -- «Təkrar» kartları: silinmir, eyni sözdə son yazılan qalır
+    'review', coalesce(p.data->'review', '{}'::jsonb) || coalesce(excluded.data->'review', '{}'::jsonb));
 end $$;
 
 revoke all on function public.vocab_union_ids(jsonb, jsonb) from public, anon, authenticated;

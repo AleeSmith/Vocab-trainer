@@ -1,23 +1,34 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Button from "@/components/Button";
 import { Card, Page } from "@/app/Report";
 import { buildOptions } from "@/app/questions";
-import { baseWords, speak, useLearnedIds } from "@/lib/practice";
-import { LEITNER_KEY, boxCounts, dayString, dueIds, parseDeck, review, seed, type Deck } from "@/lib/leitner";
+import { baseWords, speak } from "@/lib/practice";
+import { EMPTY_PROGRESS, readProgress, useProgressSync, writeProgress, type Progress } from "@/app/progress";
+import { boxCounts, dayString, dueIds, review, seed, type Deck } from "@/lib/leitner";
 
 // Təkrar: Leitner qutuları ilə vaxtı çatmış sözlər
 export default function ReviewPage() {
-  const learned = useLearnedIds();
-  if (learned === null) return <Page title="Təkrar"><p role="status" className="text-sm text-neutral-400">Yüklənir...</p></Page>;
-  return <Session learned={learned} />;
+  const [progress, setProgress] = useState<Progress | null>(null);
+  useEffect(() => {
+    queueMicrotask(() => setProgress(readProgress()));
+  }, []);
+  const apply = (next: Progress) => {
+    writeProgress(next);
+    setProgress(next);
+  };
+  // Qonaqda sorğu rədd olunur və yalnız brauzerdəki nüsxə işləyir
+  const { ready } = useProgressSync({ signedIn: progress !== null, paused: false, progress: progress ?? EMPTY_PROGRESS, apply });
+
+  if (!progress || !ready) return <Page title="Təkrar"><p role="status" className="text-sm text-neutral-400">Yüklənir...</p></Page>;
+  return <Session progress={progress} onDeck={(deck) => apply({ ...progress, review: deck })} />;
 }
 
-function Session({ learned }: { learned: number[] }) {
+function Session({ progress, onDeck }: { progress: Progress; onDeck: (deck: Deck) => void }) {
   const today = dayString();
-  const [deck, setDeck] = useState<Deck>(() => seed(parseDeck(localStorage.getItem(LEITNER_KEY)), learned, today));
+  const deck = seed(progress.review, progress.learned, today);
   const [queue, setQueue] = useState<number[]>(() => dueIds(deck, today).slice(0, 20));
   const [picked, setPicked] = useState<string | null>(null);
   const [done, setDone] = useState(0);
@@ -30,9 +41,7 @@ function Session({ learned }: { learned: number[] }) {
     if (!word || picked !== null) return;
     const ok = option === word.az;
     setPicked(option);
-    const next = { ...deck, [word.id]: review(deck[word.id], ok, today) };
-    setDeck(next);
-    localStorage.setItem(LEITNER_KEY, JSON.stringify(next));
+    onDeck({ ...deck, [word.id]: review(deck[word.id], ok, today) });
     setDone((n) => n + 1);
     if (ok) setRight((n) => n + 1);
   };

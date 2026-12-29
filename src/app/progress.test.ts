@@ -17,6 +17,16 @@ describe("progress.resolve", () => {
     const r = resolve(local({ positions: { a: 5 } }), "u1", null, server({ positions: { a: 1 } }));
     expect(r.positions).toEqual({ a: 1 });
   });
+  it("unsaved browser changes win over the server", () => {
+    const r = resolve(local({ positions: { a: 5 } }), "u1", "{}", server({ positions: { a: 1, b: 2 } }));
+    expect(r.positions).toEqual({ a: 5, b: 2 });
+  });
+  it("review cards follow the account and are not taken from another one", () => {
+    const card = { box: 3, due: "2027-01-02" };
+    const old = JSON.stringify({ learned: [], by: { enaz: [], azen: [] }, mistakes: {}, positions: {}, streak: { day: "", count: 0 } });
+    expect(resolve(local({ review: { 1: card } }), "u1", old, server({ review: { 2: card } })).review).toEqual({ 1: card, 2: card });
+    expect(resolve(local({ review: { 1: card } }), "other", null, server(null)).review).toEqual({});
+  });
   it("keeps the newer streak", () => {
     const r = resolve(local({ streak: { day: "2026-12-30", count: 4 } }), null, null, server({ streak: { day: "2026-12-29", count: 9 } }));
     expect(r.streak).toEqual({ day: "2026-12-30", count: 4 });
