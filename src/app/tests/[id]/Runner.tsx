@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import Button from "@/components/Button";
 import { Card, Page } from "@/app/Report";
+import { baseWords } from "@/lib/practice";
 import { scoreTest, testOptions, type TestWord } from "@/lib/testlogic";
 
 type Test = { id: string; title: string; deadline: string | null; words: TestWord[]; expired: boolean; done: boolean };
@@ -28,7 +29,7 @@ export default function Runner() {
   }, [id]);
 
   const word = test?.words[step];
-  const options = useMemo(() => (test && word ? testOptions(test.words, word) : []), [test, word]);
+  const options = useMemo(() => (test && word ? testOptions(test.words, word, Math.random, baseWords.map((w) => w.az)) : []), [test, word]);
 
   const submit = async (final: Record<number, string>) => {
     if (!test) return;

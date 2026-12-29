@@ -4,7 +4,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import wordsData from "@/app/data/words.json";
 import Button from "@/components/Button";
-import { Card, date } from "@/app/Report";
+import { Card, dateTime } from "@/app/Report";
 import type { Group } from "./Decks";
 
 type Student = { id: string; name: string };
@@ -63,7 +63,7 @@ export default function Tests({ groups, students }: { groups: Group[]; students:
     const res = await fetch("/api/tests", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "create", title, words: chosen, groups: gSel, students: sSel, deadline: deadline || null }),
+      body: JSON.stringify({ action: "create", title, words: chosen, groups: gSel, students: sSel, deadline: deadline ? new Date(deadline).toISOString() : null }),
     }).catch(() => null);
     setBusy(false);
     if (!res?.ok) return setMessage("Test yaradılmadı. Testlər hələ aktiv olmaya bilər (supabase/tests.sql).");
@@ -120,7 +120,7 @@ export default function Tests({ groups, students }: { groups: Group[]; students:
             <ul className="space-y-2">
               {rows.map((t) => (
                 <li key={t.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-neutral-800 p-3 text-sm">
-                  <span><b>{t.title}</b> <span className="text-neutral-500">· {t.words} söz · {t.done}/{t.assigned} bitirib{t.avg !== null ? ` · orta ${t.avg}%` : ""}{t.deadline ? ` · son tarix ${date(t.deadline)}` : ""}</span></span>
+                  <span><b>{t.title}</b> <span className="text-neutral-500">· {t.words} söz · {t.done}/{t.assigned} bitirib{t.avg !== null ? ` · orta ${t.avg}%` : ""}{t.deadline ? ` · son tarix ${dateTime(t.deadline)}` : ""}</span></span>
                   <span className="flex gap-2">
                     <Button size="sm" variant="secondary" onClick={() => open(t.id)}>Nəticələr</Button>
                     <Button size="sm" variant="danger" onClick={() => remove(t.id)}>Sil</Button>

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Card, Page, date } from "@/app/Report";
+import { Card, Page, dateTime } from "@/app/Report";
 
 type Item = { id: string; title: string; deadline: string | null; words: number; done: boolean; score: number | null; total: number | null; expired: boolean };
 
@@ -36,7 +36,7 @@ export default function MyTestsPage() {
               <div>
                 <div className="font-semibold">{t.title}</div>
                 <div className="text-xs text-neutral-500">
-                  {t.words} söz{t.deadline ? ` · son tarix: ${date(t.deadline)}` : ""}
+                  {t.words} söz{t.deadline ? ` · son tarix: ${dateTime(t.deadline)}` : ""}
                 </div>
               </div>
               {t.done ? (

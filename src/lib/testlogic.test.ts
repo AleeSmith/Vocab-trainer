@@ -33,4 +33,12 @@ describe("scoreTest", () => {
     expect(toPercent(1, 3)).toBe(33);
     expect(toPercent(0, 0)).toBe(0);
   });
+
+  it("az sözlü testdə variantları ümumi sözlərdən 4-ə tamamlayır", () => {
+    const only = { id: 1, en: "cat", az: "pişik" };
+    const options = testOptions([only], only, () => 0.5, ["Pişik", "it", "quş", "at", "balıq"]);
+    expect(new Set(options).size).toBe(4);
+    expect(options).toContain("pişik");
+    expect(options).not.toContain("Pişik");
+  });
 });

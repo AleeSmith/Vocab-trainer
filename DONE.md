@@ -11,7 +11,7 @@ Bütün işlər `app/` qovluğunda, `redesign` branch-ında, hər addım ayrı c
 
 ## Necə sınamaq (`app/` qovluğunda)
 ```
-npm install --legacy-peer-deps
+npm install
 npm run lint && npm test && npm run build
 npm run dev
 ```
@@ -35,5 +35,4 @@ Bu fayllar işə salınmayıbsa sayt işləyir: Testlər və Qrafiklər bölməl
 - `src/app/page.tsx` hələ 784 sətirdir (hədəf ~250): quiz ekranı və auth/sinxron hissələri hələ bölünməyib.
 - Digər səhifələr (müəllim, admin, profil) şəkil ilə baxılmayıb (giriş tələb edir); 360px telefon ölçüsü başsız Chrome-un minimum eni səbəbilə dəqiq yoxlanılmayıb.
 - Qrafiklərdə SVG `preserveAspectRatio="none"` olduğu üçün nöqtələr bir qədər uzana bilər.
-- `npm install` üçün `--legacy-peer-deps` lazımdır (vitest `@types/node` peer konflikti).
 - Cümlə doldurma əlavə edilmədi: yalnız ~40 cümlə var.

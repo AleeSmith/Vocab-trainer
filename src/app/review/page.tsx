@@ -35,12 +35,11 @@ function Session({ learned }: { learned: number[] }) {
     localStorage.setItem(LEITNER_KEY, JSON.stringify(next));
     setDone((n) => n + 1);
     if (ok) setRight((n) => n + 1);
-    // Səhv cavablanan söz bu sessiyanın sonunda bir daha gəlir
-    if (!ok) setQueue((q) => [...q.slice(1), q[0]]);
   };
   const next = () => {
     if (picked === null) return;
-    setQueue((q) => (picked === word?.az ? q.slice(1) : q));
+    // Səhv cavablanan söz bu sessiyanın sonunda bir daha gəlir
+    setQueue((q) => (picked === word?.az ? q.slice(1) : [...q.slice(1), q[0]]));
     setPicked(null);
   };
 

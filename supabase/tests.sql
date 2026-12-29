@@ -138,6 +138,7 @@ begin
         where (x->>'id')::int = (w->>'id')::int
         group by w->>'en', w->>'az'
         having count(*) filter (where not (x->>'correct')::boolean) > 0
+        order by count(*) filter (where not (x->>'correct')::boolean) desc, w->>'en'
         limit 10) q), '[]'));
 end $$;
 

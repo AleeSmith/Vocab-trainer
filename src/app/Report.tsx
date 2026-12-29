@@ -20,6 +20,8 @@ export const percent = (part: number, total: number) =>
   total ? `${Math.round((part / total) * 100)}%` : "—";
 export const date = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("az-AZ") : "—");
 
+export const dateTime = (iso: string) => new Date(iso).toLocaleString("az-AZ", { dateStyle: "short", timeStyle: "short" });
+
 export function Page({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <main className="min-h-dvh bg-neutral-950 px-5 py-8 text-neutral-100">
