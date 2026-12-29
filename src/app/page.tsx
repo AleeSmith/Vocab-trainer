@@ -8,7 +8,6 @@ import Leaderboard from "@/app/Leaderboard";
 import AuthScreen, { type Account } from "@/app/AuthScreen";
 import Link from "next/link";
 import Arena from "@/app/Arena";
-import { ACCOUNT_EVENT } from "@/app/RoleSwitch";
 import { GAME } from "@/app/game";
 import { buildOptions, isCorrect, pickKind, sentenceFor, FORMATS, KIND_LABEL, KIND_TIME_MS, TEACHER_WORD_ID, type Format, type Kind } from "@/app/questions";
 
@@ -124,11 +123,6 @@ export default function HomePage() {
       .catch(() => {})
       .finally(() => setIsAuthReady(true));
   }, []);
-
-  // Giriş/çıxışdan sonra rol dəyişdirici yenilənsin
-  useEffect(() => {
-    window.dispatchEvent(new Event(ACCOUNT_EVENT));
-  }, [account]);
 
   useEffect(() => {
     if (!account) return;

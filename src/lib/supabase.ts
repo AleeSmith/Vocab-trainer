@@ -87,8 +87,6 @@ export async function accountOf(token: string, user: User) {
     name: String(rows[0]?.name ?? user.user_metadata?.name ?? "İstifadəçi"),
     isAdmin: me?.isAdmin === true,
     isTeacher: me?.role === "teacher",
-    canSwitch: me?.canSwitch === true,
-    viewAs: typeof me?.viewAs === "string" ? me.viewAs : null,
   };
 }
 

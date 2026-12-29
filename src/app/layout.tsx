@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Handjet } from "next/font/google";
 import { APP_NAME, GAME } from "./game";
-import RoleSwitch from "./RoleSwitch";
 import "./globals.css";
 
 const handjet = Handjet({
@@ -21,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-game={GAME ? "" : undefined}
       className={`${GAME ? handjet.variable : ""} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}<RoleSwitch /></body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }
