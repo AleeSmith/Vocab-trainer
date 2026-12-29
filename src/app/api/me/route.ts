@@ -16,10 +16,17 @@ export async function GET() {
   }
 }
 
-// Müəllim qrupuna qoşulmaq və ya ayrılmaq
+// Müəllim qrupuna qoşulmaq və ya ayrılmaq; baş admin üçün rol dəyişmək
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   try {
+    if (body?.action === "view") {
+      if (!["student", "teacher", "admin"].includes(body.role)) {
+        return NextResponse.json({ error: "invalid" }, { status: 400 });
+      }
+      const { error, status } = await rpc("vocab_set_view", { p_role: body.role });
+      return NextResponse.json(error ? { error } : { ok: true }, { status });
+    }
     if (body?.action === "leave") {
       const { error, status } = await rpc("vocab_leave_group");
       return NextResponse.json(error ? { error } : { teacher: null }, { status });
