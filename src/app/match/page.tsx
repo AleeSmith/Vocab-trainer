@@ -1,0 +1,66 @@
+"use client";
+
+import React, { useState } from "react";
+import Button from "@/components/Button";
+import { Card, Page } from "@/app/Report";
+import { practicePool, useLearnedIds } from "@/lib/practice";
+import { isMatch, makeRound, type Tile } from "@/lib/matching";
+
+// Cüt tap: ingiliscə sözü Azərbaycan qarşılığı ilə əlaşdır
+export default function MatchPage() {
+  const learned = useLearnedIds();
+  if (learned === null) return <Page title="Cüt tap"><p role="status" className="text-sm text-neutral-400">Yüklənir...</p></Page>;
+  return <Game learned={learned} />;
+}
+
+function Game({ learned }: { learned: number[] }) {
+  const [round, setRound] = useState(() => makeRound(practicePool(learned, 6).words, 6));
+  const [left, setLeft] = useState<Tile | null>(null);
+  const [matched, setMatched] = useState<number[]>([]);
+  const [wrong, setWrong] = useState<{ l: Tile; r: Tile } | null>(null);
+  const [mistakes, setMistakes] = useState(0);
+  const padded = practicePool(learned, 6).padded;
+
+  const again = () => {
+    setRound(makeRound(practicePool(learned, 6).words, 6));
+    setLeft(null); setMatched([]); setWrong(null); setMistakes(0);
+  };
+  const pickRight = (r: Tile) => {
+    if (!left) return;
+    if (isMatch(left, r)) {
+      setMatched((m) => [...m, r.id]);
+      setWrong(null);
+    } else {
+      setWrong({ l: left, r });
+      setMistakes((n) => n + 1);
+    }
+    setLeft(null);
+  };
+  const finished = round.pairs.length > 0 && matched.length === round.pairs.length;
+  const cls = (picked: boolean, bad: boolean) =>
+    `${picked ? "!border-blue-600 !bg-blue-50" : ""} ${bad ? "!border-rose-500 !bg-rose-50" : ""}`;
+
+  return (
+    <Page title="Cüt tap">
+      {padded && <p className="notice">Hələ az söz öyrənmisiniz, ona görə ümumi sözlərdən də əlavə edildi.</p>}
+      <Card title={`Tapıldı: ${matched.length}/${round.pairs.length} · səhv: ${mistakes}`}>
+        <p className="text-sm text-neutral-500">Əvvəl solda ingiliscə sözü, sonra sağda onun Azərbaycan qarşılığını seçin.</p>
+        <div className="grid grid-cols-2 gap-3">
+          <ul className="space-y-2">{round.left.map((t) => (
+            <li key={t.id}><Button variant="secondary" className={`w-full ${cls(left?.id === t.id, wrong?.l.id === t.id)}`}
+              disabled={matched.includes(t.id)} aria-pressed={left?.id === t.id} onClick={() => { setWrong(null); setLeft(t); }}>{t.text}</Button></li>
+          ))}</ul>
+          <ul className="space-y-2">{round.right.map((t) => (
+            <li key={t.id}><Button variant="secondary" className={`w-full ${cls(false, wrong?.r.id === t.id)}`}
+              disabled={matched.includes(t.id) || !left} onClick={() => pickRight(t)}>{t.text}</Button></li>
+          ))}</ul>
+        </div>
+        <div role="status" aria-live="polite" className="min-h-6 text-sm">
+          {wrong && "Uyğun gəlmir, yenidən cəhd edin."}
+          {finished && `Əla! Hamısı tapıldı, ${mistakes} səhvlə.`}
+        </div>
+        {finished && <Button onClick={again}>Yeni oyun</Button>}
+      </Card>
+    </Page>
+  );
+}

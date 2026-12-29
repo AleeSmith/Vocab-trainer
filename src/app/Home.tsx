@@ -2,6 +2,7 @@
 
 // Əsas səhifə: davam et, dəstələr, test ayarları, statistika və reytinq
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { categoryLabel, type DeckInfo } from "@/app/DeckPicker";
 
 type Row = { place: number; nickname: string; points: number; is_me: boolean };
@@ -123,6 +124,14 @@ export default function Home(props: Props) {
               <span>{label}</span>
             </div>
           ))}
+        </div>
+        <div className="panel space-y-2">
+          <h2>Əlavə məşqlər</h2>
+          <nav aria-label="Əlavə məşqlər" className="grid gap-2 text-sm">
+            <Link href="/review" className="btn btn-secondary justify-start">🔁 Təkrar (aralıqlı təkrar)</Link>
+            <Link href="/match" className="btn btn-secondary justify-start">🧩 Cüt tap</Link>
+            <Link href="/listen" className="btn btn-secondary justify-start">🔊 Dinlə və seç</Link>
+          </nav>
         </div>
         <div className="panel space-y-2">
           <h2>Bu ayın reytinqi</h2>
