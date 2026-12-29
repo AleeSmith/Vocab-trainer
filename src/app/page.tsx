@@ -9,7 +9,9 @@ import Leaderboard from "@/app/Leaderboard";
 import AuthScreen, { type Account } from "@/app/AuthScreen";
 import Link from "next/link";
 import Arena from "@/app/Arena";
+import SettingsPanel from "@/app/SettingsPanel";
 import { GAME } from "@/app/game";
+import { CLEAR_STREAK_TARGET, cleanMistakes, countDay, directionOf, updateMistakes, visibleStreak, type Learned, type MistakeStreaks, type Streak } from "@/app/quiz/logic";
 import { EMPTY_PROGRESS, useProgressSync, type Progress } from "@/app/progress";
 import { buildOptions, isCorrect, pickKind, sentenceFor, DIRECTIONS, FORMATS, KIND_LABEL, KIND_TIME_MS, TEACHER_WORD_ID, type Direction, type Format, type Kind } from "@/app/questions";
 
@@ -24,14 +26,11 @@ type WordItem = {
 // Cavabın nəticəsi növbəti sual açılandan sonra göstərilir
 type Result = { correct: boolean; timedOut: boolean; answer: string; en: string; az: string; note: string };
 
-type MistakeStreaks = Record<number, number>; // word.id -> ardıcıl doğru cavab sayı
-
 const PLAYER_ID_KEY = "vocab_player_id";
 const NICKNAME_KEY = "vocab_nickname";
 const LEARNED_KEY = "vocab_learned_ids";
 const MISTAKES_KEY = "vocab_mistake_streaks";
 const MISTAKES_DECK = "__MISTAKES__";
-const CLEAR_STREAK_TARGET = 2; // Səhv siyahısından çıxmaq üçün ardıcıl doğru sayı
 const MODE_KEY = "vocab_mode";
 const FORMAT_KEY = "vocab_format";
 const DIRECTION_KEY = "vocab_direction";
@@ -41,17 +40,10 @@ const LEARNED_DIR_KEY = "vocab_learned_by_direction";
 const STREAK_KEY = "vocab_streak"; // ardıcıl məşq günləri
 const TIMED_OUT = ""; // selectedOption: vaxt bitdi, heç nə seçilmədi
 
-type Mode = "normal" | "fast";
+type Mode = import("@/app/SettingsPanel").Mode;
 
 const baseWords = wordsData as WordItem[];
 
-type Learned = { enaz: number[]; azen: number[] };
-// «writeaz» və «en2az» ingiliscədən azərbaycancaya, qalanları əksinədir
-const directionOf = (kind: Kind): keyof Learned => (kind === "en2az" || kind === "writeaz" ? "enaz" : "azen");
-
-type Streak = { day: string; count: number };
-// Cihazın yerli tarixi (YYYY-MM-DD)
-const dayOf = (daysAgo = 0) => new Date(Date.now() - daysAgo * 86_400_000).toLocaleDateString("en-CA");
 
 export default function HomePage() {
   const [teacherWords, setTeacherWords] = useState<WordItem[]>([]);
@@ -129,21 +121,7 @@ export default function HomePage() {
     }
 
     try {
-      const rawMistakes = localStorage.getItem(MISTAKES_KEY);
-      if (rawMistakes) {
-        const parsed = JSON.parse(rawMistakes);
-        if (parsed && typeof parsed === "object") {
-          const cleaned: MistakeStreaks = {};
-          for (const [key, val] of Object.entries(parsed)) {
-            const numId = Number(key);
-            const numStreak = Number(val);
-            if (!Number.isNaN(numId) && !Number.isNaN(numStreak)) {
-              cleaned[numId] = numStreak;
-            }
-          }
-          setMistakeStreaks(cleaned);
-        }
-      }
+      setMistakeStreaks(cleanMistakes(JSON.parse(localStorage.getItem(MISTAKES_KEY) || "null")));
     } catch {
       // LocalStorage parse xətasını ötür
     }
@@ -315,9 +293,8 @@ export default function HomePage() {
   };
 
   const countToday = () => {
-    const today = dayOf();
-    if (streak.day === today) return;
-    const next = { day: today, count: streak.day === dayOf(1) ? streak.count + 1 : 1 };
+    const next = countDay(streak);
+    if (next === streak) return;
     setStreak(next);
     localStorage.setItem(STREAK_KEY, JSON.stringify(next));
   };
@@ -422,9 +399,6 @@ export default function HomePage() {
   const submit = (value: string) => {
     if (!currentWord) return;
     const correct = isCorrect(kind, currentWord, value, allWords);
-    const streaks = { ...mistakeStreaks };
-    let note = "";
-
     if (correct) {
       setSessionScore((prev) => prev + 1);
       if (!learnedIds.includes(currentWord.id)) {
@@ -438,20 +412,8 @@ export default function HomePage() {
         setLearnedBy(updated);
         localStorage.setItem(LEARNED_DIR_KEY, JSON.stringify(updated));
       }
-      if (currentWord.id in streaks) {
-        const nextStreak = (streaks[currentWord.id] || 0) + 1;
-        if (nextStreak >= CLEAR_STREAK_TARGET) {
-          delete streaks[currentWord.id];
-          note = "Səhv etdiklərim siyahısından çıxarıldı!";
-        } else {
-          streaks[currentWord.id] = nextStreak;
-          note = `Siyahıdan çıxmaq üçün ardıcıl ${CLEAR_STREAK_TARGET - nextStreak} dəfə də doğru cavab verin`;
-        }
-      }
-    } else {
-      streaks[currentWord.id] = 0;
-      note = "«Səhv etdiklərim» siyahısına əlavə edildi";
     }
+    const { streaks, note } = updateMistakes(mistakeStreaks, currentWord.id, correct);
     saveMistakeStreaks(streaks);
     countToday();
     setResult({ correct, timedOut: value === TIMED_OUT, answer: value, en: currentWord.en, az: currentWord.az, note });
@@ -542,58 +504,8 @@ export default function HomePage() {
   );
 
   const settings = (
-    <>
-      <div className="seg flex gap-1 rounded-full bg-neutral-900 p-1 text-sm">
-        {([
-          ["normal", "Adi"],
-          ["fast", "⚡ Sürətli"],
-        ] as const).map(([value, label]) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={mode === value}
-            onClick={() => handleModeChange(value)}
-            className={`flex-1 rounded-full py-0.5 transition cursor-pointer ${
-              mode === value
-                ? "bg-neutral-100 text-neutral-950"
-                : "text-neutral-400 hover:text-white"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <div role="group" aria-label="Sual formatı" className="seg grid grid-cols-2 gap-1 text-sm">
-        {FORMATS.map(([value, label]) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={format === value}
-            onClick={() => handleFormatChange(value)}
-            className={`rounded-full py-0.5 transition cursor-pointer ${
-              format === value ? "bg-neutral-100 text-neutral-950" : "text-neutral-400 hover:text-white"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <div role="group" aria-label="İstiqamət" className="seg grid grid-cols-3 gap-1 text-sm">
-        {DIRECTIONS.map(([value, label]) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={direction === value}
-            onClick={() => handleDirectionChange(value)}
-            className={`rounded-full py-0.5 transition cursor-pointer ${
-              direction === value ? "bg-neutral-100 text-neutral-950" : "text-neutral-400 hover:text-white"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-    </>
+    <SettingsPanel mode={mode} format={format} direction={direction}
+      onMode={handleModeChange} onFormat={handleFormatChange} onDirection={handleDirectionChange} />
   );
 
   const learnedCount = learnedIds.filter((id) => id < TEACHER_WORD_ID).length;
@@ -644,7 +556,7 @@ export default function HomePage() {
           position={currentIndex}
           total={activeDeck === MISTAKES_DECK ? mistakeIds.length : filteredWords.length}
           learned={learnedCount}
-          streak={streak.day === dayOf() || streak.day === dayOf(1) ? streak.count : 0}
+          streak={visibleStreak(streak)}
           onSelect={handleDeckChange}
           onStart={handleStart}
           onRestart={() => savePosition(activeDeck, 0)}
