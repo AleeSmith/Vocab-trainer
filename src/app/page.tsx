@@ -36,12 +36,17 @@ const FORMAT_KEY = "vocab_format";
 const DIRECTION_KEY = "vocab_direction";
 const DECK_KEY = "vocab_deck";
 const POSITIONS_KEY = "vocab_positions"; // dəstə -> qaldığı sözün sırası
+const LEARNED_DIR_KEY = "vocab_learned_by_direction";
 const STREAK_KEY = "vocab_streak"; // ardıcıl məşq günləri
 const TIMED_OUT = ""; // selectedOption: vaxt bitdi, heç nə seçilmədi
 
 type Mode = "normal" | "fast";
 
 const baseWords = wordsData as WordItem[];
+
+type Learned = { enaz: number[]; azen: number[] };
+// «writeaz» və «en2az» ingiliscədən azərbaycancaya, qalanları əksinədir
+const directionOf = (kind: Kind): keyof Learned => (kind === "en2az" || kind === "writeaz" ? "enaz" : "azen");
 
 type Streak = { day: string; count: number };
 // Cihazın yerli tarixi (YYYY-MM-DD)
@@ -66,6 +71,7 @@ export default function HomePage() {
   const [format, setFormat] = useState<Format>("translate");
   const [direction, setDirection] = useState<Direction>("mixed");
   const [learnedIds, setLearnedIds] = useState<number[]>([]);
+  const [learnedBy, setLearnedBy] = useState<Learned>({ enaz: [], azen: [] });
   const [mistakeStreaks, setMistakeStreaks] = useState<MistakeStreaks>({});
   // «Səhv etdiklərim» dəstəsi: cavab zamanı siyahı sürüşməsin deyə ayrıca saxlanılır
   const [mistakeQueue, setMistakeQueue] = useState<number[]>([]);
@@ -101,6 +107,8 @@ export default function HomePage() {
       setPositions(JSON.parse(localStorage.getItem(POSITIONS_KEY) || "{}") ?? {});
       const savedStreak = JSON.parse(localStorage.getItem(STREAK_KEY) || "null");
       if (savedStreak) setStreak(savedStreak);
+      const savedBy = JSON.parse(localStorage.getItem(LEARNED_DIR_KEY) || "null");
+      if (savedBy) setLearnedBy({ enaz: savedBy.enaz ?? [], azen: savedBy.azen ?? [] });
     } catch {
       // LocalStorage parse xətasını ötür
     }
@@ -166,6 +174,8 @@ export default function HomePage() {
   // Dəstələr və hər birində öyrənilən söz sayı
   const decks = useMemo(() => {
     const learned = new Set(learnedIds);
+    const enaz = new Set(learnedBy.enaz);
+    const azen = new Set(learnedBy.azen);
     const names = Array.from(new Set(allWords.map((w) => w.deck)));
     return names.map((name) => {
       const words = allWords.filter((w) => w.deck === name);
@@ -178,9 +188,11 @@ export default function HomePage() {
         range,
         total: words.length,
         learned: words.filter((w) => learned.has(w.id)).length,
+        enaz: words.filter((w) => enaz.has(w.id)).length,
+        azen: words.filter((w) => azen.has(w.id)).length,
       };
     });
-  }, [allWords, learnedIds]);
+  }, [allWords, learnedIds, learnedBy]);
 
   const mistakeIds = useMemo(
     () => Object.keys(mistakeStreaks).map(Number),
@@ -208,12 +220,13 @@ export default function HomePage() {
     [deckWords, format]
   );
 
-  const savedIndex = positions[activeDeck] ?? 0;
+  // Hər istiqamətdə qaldığı yer ayrıdır
+  const savedIndex = positions[`${activeDeck}|${direction}`] ?? positions[activeDeck] ?? 0;
   const currentIndex = savedIndex < filteredWords.length ? savedIndex : 0;
   const currentWord = filteredWords[currentIndex];
 
   const savePosition = (deck: string, index: number) => {
-    const next = { ...positions, [deck]: index };
+    const next = { ...positions, [`${deck}|${direction}`]: index };
     setPositions(next);
     localStorage.setItem(POSITIONS_KEY, JSON.stringify(next));
   };
@@ -392,6 +405,12 @@ export default function HomePage() {
         const updated = [...learnedIds, currentWord.id];
         setLearnedIds(updated);
         localStorage.setItem(LEARNED_KEY, JSON.stringify(updated));
+      }
+      const side = directionOf(kind);
+      if (!learnedBy[side].includes(currentWord.id)) {
+        const updated = { ...learnedBy, [side]: [...learnedBy[side], currentWord.id] };
+        setLearnedBy(updated);
+        localStorage.setItem(LEARNED_DIR_KEY, JSON.stringify(updated));
       }
       if (currentWord.id in streaks) {
         const nextStreak = (streaks[currentWord.id] || 0) + 1;
@@ -585,7 +604,7 @@ export default function HomePage() {
       <main className="qgame min-h-dvh bg-neutral-950 text-neutral-100">
         {topBar}
         <Home
-          decks={decks.map((d) => ({ ...d, position: positions[d.name] ?? 0 }))}
+          decks={decks}
           selected={activeDeck}
           allValue="All"
           mistakesValue={MISTAKES_DECK}

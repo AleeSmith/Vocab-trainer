@@ -175,7 +175,7 @@ html[data-game] {
 .stat { display: grid; align-content: start; padding-inline: 0.4rem; }
 .stat b { font-size: 1.35rem; }
 .stat span { font-size: 0.75rem; color: #776b54; }
-.deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75rem; }
+.deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; }
 .deck-tile { display: grid; gap: 0.6rem; align-content: start; text-align: left; padding: 0.9rem 1rem; background: #fffaf0; border: 1px solid #e2d5ba; border-radius: 16px; cursor: pointer; }
 .deck-tile small { color: #776b54; }
 .deck-tile:hover { border-color: #a8742a; }
@@ -184,6 +184,9 @@ html[data-game] {
 .chip[aria-pressed="true"] { background: #100e0b; color: #fffaf0; }
 .meter { display: block; flex: 1; height: 8px; overflow: hidden; background: #eadfc6; border-radius: 9999px; }
 .meter i { display: block; height: 100%; background: #a8742a; }
+.dir-bar { display: grid; grid-template-columns: 3.6rem 1fr 2.4rem; align-items: center; gap: 0.4rem; }
+.dir-bar small { font-size: 0.7rem; white-space: nowrap; }
+.dir-bar small:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Test ekranı: diqqət yalnız sözdə */
 .focus { max-width: 60rem; }

@@ -6,7 +6,8 @@ import { categoryLabel, type DeckInfo } from "@/app/DeckPicker";
 
 type Row = { place: number; nickname: string; points: number; is_me: boolean };
 
-export type DeckCard = DeckInfo & { position: number };
+// enaz / azen: hər istiqamətdə doğru cavablanan sözlərin sayı
+export type DeckCard = DeckInfo & { enaz: number; azen: number };
 
 type Props = {
   decks: DeckCard[];
@@ -44,15 +45,26 @@ export default function Home(props: Props) {
   if (mine && !top.includes(mine)) top.push(mine);
   const empty = total === 0;
 
-  const tile = (name: string, label: string, note: string, percent?: number) => (
+  // 100% yalnız bütün sözlər öyrənildikdə görünsün deyə aşağı yuvarlaqlaşdırılır
+  const bar = (label: string, done: number, total: number) => {
+    const percent = Math.floor((done / total) * 100);
+    return (
+      <span className="dir-bar">
+        <small>{label}</small>
+        <span className="meter"><i style={{ width: `${percent}%` }} /></span>
+        <small>{percent}%</small>
+      </span>
+    );
+  };
+
+  const tile = (name: string, label: string, note: string, deck?: DeckCard) => (
     <button key={name} type="button" aria-pressed={selected === name} onClick={() => props.onSelect(name)} className="deck-tile">
       <span className="flex items-baseline justify-between gap-2">
         <b>{label}</b>
         <small>{note}</small>
       </span>
-      {percent !== undefined && (
-        <span className="meter"><i style={{ width: `${percent}%` }} /></span>
-      )}
+      {deck && bar("EN → AZ", deck.enaz, deck.total)}
+      {deck && bar("AZ → EN", deck.azen, deck.total)}
     </button>
   );
 
@@ -90,7 +102,7 @@ export default function Home(props: Props) {
         <div className="deck-grid">
           {decks
             .filter((d) => d.category === tab)
-            .map((d) => tile(d.name, d.category === "Müəllim" ? d.name : d.range, `${d.learned}/${d.total}`, (d.learned / d.total) * 100))}
+            .map((d) => tile(d.name, d.category === "Müəllim" ? d.name : d.range, `${d.total} söz`, d))}
         </div>
       </section>
 
