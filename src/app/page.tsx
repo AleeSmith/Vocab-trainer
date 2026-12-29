@@ -2,7 +2,8 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import wordsData from "@/app/data/words.json";
-import DeckPicker from "@/app/DeckPicker";
+import DeckPicker, { categoryLabel } from "@/app/DeckPicker";
+import Home from "@/app/Home";
 import Countdown from "@/app/Countdown";
 import Leaderboard from "@/app/Leaderboard";
 import AuthScreen, { type Account } from "@/app/AuthScreen";
@@ -33,11 +34,18 @@ const CLEAR_STREAK_TARGET = 2; // Səhv siyahısından çıxmaq üçün ardıcı
 const MODE_KEY = "vocab_mode";
 const FORMAT_KEY = "vocab_format";
 const DIRECTION_KEY = "vocab_direction";
+const DECK_KEY = "vocab_deck";
+const POSITIONS_KEY = "vocab_positions"; // dəstə -> qaldığı sözün sırası
+const STREAK_KEY = "vocab_streak"; // ardıcıl məşq günləri
 const TIMED_OUT = ""; // selectedOption: vaxt bitdi, heç nə seçilmədi
 
 type Mode = "normal" | "fast";
 
 const baseWords = wordsData as WordItem[];
+
+type Streak = { day: string; count: number };
+// Cihazın yerli tarixi (YYYY-MM-DD)
+const dayOf = (daysAgo = 0) => new Date(Date.now() - daysAgo * 86_400_000).toLocaleDateString("en-CA");
 
 export default function HomePage() {
   const [teacherWords, setTeacherWords] = useState<WordItem[]>([]);
@@ -50,7 +58,8 @@ export default function HomePage() {
   const shownAtRef = useRef<number>(0); // cavab müddətini ölçmək üçün
 
   const [selectedDeck, setSelectedDeck] = useState<string>("All");
-  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [positions, setPositions] = useState<Record<string, number>>({});
+  const [streak, setStreak] = useState<Streak>({ day: "", count: 0 });
   const [result, setResult] = useState<Result | null>(null);
   const [answerNo, setAnswerNo] = useState<number>(0);
   const [lastKind, setLastKind] = useState<Kind | null>(null);
@@ -63,7 +72,7 @@ export default function HomePage() {
   const [sessionScore, setSessionScore] = useState<number>(0);
 
   const [mode, setMode] = useState<Mode>("normal");
-  const [isStarted, setIsStarted] = useState<boolean>(false); // sürətli rejim «Başla» ilə başlayır
+  const [isStarted, setIsStarted] = useState<boolean>(false); // test «Başla» ilə açılır
   const [isPickerOpen, setIsPickerOpen] = useState<boolean>(false);
   const [cardNo, setCardNo] = useState<number>(0); // hər yeni kartda taymer sıfırlanır
 
@@ -86,6 +95,15 @@ export default function HomePage() {
     if (savedFormat) setFormat(savedFormat[0]);
     const savedDirection = DIRECTIONS.find(([d]) => d === localStorage.getItem(DIRECTION_KEY));
     if (savedDirection) setDirection(savedDirection[0]);
+
+    setSelectedDeck(localStorage.getItem(DECK_KEY) || "All");
+    try {
+      setPositions(JSON.parse(localStorage.getItem(POSITIONS_KEY) || "{}") ?? {});
+      const savedStreak = JSON.parse(localStorage.getItem(STREAK_KEY) || "null");
+      if (savedStreak) setStreak(savedStreak);
+    } catch {
+      // LocalStorage parse xətasını ötür
+    }
 
     try {
       const rawLearned = localStorage.getItem(LEARNED_KEY);
@@ -169,14 +187,20 @@ export default function HomePage() {
     [mistakeStreaks]
   );
 
+  // Yadda qalan dəstə artıq yoxdursa (və ya hələ yüklənməyib), bütün sözlər göstərilir
+  const activeDeck =
+    selectedDeck === "All" || selectedDeck === MISTAKES_DECK || decks.some((d) => d.name === selectedDeck)
+      ? selectedDeck
+      : "All";
+
   const deckWords = useMemo(() => {
     // «Bütün sözlər» əsas sözlərdir; müəllim dəstəsi ayrıca seçilir
-    if (selectedDeck === "All") return baseWords;
-    if (selectedDeck === MISTAKES_DECK) {
+    if (activeDeck === "All") return baseWords;
+    if (activeDeck === MISTAKES_DECK) {
       return allWords.filter((w) => mistakeQueue.includes(w.id));
     }
-    return allWords.filter((w) => w.deck === selectedDeck);
-  }, [allWords, selectedDeck, mistakeQueue]);
+    return allWords.filter((w) => w.deck === activeDeck);
+  }, [allWords, activeDeck, mistakeQueue]);
 
   // «Cümlə» bölməsində yalnız cümləsi olan sözlər
   const filteredWords = useMemo(
@@ -184,8 +208,15 @@ export default function HomePage() {
     [deckWords, format]
   );
 
-  const currentWord =
-    filteredWords[currentIndex] || filteredWords[0] || undefined;
+  const savedIndex = positions[activeDeck] ?? 0;
+  const currentIndex = savedIndex < filteredWords.length ? savedIndex : 0;
+  const currentWord = filteredWords[currentIndex];
+
+  const savePosition = (deck: string, index: number) => {
+    const next = { ...positions, [deck]: index };
+    setPositions(next);
+    localStorage.setItem(POSITIONS_KEY, JSON.stringify(next));
+  };
 
   const cardKey = `${cardNo}-${currentWord?.id}`;
 
@@ -245,6 +276,14 @@ export default function HomePage() {
     setIsStarted(false);
   };
 
+  const countToday = () => {
+    const today = dayOf();
+    if (streak.day === today) return;
+    const next = { day: today, count: streak.day === dayOf(1) ? streak.count + 1 : 1 };
+    setStreak(next);
+    localStorage.setItem(STREAK_KEY, JSON.stringify(next));
+  };
+
   const sendAttempt = async (wordId: number, option: string, asked: Kind) => {
     if (!playerId || !displayName) return;
     try {
@@ -272,10 +311,11 @@ export default function HomePage() {
     shownAtRef.current = Date.now();
   }, [cardNo, isStarted, showAuth, currentWord?.id]);
 
-  // Sürətli rejimdə «Başla» basılana qədər söz və taymer gizlidir
-  const isWaiting = mode === "fast" && !isStarted;
+  // «Başla» basılana qədər əsas səhifə açıqdır (oyun rejimində yalnız sürətli rejim gözləyir)
+  const isWaiting = !isStarted && (!GAME || mode === "fast");
 
   const handleStart = () => {
+    if (activeDeck === MISTAKES_DECK) setMistakeQueue(mistakeIds);
     setCardNo((n) => n + 1);
     setIsStarted(true);
   };
@@ -293,7 +333,6 @@ export default function HomePage() {
     localStorage.setItem(FORMAT_KEY, next);
     setIsStarted(false);
     setCardNo((n) => n + 1);
-    setCurrentIndex(0);
     setResult(null);
   };
 
@@ -303,7 +342,6 @@ export default function HomePage() {
     localStorage.setItem(DIRECTION_KEY, next);
     setIsStarted(false);
     setCardNo((n) => n + 1);
-    setCurrentIndex(0);
     setResult(null);
   };
 
@@ -311,8 +349,12 @@ export default function HomePage() {
     setSelectedDeck(newDeck);
     setIsStarted(false);
     setCardNo((n) => n + 1);
-    if (newDeck === MISTAKES_DECK) setMistakeQueue(mistakeIds);
-    setCurrentIndex(0);
+    if (newDeck === MISTAKES_DECK) {
+      setMistakeQueue(mistakeIds);
+      savePosition(MISTAKES_DECK, 0);
+    } else {
+      localStorage.setItem(DECK_KEY, newDeck);
+    }
     setResult(null);
   };
 
@@ -332,10 +374,10 @@ export default function HomePage() {
     setLastKind(kind);
     if (removeCurrent && currentWord) {
       setMistakeQueue((prev) => prev.filter((id) => id !== currentWord.id));
-      setCurrentIndex((prev) => (prev < filteredWords.length - 1 ? prev : 0));
+      savePosition(activeDeck, currentIndex < filteredWords.length - 1 ? currentIndex : 0);
       return;
     }
-    setCurrentIndex((prev) => (prev + 1) % filteredWords.length);
+    savePosition(activeDeck, (currentIndex + 1) % filteredWords.length);
   };
 
   const submit = (value: string) => {
@@ -366,10 +408,11 @@ export default function HomePage() {
       note = "«Səhv etdiklərim» siyahısına əlavə edildi";
     }
     saveMistakeStreaks(streaks);
+    countToday();
     setResult({ correct, timedOut: value === TIMED_OUT, answer: value, en: currentWord.en, az: currentWord.az, note });
     setAnswerNo((n) => n + 1);
     sendAttempt(currentWord.id, value, kind);
-    advance(selectedDeck === MISTAKES_DECK && !(currentWord.id in streaks));
+    advance(activeDeck === MISTAKES_DECK && !(currentWord.id in streaks));
   };
 
   const skip = () => {
@@ -381,9 +424,9 @@ export default function HomePage() {
     if (answer.trim()) submit(answer);
   };
 
-  // Sürətli rejimdə variant kliki dərhal cavab sayılır
+  // Variant kliki dərhal cavab sayılır (oyun rejimində yalnız sürətli rejimdə)
   const chooseOption = (option: string) => {
-    if (mode === "fast") submit(option);
+    if (!GAME || mode === "fast") submit(option);
     else setDraft({ key: cardKey, value: option });
   };
 
@@ -452,8 +495,61 @@ export default function HomePage() {
     </button>
   );
 
-  // Sadə görünüşdə başlamazdan əvvəl seçimlər bir kartda göstərilir
-  const setup = !GAME && isWaiting && Boolean(currentWord);
+  const settings = (
+    <>
+      <div className="seg flex gap-1 rounded-full bg-neutral-900 p-1 text-sm">
+        {([
+          ["normal", "Adi"],
+          ["fast", "⚡ Sürətli"],
+        ] as const).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={mode === value}
+            onClick={() => handleModeChange(value)}
+            className={`flex-1 rounded-full py-0.5 transition cursor-pointer ${
+              mode === value
+                ? "bg-neutral-100 text-neutral-950"
+                : "text-neutral-400 hover:text-white"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div role="group" aria-label="Sual formatı" className="seg grid grid-cols-2 gap-1 text-sm">
+        {FORMATS.map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={format === value}
+            onClick={() => handleFormatChange(value)}
+            className={`rounded-full py-0.5 transition cursor-pointer ${
+              format === value ? "bg-neutral-100 text-neutral-950" : "text-neutral-400 hover:text-white"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div role="group" aria-label="İstiqamət" className="seg grid grid-cols-3 gap-1 text-sm">
+        {DIRECTIONS.map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={direction === value}
+            onClick={() => handleDirectionChange(value)}
+            className={`rounded-full py-0.5 transition cursor-pointer ${
+              direction === value ? "bg-neutral-100 text-neutral-950" : "text-neutral-400 hover:text-white"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+
   const learnedCount = learnedIds.filter((id) => id < TEACHER_WORD_ID).length;
 
   if (!isAuthReady) {
@@ -472,23 +568,55 @@ export default function HomePage() {
     );
   }
 
+  const topBar = (
+    <nav className="topbar">
+      <div className="auth-brand">Extere<i>um</i></div>
+      <div className="topbar-links">
+        <Leaderboard onOpenChange={setIsPickerOpen} />
+        {account && <span className="wide-only topbar-name">{displayName}</span>}
+        <span className="wide-only">{accountLinks}</span>
+      </div>
+    </nav>
+  );
+
+  if (!GAME && !isStarted) {
+    const current = decks.find((d) => d.name === activeDeck);
+    return (
+      <main className="qgame min-h-dvh bg-neutral-950 text-neutral-100">
+        {topBar}
+        <Home
+          decks={decks.map((d) => ({ ...d, position: positions[d.name] ?? 0 }))}
+          selected={activeDeck}
+          allValue="All"
+          mistakesValue={MISTAKES_DECK}
+          mistakeCount={mistakeIds.length}
+          title={
+            current
+              ? current.category === "Müəllim" ? current.name : `${categoryLabel(current.category)} ${current.range}`
+              : activeDeck === MISTAKES_DECK ? "Səhv etdiklərim" : "Bütün sözlər"
+          }
+          position={currentIndex}
+          total={activeDeck === MISTAKES_DECK ? mistakeIds.length : filteredWords.length}
+          learned={learnedCount}
+          streak={streak.day === dayOf() || streak.day === dayOf(1) ? streak.count : 0}
+          onSelect={handleDeckChange}
+          onStart={handleStart}
+          onRestart={() => savePosition(activeDeck, 0)}
+          settings={settings}
+        />
+        <footer className="phone-only flex flex-wrap justify-center gap-4 pb-6 text-xs text-neutral-400">{accountLinks}</footer>
+      </main>
+    );
+  }
+
   const progress = currentWord
     ? ((currentIndex + 1) / filteredWords.length) * 100
     : 0;
 
   return (
     <main className={`qgame min-h-dvh bg-neutral-950 text-neutral-100 ${GAME ? "flex justify-center px-4 py-2 sm:items-center" : ""}`}>
-      {!GAME && (
-        <nav className="topbar">
-          <div className="auth-brand">Extere<i>um</i></div>
-          <div className="topbar-links">
-            <Leaderboard onOpenChange={setIsPickerOpen} />
-            {account && <span className="wide-only topbar-name">{displayName}</span>}
-            <span className="wide-only">{accountLinks}</span>
-          </div>
-        </nav>
-      )}
-      <div className={`flex w-full flex-col gap-2.5 ${GAME ? "max-w-md" : `mx-auto px-4 py-4 ${setup ? "max-w-xl" : "max-w-md"}`}`}>
+      {!GAME && topBar}
+      <div className={`flex w-full flex-col gap-2.5 ${GAME ? "max-w-md" : "focus mx-auto px-4 py-4"}`}>
         {GAME && (
           <>
             <h1 className="qtitle">VOCAB <span>QUEST</span></h1>
@@ -496,14 +624,22 @@ export default function HomePage() {
           </>
         )}
 
-        <div className={setup ? "setup-card" : "contents"}>
-        {/* Üst panel: dəstə seçimi və istifadəçi adı */}
-        <header className="qhud space-y-1.5">
-          {setup && <p className="setup-label">Söz dəstəsi · {filteredWords.length} söz</p>}
+        {!GAME && (
+          <div className="focus-bar">
+            <button type="button" onClick={() => { setIsStarted(false); setResult(null); }} className="chip">✕ Çıx</button>
+            <span className="meter"><i style={{ width: `${progress}%` }} /></span>
+            <span className="text-sm text-neutral-500 tabular-nums">
+              {currentWord ? currentIndex + 1 : 0} / {filteredWords.length}
+            </span>
+          </div>
+        )}
+
+        {/* Oyun rejimi: dəstə seçimi və istifadəçi adı */}
+        {GAME && <header className="qhud space-y-1.5">
           <div className="deck-field flex items-center justify-between gap-3">
             <DeckPicker
               decks={decks}
-              selected={selectedDeck}
+              selected={activeDeck}
               allValue="All"
               mistakesValue={MISTAKES_DECK}
               mistakeCount={mistakeIds.length}
@@ -523,60 +659,8 @@ export default function HomePage() {
               style={{ width: `${progress}%` }}
             />
           </div>
-          {setup && <p className="setup-label">Rejim</p>}
-          <div className="seg flex gap-1 rounded-full bg-neutral-900 p-1 text-sm">
-            {([
-              ["normal", "Adi"],
-              ["fast", "⚡ Sürətli"],
-            ] as const).map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={mode === value}
-                onClick={() => handleModeChange(value)}
-                className={`flex-1 rounded-full py-0.5 transition cursor-pointer ${
-                  mode === value
-                    ? "bg-neutral-100 text-neutral-950"
-                    : "text-neutral-400 hover:text-white"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          {setup && <p className="setup-label">Sual formatı</p>}
-          <div role="group" aria-label="Sual formatı" className="seg grid grid-cols-2 gap-1 text-sm">
-            {FORMATS.map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={format === value}
-                onClick={() => handleFormatChange(value)}
-                className={`rounded-full py-0.5 transition cursor-pointer ${
-                  format === value ? "bg-neutral-100 text-neutral-950" : "text-neutral-400 hover:text-white"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          {setup && <p className="setup-label">İstiqamət</p>}
-          <div role="group" aria-label="İstiqamət" className="seg grid grid-cols-3 gap-1 text-sm">
-            {DIRECTIONS.map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={direction === value}
-                onClick={() => handleDirectionChange(value)}
-                className={`rounded-full py-0.5 transition cursor-pointer ${
-                  direction === value ? "bg-neutral-100 text-neutral-950" : "text-neutral-400 hover:text-white"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </header>
+          {settings}
+        </header>}
 
         {/* Əvvəlki sualın nəticəsi */}
         <div aria-live="polite">
@@ -599,11 +683,11 @@ export default function HomePage() {
             <p className="text-neutral-300">
               {format === "cloze" && deckWords.length > 0
                 ? "Bu dəstədə hələ cümlə yoxdur. «Adjectives 1-50» dəstəsini və ya başqa formatı seçin."
-                : selectedDeck === MISTAKES_DECK
+                : activeDeck === MISTAKES_DECK
                 ? "Səhv etdiyiniz söz qalmayıb 🎉"
                 : "Söz bazası tapılmadı."}
             </p>
-            {selectedDeck === MISTAKES_DECK && deckWords.length === 0 && (
+            {activeDeck === MISTAKES_DECK && deckWords.length === 0 && (
               <button
                 type="button"
                 onClick={() => handleDeckChange("All")}
@@ -612,15 +696,6 @@ export default function HomePage() {
                 Bütün sözlərə qayıt
               </button>
             )}
-          </div>
-        ) : isWaiting && setup ? (
-          <div className="space-y-2 pt-2 text-center">
-            <button type="button" onClick={handleStart} className={primaryButton}>
-              Başla
-            </button>
-            <p className="text-xs text-neutral-500">
-              Vaxt məhduddur: seçim 7, yazı 15 saniyə.
-            </p>
           </div>
         ) : isWaiting ? (
           <div className="space-y-6 py-12 text-center">
@@ -642,7 +717,7 @@ export default function HomePage() {
             {/* Sual */}
             <div key={`q-${cardKey}`} className="qcard py-2.5 px-3 text-center">
               <div className="text-xs text-neutral-500">
-                {currentIndex + 1} / {filteredWords.length}
+                {GAME && `${currentIndex + 1} / ${filteredWords.length}`}
                 {currentWord.id in mistakeStreaks
                   ? ` · təkrar ${mistakeStreaks[currentWord.id]}/${CLEAR_STREAK_TARGET}`
                   : ""}
@@ -705,7 +780,7 @@ export default function HomePage() {
                       key={option}
                       type="button"
                       data-state={isPending ? "picked" : undefined}
-                      aria-pressed={mode === "normal" ? isPending : undefined}
+                      aria-pressed={GAME && mode === "normal" ? isPending : undefined}
                       onClick={() => chooseOption(option)}
                       className="flex w-full items-center gap-3 rounded-2xl px-4 py-2 text-left text-base transition cursor-pointer"
                     >
@@ -720,7 +795,7 @@ export default function HomePage() {
             )}
 
             <div className="space-y-1">
-              {(mode === "normal" || kind === "write" || kind === "writeaz") && (
+              {((GAME && mode === "normal") || kind === "write" || kind === "writeaz") && (
                 <button
                   type="button"
                   onClick={confirmAnswer}
@@ -741,13 +816,9 @@ export default function HomePage() {
           </>
         )}
 
-        </div>
-
         <footer className="text-center text-xs text-neutral-500">
-          {!setup && `Öyrənilib ${learnedCount}/${baseWords.length} · Sessiyada doğru ${sessionScore}`}
-          <span className={`mt-2 flex flex-wrap justify-center gap-4 text-neutral-400 ${GAME ? "" : "phone-only"}`}>
-            {accountLinks}
-          </span>
+          {`Öyrənilib ${learnedCount}/${baseWords.length} · Sessiyada doğru ${sessionScore}`}
+          {GAME && <span className="mt-2 flex flex-wrap justify-center gap-4 text-neutral-400">{accountLinks}</span>}
         </footer>
       </div>
     </main>
