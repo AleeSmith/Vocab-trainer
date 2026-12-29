@@ -2,7 +2,20 @@
 
 import React, { useRef, useState } from "react";
 
-type Row = { place: number; nickname: string; points: number; is_me: boolean };
+type Row = {
+  place: number;
+  nickname: string;
+  points: number;
+  is_me: boolean;
+  // Açıq profil (public-profiles.sql)
+  joined?: string;
+  branch?: string | null;
+  group?: string | null;
+  words?: number;
+  answers?: number;
+  correct?: number;
+  days?: number;
+};
 
 const MONTHS = [
   "Yanvar", "Fevral", "Mart", "Aprel", "May", "İyun",
@@ -14,17 +27,61 @@ type Props = {
   onOpenChange: (open: boolean) => void;
 };
 
+function Profile({ row, onBack }: { row: Row; onBack: () => void }) {
+  const stats = [
+    [row.place, "yer (bu ay)"],
+    [row.points, "xal (bu ay)"],
+    [row.words ?? 0, "öyrənilən söz"],
+    [row.answers ?? 0, "cavab"],
+    [row.answers ? `${Math.round(((row.correct ?? 0) / row.answers) * 100)}%` : "—", "doğruluq"],
+    [row.days ?? 0, "aktiv gün"],
+  ];
+  const info = [
+    ["Filial", row.branch],
+    ["Qrup", row.group],
+    ["Qoşulub", row.joined && new Date(row.joined).toLocaleDateString("en-GB").replace(/\//g, ".")],
+  ];
+  return (
+    <div className="space-y-4">
+      <dl className="space-y-1 text-sm">
+        {info.map(
+          ([label, value]) =>
+            value && (
+              <div key={label} className="flex justify-between gap-3">
+                <dt className="text-neutral-500">{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            )
+        )}
+      </dl>
+      <div className="grid grid-cols-3 gap-2 text-center">
+        {stats.map(([value, label]) => (
+          <div key={label} className="rounded-2xl border border-neutral-800 px-2 py-3">
+            <div className="text-lg font-semibold tabular-nums">{value}</div>
+            <div className="text-xs text-neutral-500">{label}</div>
+          </div>
+        ))}
+      </div>
+      <button type="button" onClick={onBack} className="w-full py-1 text-sm underline cursor-pointer">
+        ← Reytinqə qayıt
+      </button>
+    </div>
+  );
+}
+
 export default function Leaderboard({ onOpenChange }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [rows, setRows] = useState<Row[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [signedIn, setSignedIn] = useState(true);
   const [month, setMonth] = useState("");
+  const [profile, setProfile] = useState<Row | null>(null);
 
   const open = async () => {
     // Bakı vaxtı (UTC+4) ilə cari ay
     setMonth(MONTHS[new Date(Date.now() + 4 * 3600_000).getUTCMonth()]);
     setRows(null);
+    setProfile(null);
     setFailed(false);
     dialogRef.current?.showModal();
     onOpenChange(true);
@@ -61,7 +118,7 @@ export default function Leaderboard({ onOpenChange }: Props) {
       >
         <div className="space-y-4 p-5">
           <div className="flex items-center justify-between">
-            <h2 className="font-semibold">{month} reytinqi</h2>
+            <h2 className="font-semibold">{profile ? profile.nickname : `${month} reytinqi`}</h2>
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
@@ -71,11 +128,15 @@ export default function Leaderboard({ onOpenChange }: Props) {
               ✕
             </button>
           </div>
-          <p className="text-xs text-neutral-500">
-            Bu ay doğru cavablanan hər fərqli söz 10 xaldır. Reytinqdə yalnız tələbələr görünür.
-          </p>
+          {!profile && (
+            <p className="text-xs text-neutral-500">
+              Bu ay doğru cavablanan hər fərqli söz 10 xaldır. Reytinqdə yalnız tələbələr görünür.
+            </p>
+          )}
 
-          {failed ? (
+          {profile ? (
+            <Profile row={profile} onBack={() => setProfile(null)} />
+          ) : failed ? (
             <p className="py-6 text-center text-sm text-amber-400">Reytinqi yükləmək olmadı.</p>
           ) : !rows ? (
             <p className="py-6 text-center text-sm text-neutral-400">Yüklənir...</p>
@@ -88,11 +149,14 @@ export default function Leaderboard({ onOpenChange }: Props) {
               )}
               <ol className="space-y-1.5">
                 {rows.map((row, i) => (
-                  <li
-                    key={i}
-                    className={`flex items-center gap-3 rounded-2xl border px-4 py-2.5 text-sm ${
+                  <li key={i} className={i === 10 ? "mt-4" : ""}>
+                  <button
+                    type="button"
+                    disabled={row.answers === undefined}
+                    onClick={() => setProfile(row)}
+                    className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-2.5 text-left text-sm enabled:cursor-pointer enabled:hover:border-neutral-600 ${
                       row.is_me ? "border-neutral-300 bg-neutral-800" : "border-neutral-800"
-                    } ${i === 10 ? "mt-4" : ""}`}
+                    }`}
                   >
                     <span className="w-7 shrink-0 text-center">{MEDALS[row.place] ?? row.place}</span>
                     <span className="min-w-0 flex-1 truncate">
@@ -100,6 +164,7 @@ export default function Leaderboard({ onOpenChange }: Props) {
                       {row.is_me && <span className="text-neutral-400"> (siz)</span>}
                     </span>
                     <span className="tabular-nums">{row.points} xal</span>
+                  </button>
                   </li>
                 ))}
               </ol>

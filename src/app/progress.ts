@@ -92,6 +92,7 @@ export function useProgressSync({ signedIn, paused, progress, apply }: Options) 
       const res = await fetch("/api/progress").catch(() => null);
       if (!res?.ok || cancelled) return;
       const server: Server = await res.json();
+      if (!server?.userId || !server.history) return; // gözlənilməz cavab: brauzerdəki nüsxə qalır
       const next = resolve(latest.current.progress, localStorage.getItem(USER_KEY), localStorage.getItem(SAVED_KEY), server);
       userId.current = server.userId;
       localStorage.setItem(USER_KEY, server.userId);
