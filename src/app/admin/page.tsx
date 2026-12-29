@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Card, DailyChart, Page, StudentReport, date, percent, type Report } from "@/app/Report";
+import { Card, DailyChart, Page, date, percent } from "@/app/Report";
+import StudentInsights from "@/app/StudentInsights";
 
 type User = {
   id: string;
@@ -42,7 +43,7 @@ export default function AdminPage() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [report, setReport] = useState<Report | null>(null);
+  const [student, setStudent] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/admin")
@@ -68,20 +69,17 @@ export default function AdminPage() {
     setNotice(`${user.name}: ${ROLE_NAMES[role]} oldu.`);
   };
 
-  const openReport = async (id: string) => {
-    const res = await fetch(`/api/teacher?student=${id}`).catch(() => null);
-    if (res?.ok) {
-      setReport(await res.json());
-      window.scrollTo(0, 0);
-    } else setNotice("Hesabatı açmaq olmadı.");
+  const openReport = (id: string) => {
+    setStudent(id);
+    window.scrollTo(0, 0);
   };
 
   return (
     <Page title="Admin panel">
         {!stats ? (
           <p role="status" className="text-sm text-neutral-400">{error || "Yüklənir..."}</p>
-        ) : report ? (
-          <StudentReport report={report} onClose={() => setReport(null)} />
+        ) : student ? (
+          <StudentInsights id={student} onClose={() => setStudent(null)} />
         ) : (
           <>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

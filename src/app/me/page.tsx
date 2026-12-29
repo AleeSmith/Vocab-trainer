@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Card, Page, StudentReport, type Report } from "@/app/Report";
+import { Card, Page } from "@/app/Report";
+import StudentInsights from "@/app/StudentInsights";
 
 type Data = {
   info: { role: "student" | "teacher"; isAdmin: boolean; teacher: string | null };
-  report: Report;
 };
 
 const ERRORS: Record<string, string> = {
@@ -50,7 +50,7 @@ export default function MyResultsPage() {
         <p role="status" className="text-sm text-neutral-400">{error || "Yüklənir..."}</p>
       ) : (
         <>
-          <StudentReport report={data.report} />
+          <StudentInsights />
           {data.info.role === "student" && !data.info.isAdmin && (
             <Card title="Müəllim qrupu">
               {data.info.teacher ? (

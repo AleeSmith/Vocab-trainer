@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { rpc } from "@/lib/supabase";
+import wordsData from "@/app/data/words.json";
 
 // Qruplar və seçilmiş qrup (?group=ID); ?student=ID ilə bir tələbənin hesabatı. İcazəni baza yoxlayır
 export async function GET(req: Request) {
@@ -7,7 +8,10 @@ export async function GET(req: Request) {
   const student = params.get("student");
   const group = params.get("group");
   try {
-    const { data, error, status } = params.get("decks")
+    const assignments = params.get("assignments");
+    const { data, error, status } = assignments
+      ? await rpc("vocab_group_assignments", { p_group: assignments })
+      : params.get("decks")
       ? await rpc("vocab_teacher_decks")
       : student
       ? await rpc("vocab_student_report", { p_user: student })
@@ -25,7 +29,17 @@ export async function POST(req: Request) {
   const student = String(body?.student ?? "");
   const deck = String(body?.deck ?? "");
   const name = String(body?.name ?? "").trim().slice(0, 40);
+  const deckName = String(body?.deckName ?? "");
   const calls: Record<string, [string, Record<string, unknown>]> = {
+    assign: ["vocab_create_assignment", {
+      p_group: group,
+      p_student: student || null,
+      p_deck: deckName,
+      p_deck_id: String(body?.deckId ?? "") || null,
+      p_total: wordsData.filter((w) => w.deck === deckName).length,
+      p_due: /^\d{4}-\d{2}-\d{2}$/.test(String(body?.due)) ? body.due : null,
+    }],
+    unassign: ["vocab_delete_assignment", { p_id: String(body?.assignment ?? "") }],
     create: ["vocab_create_group", { p_name: name, p_branch: String(body?.branch ?? "") }],
     createDeck: ["vocab_create_deck", { p_name: name }],
     deleteDeck: ["vocab_delete_deck", { p_deck: deck }],

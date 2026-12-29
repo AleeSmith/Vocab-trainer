@@ -173,3 +173,8 @@ html[data-game] {
   .wide-only { display: flex; align-items: center; gap: 1.5rem; }
   .phone-only { display: none; }
 }
+
+@media print {
+  .no-print { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

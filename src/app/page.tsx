@@ -60,6 +60,7 @@ export default function HomePage() {
   const [mistakeQueue, setMistakeQueue] = useState<number[]>([]);
   const [sessionScore, setSessionScore] = useState<number>(0);
 
+  const [assignments, setAssignments] = useState<{ id: string; deck: string; due: string; total: number; done: number }[]>([]);
   const [mode, setMode] = useState<Mode>("normal");
   const [isStarted, setIsStarted] = useState<boolean>(false); // sürətli rejim «Başla» ilə başlayır
   const [isPickerOpen, setIsPickerOpen] = useState<boolean>(false);
@@ -131,6 +132,18 @@ export default function HomePage() {
       .then((words: Omit<WordItem, "options">[]) => setTeacherWords(words.map((w) => ({ ...w, options: [] }))))
       .catch(() => {});
   }, [account]);
+
+  // Tapşırıqların irəliləyişi: cavab bazaya yazılsın deyə bir az gözləyib oxunur
+  useEffect(() => {
+    if (!account) return;
+    const timer = setTimeout(() => {
+      fetch("/api/assignments")
+        .then((res) => res.json())
+        .then(setAssignments)
+        .catch(() => {});
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [account, sessionScore]);
 
   const allWords = useMemo(
     () => (account && teacherWords.length ? [...baseWords, ...teacherWords] : baseWords),
@@ -237,6 +250,7 @@ export default function HomePage() {
     setNickname("");
     setAccount(null);
     setTeacherWords([]);
+    setAssignments([]);
     setSelectedDeck("All");
     setIsStarted(false);
   };
@@ -359,6 +373,13 @@ export default function HomePage() {
   };
 
   const skip = () => {
+    if (account && currentWord) {
+      fetch("/api/skip", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ word_id: currentWord.id, word_en: currentWord.en }),
+      }).catch(() => {});
+    }
     setResult(null);
     advance(false);
   };
@@ -712,6 +733,26 @@ export default function HomePage() {
         )}
 
         </div>
+
+        {account && assignments.length > 0 && (
+          <section aria-label="Tapşırıqlarım" className="space-y-1.5 rounded-2xl border border-neutral-800 p-3 text-sm">
+            <h2 className="font-semibold">Tapşırıqlarım</h2>
+            {assignments.map((a) => (
+              <div key={a.id} className="flex items-center justify-between gap-3">
+                <span className="min-w-0 truncate">
+                  {a.deck} <span className="text-xs text-neutral-500">{a.due.slice(8, 10)}.{a.due.slice(5, 7)}-dək · {a.done}/{a.total}</span>
+                </span>
+                {a.total > 0 && a.done >= a.total ? (
+                  <span className="shrink-0 text-emerald-300">✓ bitib</span>
+                ) : (
+                  <button type="button" onClick={() => handleDeckChange(a.deck)} className="shrink-0 underline cursor-pointer">
+                    Məşq et
+                  </button>
+                )}
+              </div>
+            ))}
+          </section>
+        )}
 
         {setup && (
           <div className="stats">

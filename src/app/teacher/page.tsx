@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Card, HardWords, Page, StudentReport, date, percent, type Hard, type Report } from "@/app/Report";
+import { Card, HardWords, Page, date, percent, type Hard } from "@/app/Report";
+import StudentInsights from "@/app/StudentInsights";
+import Assignments from "./Assignments";
 import Decks, { type Group } from "./Decks";
 
 const BRANCHES = ["Elmlər", "28 May"];
@@ -47,7 +49,7 @@ function warning(s: Stats["students"][number]) {
 
 export default function TeacherPage() {
   const [stats, setStats] = useState<Stats | null>(null);
-  const [report, setReport] = useState<Report | null>(null);
+  const [student, setStudent] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [newName, setNewName] = useState("");
   const [chosenBranch, setChosenBranch] = useState<string | null>(null);
@@ -86,13 +88,6 @@ export default function TeacherPage() {
       .catch(() => setError("Şəbəkə xətası"));
   }, []);
 
-  const openReport = async (id: string) => {
-    setError("");
-    const res = await fetch(`/api/teacher?student=${id}`).catch(() => null);
-    if (res?.ok) setReport(await res.json());
-    else setError("Hesabatı açmaq olmadı.");
-  };
-
   const branch = chosenBranch ?? stats?.groups.find((g) => g.id === stats.group)?.branch ?? BRANCHES[0];
   const branchGroups = stats?.groups.filter((g) => g.branch === branch) ?? [];
   const current = branchGroups.find((g) => g.id === stats?.group);
@@ -115,8 +110,8 @@ export default function TeacherPage() {
     <Page title="Müəllim paneli">
       {!stats ? (
         <p role="status" className="text-sm text-neutral-400">{error || "Yüklənir..."}</p>
-      ) : report ? (
-        <StudentReport report={report} onClose={() => setReport(null)} />
+      ) : student ? (
+        <StudentInsights id={student} teach onClose={() => setStudent(null)} />
       ) : (
         <>
           <div role="group" aria-label="Filial" className="grid grid-cols-2 gap-2">
@@ -217,7 +212,7 @@ export default function TeacherPage() {
                     {students.map((s) => (
                       <tr key={s.id} className="border-t border-neutral-900">
                         <td className="py-2 pr-4">
-                          <button type="button" onClick={() => openReport(s.id)}
+                          <button type="button" onClick={() => setStudent(s.id)}
                             className="underline decoration-neutral-700 underline-offset-4 hover:text-white cursor-pointer">
                             {s.name}
                           </button>
@@ -241,6 +236,8 @@ export default function TeacherPage() {
               </div>
             )}
           </Card>
+
+          {current && <Assignments key={current.id} groupId={current.id} groupName={current.name} />}
 
           <HardWords words={current ? stats.hardest : []} />
 
