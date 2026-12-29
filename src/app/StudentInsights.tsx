@@ -137,7 +137,7 @@ function Weeks({ weeks, name }: { weeks: Data["weeks"]; name: string }) {
         <p className="text-sm text-neutral-500">Bu dövrdə cavab yoxdur.</p>
       ) : (
         <>
-          <svg viewBox="0 0 520 160" className="w-full" role="img" aria-label="Həftəlik dəqiqlik qrafiki">
+          <svg viewBox="0 0 520 160" className="w-full max-w-2xl" role="img" aria-label="Həftəlik dəqiqlik qrafiki">
             {[0, 50, 100].map((v) => (
               <g key={v}>
                 <line x1="36" x2="506" y1={y(v)} y2={y(v)} stroke="#e2d5ba" />
