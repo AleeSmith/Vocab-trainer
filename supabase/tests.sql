@@ -154,21 +154,46 @@ language sql stable security definer set search_path = '' as $$
   where auth.uid() in (select public.vocab_test_audience(t.id));
 $$;
 
--- Tələbə: testin sözləri (yalnız təyin olunanlar və yalnız hələ təhvil verməyənlər üçün)
+-- Variantların seçimi və sırası üçün gizli dəyər (cədvəl API ilə oxunmur)
+alter table public.vocab_tests add column if not exists salt uuid not null default gen_random_uuid();
+
+-- Tələbə: testin sualları. Tərcümə cütləri GÖNDƏRİLMİR, yalnız söz və qarışdırılmış variantlar.
+-- Yanlış variantlar test+söz üzrə sabitdir: səhifəni yeniləmək və ya tələbələrin tutuşdurması doğru cavabı açmır
 create or replace function public.vocab_get_test(p_test uuid) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
-declare t public.vocab_tests;
+declare t public.vocab_tests; finished boolean; late boolean;
 begin
   select * into t from public.vocab_tests where id = p_test;
   if not found or auth.uid() is null or not (auth.uid() in (select public.vocab_test_audience(p_test))) then
     raise exception 'not assigned' using errcode = '42501';
   end if;
-  return jsonb_build_object('id', t.id, 'title', t.title, 'deadline', t.deadline, 'words', t.words,
-    'expired', t.deadline is not null and t.deadline < now(),
-    'done', exists (select 1 from public.vocab_test_results where test_id = p_test and user_id = auth.uid()));
+  finished := exists (select 1 from public.vocab_test_results where test_id = p_test and user_id = auth.uid());
+  late := t.deadline is not null and t.deadline < now();
+  return jsonb_build_object('id', t.id, 'title', t.title, 'deadline', t.deadline, 'expired', late, 'done', finished,
+    'words', case when finished or late then '[]'::jsonb else (
+      select jsonb_agg(jsonb_build_object('id', (w->>'id')::int, 'en', w->>'en', 'options', (
+        select jsonb_agg(o.az order by md5(t.salt::text || auth.uid()::text || (w->>'id') || o.az))
+        from (
+          select w->>'az' as az
+          union all
+          (select d.az from (
+             -- əvvəl testin öz sözləri; 4-dən az fərqli tərcümə olanda ümumi sözlərlə tamamlanır
+             select distinct on (lower(c.az)) c.az, c.spare from (
+               select x->>'az' as az, 0 as spare from jsonb_array_elements(t.words) x
+               union all
+               select f, 1 from unnest(array['kitab','gözəl','sürətli','düşünmək','şəhər','açar','yaxın','dəyişmək']) f
+             ) c
+             where lower(c.az) <> lower(w->>'az')
+             order by lower(c.az), c.spare
+           ) d
+           order by d.spare, md5(t.salt::text || (w->>'id') || d.az)
+           limit 3)
+        ) o)) order by (w->>'id')::int)
+      from jsonb_array_elements(t.words) w) end);
 end $$;
 
--- Tələbə: cavablar [{"id": 1, "answer": "..."}]. Bal, son tarix və təkrar təhvil serverdə yoxlanılır
+-- Tələbə: cavablar [{"id": 1, "answer": "..."}]. Bal, son tarix və təkrar təhvil serverdə yoxlanılır.
+-- Doğru cavablar (review) yalnız təhvil veriləndən sonra qaytarılır
 create or replace function public.vocab_submit_test(p_test uuid, p_answers jsonb) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare t public.vocab_tests; graded jsonb; sc int;
@@ -188,7 +213,9 @@ begin
   select count(*) into sc from jsonb_array_elements(graded) g where (g->>'correct')::boolean;
   insert into public.vocab_test_results (test_id, user_id, score, total, answers)
   values (p_test, auth.uid(), sc, jsonb_array_length(t.words), graded);
-  return jsonb_build_object('score', sc, 'total', jsonb_array_length(t.words));
+  return jsonb_build_object('score', sc, 'total', jsonb_array_length(t.words), 'review', (
+    select jsonb_agg(jsonb_build_object('en', w->>'en', 'az', w->>'az', 'correct', (g->>'correct')::boolean) order by (w->>'id')::int)
+    from jsonb_array_elements(t.words) w join jsonb_array_elements(graded) g on g->>'id' = w->>'id'));
 end $$;
 
 revoke all on function public.vocab_own_test(uuid), public.vocab_test_audience(uuid) from public, anon, authenticated;

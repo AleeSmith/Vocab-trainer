@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Button from "@/components/Button";
 import { Card, Page } from "@/app/Report";
-import { baseWords } from "@/lib/practice";
-import { scoreTest, testOptions, type TestWord } from "@/lib/testlogic";
 
-type Test = { id: string; title: string; deadline: string | null; words: TestWord[]; expired: boolean; done: boolean };
+type Test = { id: string; title: string; deadline: string | null; words: Question[]; expired: boolean; done: boolean };
+type Question = { id: number; en: string; options: string[] };
+type Result = { score: number; total: number; review?: { en: string; az: string; correct: boolean }[] };
 
 export default function Runner() {
   const { id } = useParams<{ id: string }>();
@@ -15,7 +15,7 @@ export default function Runner() {
   const [error, setError] = useState("");
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
-  const [result, setResult] = useState<{ score: number; total: number } | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -29,7 +29,6 @@ export default function Runner() {
   }, [id]);
 
   const word = test?.words[step];
-  const options = useMemo(() => (test && word ? testOptions(test.words, word, Math.random, baseWords.map((w) => w.az)) : []), [test, word]);
 
   const submit = async (final: Record<number, string>) => {
     if (!test) return;
@@ -64,9 +63,9 @@ export default function Runner() {
           <p role="status" className="text-3xl font-semibold tabular-nums">{result.score}/{result.total}</p>
           <p className="text-sm text-neutral-500">Nəticəniz müəllimə göndərildi.</p>
           <ul className="space-y-1 text-sm">
-            {test.words.map((w) => (
-              <li key={w.id} className={scoreTest([w], answers).score ? "text-emerald-400" : "text-rose-400"}>
-                {scoreTest([w], answers).score ? "✓" : "✗"} {w.en} — {w.az}
+            {result.review?.map((w, i) => (
+              <li key={i} className={w.correct ? "text-emerald-400" : "text-rose-400"}>
+                {w.correct ? "✓" : "✗"} {w.en} — {w.az}
               </li>
             ))}
           </ul>
@@ -80,7 +79,7 @@ export default function Runner() {
           <p lang="en" className="text-3xl font-semibold">{word.en}</p>
           <p className="text-sm text-neutral-500">Azərbaycanca qarşılığını seçin</p>
           <div className="grid gap-2 sm:grid-cols-2">
-            {options.map((o) => (
+            {word.options?.map((o) => (
               <Button key={o} variant="secondary" size="lg" disabled={busy} onClick={() => choose(o)}>{o}</Button>
             ))}
           </div>
