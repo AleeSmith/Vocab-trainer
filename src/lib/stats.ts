@@ -21,21 +21,3 @@ export function summary(days: DayStat[]) {
 
 // «2026-12-30» → «30.12»
 export const shortDay = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
-
-// SVG üçün nöqtələr: dəyərləri 0..w və 0..h aralığına salır, null nöqtələrdə xətt kəsilir
-export function linePaths(values: (number | null)[], w: number, h: number, max: number): string[] {
-  const paths: string[] = [];
-  let cur: string[] = [];
-  const step = values.length > 1 ? w / (values.length - 1) : 0;
-  values.forEach((v, i) => {
-    if (v === null) {
-      if (cur.length) paths.push(cur.join(" "));
-      cur = [];
-      return;
-    }
-    const y = h - (Math.min(v, max) / (max || 1)) * h;
-    cur.push(`${cur.length ? "L" : "M"}${(i * step).toFixed(1)} ${y.toFixed(1)}`);
-  });
-  if (cur.length) paths.push(cur.join(" "));
-  return paths;
-}
