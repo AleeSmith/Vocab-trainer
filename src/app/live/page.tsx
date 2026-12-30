@@ -30,7 +30,10 @@ export default function LivePage() {
             onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} placeholder="Oyun kodu" aria-label="Oyun kodu" />
           <Button type="submit" disabled={pin.length !== 6}>Qoşul</Button>
           {message && <p role="status" className="notice">{message}</p>}
-          <p className="text-sm text-neutral-500">Müəllimsiniz? <Link href="/live/host" className="underline">Oyun yaradın</Link>.</p>
+          <div className="card flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm font-semibold">Müəllimsiniz?</p>
+            <Link href="/live/host" className="btn btn-secondary">🎮 Oyun yaradın</Link>
+          </div>
         </form>
       )}
     </Page>

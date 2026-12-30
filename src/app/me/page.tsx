@@ -60,7 +60,7 @@ export default function MyResultsPage() {
                 <p className="text-sm">
                   Müəlliminiz: <strong>{data.info.teacher}</strong>. Nəticələrinizi görür.{" "}
                   <button type="button" onClick={() => changeGroup({ action: "leave" })}
-                    className="text-neutral-400 underline hover:text-white cursor-pointer">
+                    className="btn btn-quiet-danger btn-sm ml-2">
                     Qrupdan çıx
                   </button>
                 </p>

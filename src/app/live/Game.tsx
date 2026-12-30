@@ -54,7 +54,7 @@ export default function Game({ id, onExit }: { id: string; onExit: () => void })
     if (timeUp && s) queueMicrotask(() => advance(s));
   }, [timeUp, s, advance]);
 
-  if (gone) return <p role="status" className="notice">Oyun bağlanıb. <button type="button" className="underline" onClick={onExit}>Geri</button></p>;
+  if (gone) return <p role="status" className="notice">Oyun bağlanıb. <button type="button" className="btn btn-secondary btn-sm ml-2" onClick={onExit}>← Geri</button></p>;
   if (!s) return <p role="status" className="text-sm text-neutral-400">Qoşulur...</p>;
 
   const picked = chosen?.q === s.current ? chosen.answer : null;

@@ -28,7 +28,7 @@ export function Page({ title, children }: { title: string; children: React.React
       <div className="mx-auto w-full max-w-4xl space-y-4">
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-semibold">{title}</h1>
-          <Link href="/" className="text-sm text-neutral-400 hover:text-white">← Proqrama qayıt</Link>
+          <Link href="/" className="btn btn-secondary btn-sm shrink-0">← Proqrama qayıt</Link>
         </div>
         {children}
       </div>

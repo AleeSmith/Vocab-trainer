@@ -118,7 +118,7 @@ export default function AdminPage() {
                     {stats.users.map((u) => (
                       <tr key={u.email} className="border-t border-neutral-900">
                         <td className="py-2 pr-4">
-                          <button type="button" onClick={() => openReport(u.id)} className="underline decoration-neutral-700 underline-offset-4 hover:text-white cursor-pointer">
+                          <button type="button" onClick={() => openReport(u.id)} className="btn-name">
                             {u.name}
                           </button>
                         </td>

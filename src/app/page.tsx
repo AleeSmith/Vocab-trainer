@@ -490,16 +490,16 @@ export default function HomePage() {
 
   const accountLinks = account ? (
     <>
-      <Link href="/me" className="hover:text-white">Nəticələrim</Link>
-      <Link href="/tests" className="hover:text-white">Testlərim</Link>
-      {(account.isTeacher || account.isAdmin) && <Link href="/teacher" className="hover:text-white">Müəllim paneli</Link>}
-      {account.isAdmin && <Link href="/admin" className="hover:text-white">Admin panel</Link>}
-      <button type="button" onClick={handleLogout} className="hover:text-white cursor-pointer">
-        Çıxış
+      <Link href="/me" className="navbtn">📊 Nəticələrim</Link>
+      <Link href="/tests" className="navbtn">📝 Testlərim</Link>
+      {(account.isTeacher || account.isAdmin) && <Link href="/teacher" className="navbtn">🎓 Müəllim paneli</Link>}
+      {account.isAdmin && <Link href="/admin" className="navbtn">⚙️ Admin panel</Link>}
+      <button type="button" onClick={handleLogout} className="navbtn navbtn-danger">
+        🚪 Çıxış
       </button>
     </>
   ) : (
-    <button type="button" onClick={openAuth} className="hover:text-white cursor-pointer">
+    <button type="button" onClick={openAuth} className="navbtn navbtn-primary">
       Qeydiyyat / Daxil ol
     </button>
   );

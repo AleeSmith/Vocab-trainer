@@ -78,7 +78,7 @@ export default function Home(props: Props) {
           <p>
             {empty ? "Bu dəstədə söz yoxdur" : `${position + 1} / ${total} söz`}
             {position > 0 && (
-              <button type="button" onClick={props.onRestart} className="ml-3 underline cursor-pointer">Əvvəldən başla</button>
+              <button type="button" onClick={props.onRestart} className="hero-reset">↺ Əvvəldən başla</button>
             )}
           </p>
         </div>

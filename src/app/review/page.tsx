@@ -62,7 +62,7 @@ function Session({ progress, onDeck }: { progress: Progress; onDeck: (deck: Deck
         </ul>
       </Card>
       {Object.keys(deck).length === 0 ? (
-        <p className="notice">Hələ öyrənilmiş söz yoxdur. <Link href="/" className="underline">Ana səhifədə</Link> sözləri öyrənin, sonra burada təkrar edin.</p>
+        <p className="notice">Hələ öyrənilmiş söz yoxdur. <Link href="/" className="font-semibold underline">Ana səhifədə</Link> sözləri öyrənin, sonra burada təkrar edin.</p>
       ) : !word ? (
         <p role="status" className="notice">{done ? `Bitdi! ${right}/${done} doğru.` : "Bu gün təkrar ediləcək söz yoxdur. Sabah yenidən baxın."}</p>
       ) : (

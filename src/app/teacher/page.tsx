@@ -171,7 +171,7 @@ export default function TeacherPage() {
                       change({ action: "delete", group: current.id });
                     }
                   }}
-                  className="underline hover:text-white cursor-pointer">
+                  className="btn btn-quiet-danger btn-sm">
                   Qrupu sil
                 </button>
               </p>
@@ -194,7 +194,7 @@ export default function TeacherPage() {
                       </span>
                       <button type="button" disabled={busy}
                         onClick={() => change({ action: "add", group: current.id, student: s.id }, current.id)}
-                        className="shrink-0 underline hover:text-white cursor-pointer">
+                        className="btn btn-secondary btn-sm shrink-0">
                         Əlavə et
                       </button>
                     </li>
@@ -224,12 +224,12 @@ export default function TeacherPage() {
                       <tr key={s.id} className="border-t border-neutral-900">
                         <td className="py-2 pr-4">
                           <button type="button" onClick={() => openReport(s.id)}
-                            className="underline decoration-neutral-700 underline-offset-4 hover:text-white cursor-pointer">
+                            className="btn-name">
                             {s.name}
                           </button>
                           <button type="button" disabled={busy}
                             onClick={() => change({ action: "remove", student: s.id }, stats.group)}
-                            className="ml-3 text-xs text-neutral-500 underline hover:text-white cursor-pointer">
+                            className="btn btn-quiet-danger btn-sm ml-2">
                             Çıxar
                           </button>
                           {warning(s) && <span className="block text-xs text-amber-300">⚠ {warning(s)}</span>}

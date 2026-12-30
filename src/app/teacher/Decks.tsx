@@ -176,7 +176,7 @@ export default function Decks({ groups }: { groups: Group[] }) {
                   {(["xlsx", "csv"] as const).map((type) => (
                     <button key={type} type="button"
                       onClick={() => downloadWords(deck.name, deck.words, type).catch(() => setMessage("Fayl hazırlanmadı."))}
-                      className="underline hover:text-white cursor-pointer">
+                      className="btn btn-secondary btn-sm">
                       {type === "xlsx" ? "Excel" : "CSV"}
                     </button>
                   ))}
@@ -190,7 +190,7 @@ export default function Decks({ groups }: { groups: Group[] }) {
                       <span className="min-w-0 break-words">{w.en} — {w.az}</span>
                       <button type="button" disabled={busy} aria-label={`${w.en} sözünü sil`}
                         onClick={() => change({ action: "removeWord", word: w.id })}
-                        className="shrink-0 text-neutral-500 hover:text-white cursor-pointer">
+                        className="btn btn-quiet-danger btn-sm shrink-0">
                         ✕
                       </button>
                     </li>
@@ -201,7 +201,7 @@ export default function Decks({ groups }: { groups: Group[] }) {
                 onClick={() => {
                   if (confirm(`«${deck.name}» dəstəsi və sözləri silinsin?`)) change({ action: "deleteDeck", deck: deck.id });
                 }}
-                className="text-xs text-neutral-500 underline hover:text-white cursor-pointer">
+                className="btn btn-quiet-danger btn-sm">
                 Dəstəni sil
               </button>
             </div>

@@ -44,7 +44,7 @@ export default function ResetPage() {
         )}
         {message && <p role="status" className="text-sm text-amber-300">{message}</p>}
         {/* Tam yenidən yükləmə: əsas səhifə hesabı yenidən oxusun */}
-        <Link href="/" className="block text-sm text-neutral-400 hover:text-neutral-200">Ana səhifə</Link>
+        <Link href="/" className="btn btn-secondary btn-sm">← Ana səhifə</Link>
       </div>
     </main>
   );

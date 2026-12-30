@@ -62,7 +62,7 @@ function Profile({ row, onBack }: { row: Row; onBack: () => void }) {
           </div>
         ))}
       </div>
-      <button type="button" onClick={onBack} className="w-full py-1 text-sm underline cursor-pointer">
+      <button type="button" onClick={onBack} className="btn btn-secondary btn-sm w-full">
         ← Reytinqə qayıt
       </button>
     </div>
@@ -102,7 +102,7 @@ export default function Leaderboard({ onOpenChange }: Props) {
         type="button"
         onClick={open}
         aria-haspopup="dialog"
-        className="shrink-0 py-2 text-sm text-neutral-300 hover:text-white cursor-pointer"
+        className="navbtn navbtn-gold shrink-0"
       >
         🏆 Reytinq
       </button>
