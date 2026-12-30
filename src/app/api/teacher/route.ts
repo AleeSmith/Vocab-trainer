@@ -30,6 +30,8 @@ export async function POST(req: Request) {
     createDeck: ["vocab_create_deck", { p_name: name }],
     deleteDeck: ["vocab_delete_deck", { p_deck: deck }],
     addWords: ["vocab_add_words", { p_deck: deck, p_words: Array.isArray(body?.words) ? body.words.slice(0, 500) : [] }],
+    renameDeck: ["vocab_rename_deck", { p_deck: deck, p_name: name }],
+    updateWord: ["vocab_update_word", { p_word: Number(body?.word) || 0, p_en: String(body?.en ?? ""), p_az: String(body?.az ?? "") }],
     removeWord: ["vocab_remove_word", { p_word: Number(body?.word) || 0 }],
     deckGroups: ["vocab_set_deck_groups", { p_deck: deck, p_groups: Array.isArray(body?.groups) ? body.groups : [] }],
     delete: ["vocab_delete_group", { p_group: group }],

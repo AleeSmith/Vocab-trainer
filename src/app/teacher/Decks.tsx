@@ -32,6 +32,8 @@ export default function Decks({ groups }: { groups: Group[] }) {
   const [text, setText] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [editing, setEditing] = useState<{ id: number; en: string; az: string } | null>(null);
+  const [newName, setNewName] = useState<string | null>(null); // null: ad dəyişdirilmir
 
   const load = async () => {
     const res = await fetch("/api/teacher?decks=1").catch(() => null);
@@ -73,6 +75,21 @@ export default function Decks({ groups }: { groups: Group[] }) {
     return true;
   };
 
+  const saveWord = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editing?.en.trim() || !editing.az.trim()) return setMessage("Sözün və tərcüməsinin ikisi də yazılmalıdır.");
+    const result = await change({ action: "updateWord", word: editing.id, en: editing.en, az: editing.az });
+    if (result?.id === false) setMessage("Bu ingiliscə söz dəstədə artıq var.");
+    else if (result) setEditing(null);
+  };
+
+  const rename = async (e: React.FormEvent, deckId: string) => {
+    e.preventDefault();
+    const result = await change({ action: "renameDeck", deck: deckId, name: newName });
+    if (result?.id === false) setMessage("Bu adda dəstəniz artıq var.");
+    else if (result) setNewName(null);
+  };
+
   const addWords = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!deck) return;
@@ -109,7 +126,7 @@ export default function Decks({ groups }: { groups: Group[] }) {
             <div className="flex flex-wrap gap-2">
               {decks.map((d) => (
                 <button key={d.id} type="button" aria-pressed={d.id === deck?.id}
-                  onClick={() => { setSelected(d.id); setMessage(""); }}
+                  onClick={() => { setSelected(d.id); setMessage(""); setEditing(null); setNewName(null); }}
                   className={`rounded-full border border-neutral-800 px-3 py-1 text-sm cursor-pointer ${
                     d.id === deck?.id ? "bg-neutral-100 text-neutral-950" : "text-neutral-400 hover:text-white"
                   }`}>
@@ -168,7 +185,7 @@ export default function Decks({ groups }: { groups: Group[] }) {
                 <input type="file" accept=".xlsx,.csv" disabled={busy} onChange={addFile}
                   className={`${field} w-full cursor-pointer`} />
               </label>
-              {message && <p role="status" className="text-sm text-amber-300">{message}</p>}
+              {!editing && newName === null && message && <p role="status" className="text-sm text-amber-300">{message}</p>}
 
               {deck.words.length > 0 && (
                 <div className="flex gap-3 text-sm">
@@ -186,24 +203,61 @@ export default function Decks({ groups }: { groups: Group[] }) {
               {deck.words.length > 0 && (
                 <ul className="max-h-72 overflow-y-auto text-sm">
                   {deck.words.map((w) => (
-                    <li key={w.id} className="flex items-center justify-between gap-3 border-t border-neutral-900 py-1">
-                      <span className="min-w-0 break-words">{w.en} — {w.az}</span>
-                      <button type="button" disabled={busy} aria-label={`${w.en} sözünü sil`}
-                        onClick={() => change({ action: "removeWord", word: w.id })}
-                        className="btn btn-quiet-danger btn-sm shrink-0">
-                        ✕
-                      </button>
+                    <li key={w.id} className="border-t border-neutral-900 py-1">
+                      {editing?.id === w.id ? (
+                        <form onSubmit={saveWord} className="flex flex-wrap items-center gap-2">
+                          <input autoFocus value={editing.en} maxLength={80} aria-label="İngiliscə söz"
+                            onChange={(e) => setEditing({ ...editing, en: e.target.value })} className={`${field} flex-1`} />
+                          <input value={editing.az} maxLength={200} aria-label="Tərcümə"
+                            onChange={(e) => setEditing({ ...editing, az: e.target.value })} className={`${field} flex-1`} />
+                          <button type="submit" disabled={busy} className="btn btn-sm">✓ Saxla</button>
+                          <button type="button" onClick={() => { setEditing(null); setMessage(""); }} className="btn btn-secondary btn-sm">Ləğv et</button>
+                          {message && <p role="status" className="w-full text-sm text-amber-300">{message}</p>}
+                        </form>
+                      ) : (
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="min-w-0 break-words">{w.en} — {w.az}</span>
+                          <span className="flex shrink-0 gap-1.5">
+                            <button type="button" disabled={busy} aria-label={`${w.en} sözünü redaktə et`}
+                              onClick={() => { setEditing({ id: w.id!, en: w.en, az: w.az }); setMessage(""); }}
+                              className="btn btn-secondary btn-sm">
+                              ✎
+                            </button>
+                            <button type="button" disabled={busy} aria-label={`${w.en} sözünü sil`}
+                              onClick={() => change({ action: "removeWord", word: w.id })}
+                              className="btn btn-quiet-danger btn-sm">
+                              ✕
+                            </button>
+                          </span>
+                        </div>
+                      )}
                     </li>
                   ))}
                 </ul>
               )}
-              <button type="button" disabled={busy}
-                onClick={() => {
-                  if (confirm(`«${deck.name}» dəstəsi və sözləri silinsin?`)) change({ action: "deleteDeck", deck: deck.id });
-                }}
-                className="btn btn-quiet-danger btn-sm">
-                Dəstəni sil
-              </button>
+              {newName !== null ? (
+                <form onSubmit={(e) => rename(e, deck.id)} className="flex flex-wrap items-center gap-2">
+                  <input autoFocus value={newName} maxLength={40} required pattern=".*\S.*" aria-label="Dəstənin yeni adı"
+                    onChange={(e) => setNewName(e.target.value)} className={`${field} flex-1`} />
+                  <button type="submit" disabled={busy} className="btn btn-sm">✓ Saxla</button>
+                  <button type="button" onClick={() => { setNewName(null); setMessage(""); }} className="btn btn-secondary btn-sm">Ləğv et</button>
+                  {message && <p role="status" className="w-full text-sm text-amber-300">{message}</p>}
+                </form>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" disabled={busy} onClick={() => { setNewName(deck.name); setMessage(""); }}
+                    className="btn btn-secondary btn-sm">
+                    ✎ Adını dəyiş
+                  </button>
+                  <button type="button" disabled={busy}
+                    onClick={() => {
+                      if (confirm(`«${deck.name}» dəstəsi və sözləri silinsin?`)) change({ action: "deleteDeck", deck: deck.id });
+                    }}
+                    className="btn btn-quiet-danger btn-sm">
+                    Dəstəni sil
+                  </button>
+                </div>
+              )}
             </div>
           )}
           {!deck && message && <p role="status" className="text-sm text-amber-300">{message}</p>}
