@@ -86,7 +86,8 @@ export default function Runner() {
   }, [limit, word]);
 
   return (
-    <Page title={test?.title ?? "Test"}>
+    // Test gedərkən «Rəy bildir» görünmür
+    <Page title={test?.title ?? "Test"} feedback={Boolean(error || result || test?.done || test?.expired)}>
       {error ? (
         <p role="status" className="notice">{error}</p>
       ) : !test ? (

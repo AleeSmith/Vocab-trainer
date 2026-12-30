@@ -27,7 +27,7 @@ export default function HostPage() {
   };
 
   return (
-    <Page title="Canlı oyun yarat">
+    <Page title="Canlı oyun yarat" feedback={!game}>
       {game ? (
         <Game id={game} onExit={() => setGame(null)} />
       ) : (

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Card, DailyChart, Page, StudentReport, date, percent, type Report } from "@/app/Report";
+import AdminFeedback from "@/components/feedback/AdminFeedback";
 
 type User = {
   id: string;
@@ -102,6 +103,8 @@ export default function AdminPage() {
             </p>
 
             <DailyChart daily={stats.daily} />
+
+            <AdminFeedback />
 
             <Card title="İstifadəçilər">
               <p className="text-xs text-neutral-500">Nəticələrə baxmaq üçün istifadəçinin adına klikləyin.</p>

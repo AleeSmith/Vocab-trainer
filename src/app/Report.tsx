@@ -3,6 +3,7 @@ import React from "react";
 import Link from "next/link";
 import wordsData from "@/app/data/words.json";
 import Timeline from "@/components/Charts";
+import FeedbackButton from "@/components/feedback/FeedbackButton";
 
 export type Daily = { day: string; answers: number }[];
 export type Hard = { word: string; answers: number; wrong: number; given?: string[] }[];
@@ -22,7 +23,8 @@ export const date = (iso: string | null) => (iso ? new Date(iso).toLocaleDateStr
 
 export const dateTime = (iso: string) => new Date(iso).toLocaleString("az-AZ", { dateStyle: "short", timeStyle: "short" });
 
-export function Page({ title, children }: { title: string; children: React.ReactNode }) {
+// feedback: test və ya canlı oyun gedərkən «Rəy bildir» gizlədilir
+export function Page({ title, children, feedback = true }: { title: string; children: React.ReactNode; feedback?: boolean }) {
   return (
     <main className="min-h-dvh bg-neutral-950 px-5 py-8 text-neutral-100">
       <div className="mx-auto w-full max-w-4xl space-y-4">
@@ -31,6 +33,7 @@ export function Page({ title, children }: { title: string; children: React.React
           <Link href="/" className="btn btn-secondary btn-sm shrink-0">← Proqrama qayıt</Link>
         </div>
         {children}
+        {feedback && <div className="flex justify-center pt-4"><FeedbackButton /></div>}
       </div>
     </main>
   );
