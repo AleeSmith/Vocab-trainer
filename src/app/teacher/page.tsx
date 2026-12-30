@@ -122,7 +122,7 @@ export default function TeacherPage() {
       {!stats ? (
         <p role="status" className="text-sm text-neutral-400">{error || "Yüklənir..."}</p>
       ) : report ? (
-        <StudentReport report={report} statsUrl={`/api/stats?student=${studentId}`} onClose={() => setReport(null)} />
+        <StudentReport report={report} studentId={studentId} statsUrl={`/api/stats?student=${studentId}`} onClose={() => setReport(null)} />
       ) : (
         <>
           <div role="group" aria-label="Filial" className="grid grid-cols-2 gap-2">

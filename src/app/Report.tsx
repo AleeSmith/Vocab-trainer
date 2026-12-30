@@ -4,6 +4,7 @@ import Link from "next/link";
 import wordsData from "@/app/data/words.json";
 import Timeline from "@/components/Charts";
 import FeedbackButton from "@/components/feedback/FeedbackButton";
+import DeckCompletion from "@/components/DeckCompletion";
 
 export type Daily = { day: string; answers: number }[];
 export type Hard = { word: string; answers: number; wrong: number; given?: string[] }[];
@@ -125,10 +126,10 @@ function Kinds({ kinds }: { kinds: Report["kinds"] }) {
   );
 }
 
-function Decks({ decks }: { decks: Report["decks"] }) {
+function Decks({ decks, title = "Dəstələr üzrə irəliləyiş" }: { decks: Report["decks"]; title?: string }) {
   const sorted = [...decks].sort((a, b) => a.deck.localeCompare(b.deck, "az", { numeric: true }));
   return (
-    <Card title="Dəstələr üzrə irəliləyiş">
+    <Card title={title}>
       {sorted.length === 0 && <p className="text-sm text-neutral-500">Hələ heç bir dəstəyə başlamayıb.</p>}
       <ul className="space-y-2 text-sm">
         {sorted.map((d) => {
@@ -151,8 +152,10 @@ function Decks({ decks }: { decks: Report["decks"] }) {
   );
 }
 
-export function StudentReport({ report, onClose, statsUrl }: { report: Report; onClose?: () => void; statsUrl?: string }) {
+// studentId müəllim və admin panelində verilir: onda bütün dəstələrin tamamlanma faizi göstərilir
+export function StudentReport({ report, onClose, statsUrl, studentId }: { report: Report; onClose?: () => void; statsUrl?: string; studentId?: string }) {
   const t = report.totals;
+  const teacherDecks = report.decks.filter((d) => !DECK_SIZE.has(d.deck));
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -175,7 +178,14 @@ export function StudentReport({ report, onClose, statsUrl }: { report: Report; o
       />
       <p className="text-xs text-neutral-500">Möhkəm: ən azı 2 ayrı gündə doğru və sonuncu cavabı da doğru.</p>
       <Kinds kinds={report.kinds} />
-      <Decks decks={report.decks} />
+      {studentId ? (
+        <>
+          <DeckCompletion studentId={studentId} />
+          {teacherDecks.length > 0 && <Decks decks={teacherDecks} title="Müəllim dəstələri" />}
+        </>
+      ) : (
+        <Decks decks={report.decks} />
+      )}
       {statsUrl && <Timeline url={statsUrl} />}
       <DailyChart daily={report.daily} />
       <HardWords words={report.hardest} title="Təkrarlanan səhvlər" />
