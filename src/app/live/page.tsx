@@ -1,7 +1,7 @@
 "use client";
 
 // Canlı oyun: tələbə PIN ilə qoşulur
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Button from "@/components/Button";
 import { Page } from "@/app/Report";
@@ -11,6 +11,15 @@ export default function LivePage() {
   const [pin, setPin] = useState("");
   const [game, setGame] = useState<string | null>(null);
   const [message, setMessage] = useState("");
+  const [canHost, setCanHost] = useState(false);
+
+  // Oyun yaratmaq düyməsi yalnız müəllim və adminə göstərilir (server də yoxlayır)
+  useEffect(() => {
+    fetch("/api/auth")
+      .then((res) => res.json())
+      .then((data) => setCanHost(Boolean(data.account?.isTeacher || data.account?.isAdmin)))
+      .catch(() => {});
+  }, []);
 
   const join = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,6 +31,7 @@ export default function LivePage() {
 
   return (
     <Page title="Canlı oyun">
+      {!game && canHost && <Link href="/live/host" className="btn btn-lg w-full">🎮 Oyun yarat</Link>}
       {game ? (
         <Game id={game} onExit={() => setGame(null)} />
       ) : (
@@ -30,10 +40,6 @@ export default function LivePage() {
             onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} placeholder="Oyun kodu" aria-label="Oyun kodu" />
           <Button type="submit" disabled={pin.length !== 6}>Qoşul</Button>
           {message && <p role="status" className="notice">{message}</p>}
-          <div className="card flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-semibold">Müəllimsiniz?</p>
-            <Link href="/live/host" className="btn btn-secondary">🎮 Oyun yaradın</Link>
-          </div>
         </form>
       )}
     </Page>
