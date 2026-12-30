@@ -102,7 +102,7 @@ function Session({ progress, onDeck }: { progress: Progress; onDeck: (deck: Deck
           {canRate ? (
             <div className="grid grid-cols-3 gap-2" role="group" aria-label="Sözü nə qədər asan xatırladınız?">
               {GRADES.map(([grade, label]) => (
-                <Button key={grade} variant={grade === Rating.Good ? "primary" : "secondary"} className="flex-col !gap-1.5 !px-1 py-2" onClick={() => rate(grade)}>
+                <Button key={grade} variant={grade === Rating.Good ? "primary" : "secondary"} className="flex-col !gap-1.5 !px-1 !py-2.5" onClick={() => rate(grade)}>
                   <span>{label}</span>
                   <span className="text-xs font-normal">{schedule(before, grade, today).days} gün sonra</span>
                 </Button>
