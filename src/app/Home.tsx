@@ -130,7 +130,6 @@ export default function Home(props: Props) {
           <nav aria-label="Əlavə məşqlər" className="grid gap-2 text-sm">
             <Link href="/learn" className="btn btn-secondary justify-start">🎓 Öyrən</Link>
             <Link href="/cards" className="btn btn-secondary justify-start">🃏 Flaş kartlar</Link>
-            <Link href="/selftest" className="btn btn-secondary justify-start">📝 Özünü yoxla</Link>
             <Link href="/live" className="btn btn-secondary justify-start">🎮 Canlı sinif oyunu</Link>
             <Link href="/review" className="btn btn-secondary justify-start">🔁 Təkrar (aralıqlı təkrar)</Link>
             <Link href="/match" className="btn btn-secondary justify-start">🧩 Cüt tap</Link>
