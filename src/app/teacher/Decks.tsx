@@ -3,7 +3,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Card } from "@/app/Report";
-import { downloadWords, readWords, type Word } from "./files";
+import { downloadTemplate, downloadWords, readWords, type Word } from "./files";
 
 type Deck = { id: string; name: string; words: { id: number; en: string; az: string }[]; groups: string[] };
 export type Group = { id: string; name: string; branch: string; size: number };
@@ -178,6 +178,29 @@ export default function Decks({ groups }: { groups: Group[] }) {
                   className={`${field} w-full`} />
                 <button type="submit" disabled={busy || !text.trim()} className={button}>Sözləri əlavə et</button>
               </form>
+              <div className="card space-y-2 text-sm">
+                <p className="font-semibold">Excel faylı belə olmalıdır</p>
+                <table className="w-full border-collapse text-left">
+                  <thead>
+                    <tr>{["", "A", "B"].map((h) => <th key={h} className="border border-neutral-800 bg-neutral-900 px-2 py-1 text-xs text-neutral-500">{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {[["English", "Azərbaycanca"], ["apple", "alma"], ["give up", "imtina etmək"], ["brave", "cəsur, igid"]].map((r, i) => (
+                      <tr key={r[0]} className={i === 0 ? "font-semibold" : ""}>
+                        <td className="w-8 border border-neutral-800 bg-neutral-900 px-2 py-1 text-xs text-neutral-500">{i + 1}</td>
+                        {r.map((v) => <td key={v} className="border border-neutral-800 px-2 py-1">{v}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="text-xs text-neutral-500">
+                  Hər sətirdə bir söz. 1-ci sətirdəki başlıq söz sayılmır. Nümunə sözləri öz sözlərinizlə əvəz edin.
+                </p>
+                <button type="button" onClick={() => downloadTemplate().catch(() => setMessage("Fayl hazırlanmadı."))}
+                  className="btn btn-secondary btn-sm">
+                  ⬇ Nümunə faylı endir
+                </button>
+              </div>
               <label className="block space-y-1 text-sm">
                 <span className="text-xs text-neutral-500">
                   Və ya Excel (.xlsx) / CSV faylı seçin: 1-ci sütun ingiliscə, 2-ci sütun tərcümə

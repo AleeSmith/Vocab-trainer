@@ -44,6 +44,17 @@ export async function readWords(file: File): Promise<{ words: Word[]; skipped: n
   return { words, skipped: filled.length - words.length };
 }
 
+// Müəllimin dolduracağı boş nümunə: A sütunu ingiliscə, B sütunu tərcümə
+export async function downloadTemplate() {
+  const { default: writeXlsxFile } = await import("write-excel-file/browser");
+  const cell = (value: string) => ({ value, type: String });
+  const rows = [
+    ["English", "Azərbaycanca"].map((v) => ({ ...cell(v), fontWeight: "bold" as const })),
+    ...[["apple", "alma"], ["give up", "imtina etmək"], ["brave", "cəsur, igid"]].map((r) => r.map(cell)),
+  ];
+  await writeXlsxFile(rows, { columns: [{ width: 30 }, { width: 40 }] }).toFile("sozler-numune.xlsx");
+}
+
 export async function downloadWords(name: string, words: Word[], type: "xlsx" | "csv") {
   const rows = [["en", "az"], ...words.map((w) => [w.en, w.az])];
   const fileName = `${name.replace(/[\\/:*?"<>|]/g, "_")}.${type}`;
