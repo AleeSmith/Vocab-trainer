@@ -37,6 +37,8 @@ export async function POST(req: Request) {
     call = ["vocab_create_test", {
       p_title: String(body?.title ?? "").trim().slice(0, 80), p_words: words,
       p_groups: uuids(body?.groups), p_students: uuids(body?.students), p_deadline: deadline?.toISOString() ?? null,
+      p_kinds: (Array.isArray(body?.kinds) ? body.kinds : ["en2az"]).slice(0, 5).map(String),
+      p_seconds: Math.floor(Number(body?.seconds) || 0),
     }];
   } else if (action === "delete" && UUID.test(id)) {
     call = ["vocab_delete_test", { p_test: id }];

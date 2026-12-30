@@ -12,12 +12,38 @@ type Deck = { id: string; name: string; words: { en: string; az: string }[] };
 type Row = { id: string; title: string; deadline: string | null; words: number; assigned: number; done: number; avg: number | null };
 type Results = {
   title: string;
-  students: { user_id: string; name: string; done: boolean; score: number | null; total: number | null }[];
+  students: { user_id: string; name: string; done: boolean; score: number | null; total: number | null; points?: number | null; took?: number | null; submitted_at?: string | null }[];
   missed: { en: string; az: string; wrong: number; answered: number }[];
 };
 
 const MAX_WORDS = 50;
+const KINDS = [
+  ["en2az", "EN → AZ"],
+  ["az2en", "AZ → EN"],
+  ["write", "Yazılı cavab"],
+  ["tf", "Doğru / yanlış"],
+  ["listen", "Dinləmə"],
+];
 const bank = wordsData as { deck: string; en: string; az: string }[];
+
+function Podium({ students }: { students: Results["students"] }) {
+  const top = students
+    .filter((s) => s.done)
+    .sort((a, b) => (b.points ?? 0) - (a.points ?? 0) || (a.submitted_at ?? "").localeCompare(b.submitted_at ?? ""))
+    .slice(0, 3);
+  if (top.length === 0) return null;
+  return (
+    <ol className="grid grid-cols-3 gap-2 text-center text-sm" aria-label="İlk üç yer">
+      {top.map((s, i) => (
+        <li key={s.user_id} className="rounded-xl border border-neutral-800 p-3">
+          <div className="text-2xl">{["🥇", "🥈", "🥉"][i]}</div>
+          <div className="font-semibold">{s.name}</div>
+          <div className="text-xs text-neutral-500 tabular-nums">{s.points ? `${s.points} xal` : `${s.score}/${s.total}`}</div>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export default function Tests({ groups, students }: { groups: Group[]; students: Student[] }) {
   const [rows, setRows] = useState<Row[] | null>(null);
@@ -27,6 +53,8 @@ export default function Tests({ groups, students }: { groups: Group[]; students:
   const [picked, setPicked] = useState<Record<string, boolean>>({});
   const [title, setTitle] = useState("");
   const [deadline, setDeadline] = useState("");
+  const [kinds, setKinds] = useState<string[]>(["en2az"]);
+  const [seconds, setSeconds] = useState(0);
   const [gSel, setGSel] = useState<string[]>([]);
   const [sSel, setSSel] = useState<string[]>([]);
   const [message, setMessage] = useState("");
@@ -59,11 +87,12 @@ export default function Tests({ groups, students }: { groups: Group[]; students:
     setMessage("");
     if (chosen.length === 0) return setMessage("Ən azı bir söz seçin.");
     if (gSel.length + sSel.length === 0) return setMessage("Qrup və ya tələbə seçin.");
+    if (kinds.length === 0) return setMessage("Ən azı bir sual növü seçin.");
     setBusy(true);
     const res = await fetch("/api/tests", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "create", title, words: chosen, groups: gSel, students: sSel, deadline: deadline ? new Date(deadline).toISOString() : null }),
+      body: JSON.stringify({ action: "create", title, words: chosen, kinds, seconds, groups: gSel, students: sSel, deadline: deadline ? new Date(deadline).toISOString() : null }),
     }).catch(() => null);
     setBusy(false);
     if (!res?.ok) return setMessage("Test yaradılmadı. Testlər hələ aktiv olmaya bilər (supabase/tests.sql).");
@@ -93,6 +122,7 @@ export default function Tests({ groups, students }: { groups: Group[]; students:
         <div className="space-y-3">
           <Button variant="secondary" size="sm" onClick={() => setResults(null)}>← Testlərə qayıt</Button>
           <h3 className="font-semibold">{results.title}</h3>
+          <Podium students={results.students} />
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="text-xs text-neutral-500"><tr><th className="py-1 font-normal">Tələbə</th><th className="font-normal">Vəziyyət</th><th className="font-normal">Bal</th></tr></thead>
@@ -160,6 +190,16 @@ export default function Tests({ groups, students }: { groups: Group[]; students:
                 {students.map((s) => <label key={s.id} className="mr-4 inline-flex items-center gap-2"><input type="checkbox" checked={sSel.includes(s.id)} onChange={() => toggle(sSel, setSSel, s.id)} />{s.name}</label>)}
               </fieldset>
             )}
+            <fieldset className="text-sm">
+              <legend className="mb-1 text-xs text-neutral-500">Sual növləri (bir neçəsini seçsəniz, qarışıq gəlir)</legend>
+              {KINDS.map(([k, label]) => <label key={k} className="mr-4 inline-flex items-center gap-2"><input type="checkbox" checked={kinds.includes(k)} onChange={() => toggle(kinds, setKinds, k)} />{label}</label>)}
+            </fieldset>
+            <label className="block text-sm">Sual başına vaxt
+              <select className="input mt-1" value={seconds} onChange={(e) => setSeconds(Number(e.target.value))}>
+                <option value={0}>Vaxtsız</option>
+                {[10, 20, 30, 60].map((n) => <option key={n} value={n}>{n} saniyə (tez bitirənə əlavə xal)</option>)}
+              </select>
+            </label>
             <label className="block text-sm">Son tarix (könüllü)
               <input className="input mt-1" type="datetime-local" value={deadline} onChange={(e) => setDeadline(e.target.value)} />
             </label>

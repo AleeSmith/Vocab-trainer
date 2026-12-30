@@ -256,6 +256,8 @@ export default function TeacherPage() {
 
           <HardWords words={current ? stats.hardest : []} />
 
+          <p><a href="/live/host" className="btn btn-secondary">🎮 Canlı sinif oyunu yarat</a></p>
+
           <Tests groups={stats.groups} students={students.map((s) => ({ id: s.id, name: s.name }))} />
 
           <Decks groups={stats.groups} />
