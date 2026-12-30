@@ -32,8 +32,26 @@ export function practicePool(learned: number[], min: number): { words: Word[]; p
   return { words: [...own, ...extra], padded: true };
 }
 
+// public/audio-dakı fayl adı (səs yaradan skriptlə eyni qayda)
+export const audioName = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+let playing: HTMLAudioElement | null = null;
+
+// Əvvəl hazır səs faylı; yoxdursa (məs. müəllimin öz sözü) brauzerin səsi
 export function speak(text: string) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+  if (typeof window === "undefined") return false;
+  playing?.pause();
+  window.speechSynthesis?.cancel();
+  const audio = new Audio(`/audio/${audioName(text)}.mp3`);
+  playing = audio;
+  audio.play().catch(() => {
+    if (playing === audio) browserSpeak(text);
+  });
+  return true;
+}
+
+function browserSpeak(text: string) {
+  if (!("speechSynthesis" in window)) return false;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "en-US";

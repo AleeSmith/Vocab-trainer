@@ -11,6 +11,7 @@ import Link from "next/link";
 import Arena from "@/app/Arena";
 import SettingsPanel from "@/app/SettingsPanel";
 import { GAME } from "@/app/game";
+import { speak } from "@/lib/practice";
 import { CLEAR_STREAK_TARGET, cleanMistakes, countDay, directionOf, updateMistakes, visibleStreak, type Learned, type MistakeStreaks, type Streak } from "@/app/quiz/logic";
 import { EMPTY_PROGRESS, useProgressSync, type Progress } from "@/app/progress";
 import { LEITNER_KEY, parseDeck, type Deck } from "@/lib/leitner";
@@ -380,12 +381,7 @@ export default function HomePage() {
   };
 
   const handleSpeak = (text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "en-US";
-    utterance.rate = 0.95;
-    window.speechSynthesis.speak(utterance);
+    speak(text);
   };
 
   // Növbəti karta keçid. Siyahıdan çıxmış söz «Səhv etdiklərim» növbəsindən silinir

@@ -20,7 +20,6 @@ function Quiz({ learned }: { learned: number[] }) {
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);
-  const supported = typeof window !== "undefined" && "speechSynthesis" in window;
 
   const word = words[step];
   const options = useMemo(() => (word ? buildOptions(word, baseWords, "az2en") : []), [word]);
@@ -35,7 +34,6 @@ function Quiz({ learned }: { learned: number[] }) {
 
   return (
     <Page title="Dinlə və seç">
-      {!supported && <p className="notice">Brauzeriniz səsləndirməni dəstəkləmir. Başqa brauzer yoxlayın.</p>}
       {word ? (
         <Card title={`Sual ${step + 1} / ${words.length}`}>
           <Button size="lg" onClick={() => speak(word.en)} aria-label="Sözü dinlə">🔊 Dinlə</Button>
