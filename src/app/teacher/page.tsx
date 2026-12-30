@@ -5,6 +5,7 @@ import { Card, HardWords, Page, StudentReport, date, percent, type Hard, type Re
 import Decks, { type Group } from "./Decks";
 import Tests from "./Tests";
 import Timeline from "@/components/Charts";
+import Completion from "@/components/Completion";
 
 const BRANCHES = ["Elmlər", "28 May"];
 
@@ -247,6 +248,8 @@ export default function TeacherPage() {
               </div>
             )}
           </Card>
+
+          {current && <Completion url={`/api/completion?group=${current.id}`} />}
 
           {current && (
             <Card title={`«${current.name}» qrupunun statistikası`}>
