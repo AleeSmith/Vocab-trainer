@@ -16,8 +16,6 @@ type Row = {
   correct?: number;
   days?: number;
   streak?: number;
-  enaz?: number | null; // doğruluq faizi
-  azen?: number | null;
   avg_ms?: number | null;
   mastered?: number;
 };
@@ -49,10 +47,6 @@ function Profile({ row, onBack }: { row: Row; onBack: () => void }) {
       [row.avg_ms ? `${(row.avg_ms / 1000).toFixed(1)} san` : "—", "orta cavab"],
     );
   }
-  const directions = [
-    ["EN → AZ", row.enaz],
-    ["AZ → EN", row.azen],
-  ] as const;
   const info = [
     ["Filial", row.branch],
     ["Qrup", row.group],
@@ -79,22 +73,6 @@ function Profile({ row, onBack }: { row: Row; onBack: () => void }) {
           </div>
         ))}
       </div>
-      {row.streak !== undefined && (
-        <dl className="space-y-2 text-sm">
-          {directions.map(([label, percent]) => (
-            <div key={label} className="flex items-center gap-3">
-              <dt className="w-20 shrink-0 text-neutral-500">{label}</dt>
-              <dd className="flex min-w-0 flex-1 items-center gap-3">
-                <span className="h-2 flex-1 overflow-hidden rounded-full bg-neutral-800">
-                  <span className="block h-full rounded-full bg-blue-600" style={{ width: `${percent ?? 0}%` }} />
-                </span>
-                <span className="w-10 text-right tabular-nums">{percent == null ? "—" : `${percent}%`}</span>
-              </dd>
-            </div>
-          ))}
-          <p className="text-xs text-neutral-500">Variantlı suallarda doğruluq. Möhkəm söz: ayrı günlərdə təkrar doğru cavablanıb.</p>
-        </dl>
-      )}
       <button type="button" onClick={onBack} className="btn btn-secondary btn-sm w-full">
         ← Reytinqə qayıt
       </button>

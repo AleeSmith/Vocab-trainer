@@ -23,10 +23,8 @@ language sql stable security definer set search_path = '' as $$
       'is_me', coalesce(r.user_id = auth.uid(), false),
       'joined', p.created_at, 'branch', g.branch, 'group', g.name,
       'words', t.words, 'answers', t.answers, 'correct', t.correct, 'days', t.days,
-      -- Ardıcıl günlər, istiqamət üzrə doğruluq, orta cavab müddəti və möhkəm öyrənilən sözlər
+      -- Ardıcıl günlər, orta cavab müddəti və möhkəm öyrənilən sözlər
       'streak', s.streak,
-      'enaz', case when t.enaz > 0 then round(100.0 * t.enaz_correct / t.enaz) end,
-      'azen', case when t.azen > 0 then round(100.0 * t.azen_correct / t.azen) end,
       'avg_ms', t.avg_ms,
       'mastered', (select count(*) from public.vocab_word_stats(r.user_id) w where w.mastered and w.word_id < 1000000))
     order by r.position), '[]'::jsonb)
@@ -38,10 +36,6 @@ language sql stable security definer set search_path = '' as $$
            count(*) as answers,
            count(*) filter (where is_correct) as correct,
            count(distinct (created_at at time zone 'Asia/Baku')::date) as days,
-           count(*) filter (where kind = 'en2az') as enaz,
-           count(*) filter (where kind = 'en2az' and is_correct) as enaz_correct,
-           count(*) filter (where kind = 'az2en') as azen,
-           count(*) filter (where kind = 'az2en' and is_correct) as azen_correct,
            round(avg(response_time_ms) filter (where selected_option <> '' and response_time_ms > 0)) as avg_ms
     from public.quiz_attempts where user_id = r.user_id) t
   -- Bu gün və ya dünən bitən fasiləsiz günlərin sayı (Bakı vaxtı)
