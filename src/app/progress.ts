@@ -1,6 +1,6 @@
 // İrəliləyişin hesabla sinxronlaşdırılması. Brauzerdəki nüsxə localStorage-də qalır
 import { useEffect, useRef, useState } from "react";
-import { LEITNER_KEY, parseDeck, type Deck } from "@/lib/leitner";
+import { LEITNER_KEY, parseDeck, type Deck } from "@/lib/spaced";
 
 export type Progress = {
   learned: number[];
@@ -8,7 +8,7 @@ export type Progress = {
   mistakes: Record<number, number>;
   positions: Record<string, number>;
   streak: { day: string; count: number };
-  review: Deck; // «Təkrar» bölməsinin qutuları
+  review: Deck; // «Təkrar» bölməsinin kartları
 };
 
 export const EMPTY_PROGRESS: Progress = {

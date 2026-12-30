@@ -7,9 +7,11 @@ import { Card, Page } from "@/app/Report";
 import { buildOptions } from "@/app/questions";
 import { baseWords, speak } from "@/lib/practice";
 import { EMPTY_PROGRESS, readProgress, useProgressSync, writeProgress, type Progress } from "@/app/progress";
-import { boxCounts, dayString, dueIds, review, seed, type Deck } from "@/lib/leitner";
+import { dayString, dueIds, memoryCounts, Rating, schedule, seed, type Card as ReviewCard, type Deck, type Grade } from "@/lib/spaced";
 
-// Təkrar: Leitner qutuları ilə vaxtı çatmış sözlər
+// Təkrar: FSRS ilə vaxtı çatmış sözlər
+const GRADES: [Grade, string][] = [[Rating.Hard, "Çətin"], [Rating.Good, "Yaxşı"], [Rating.Easy, "Asan"]];
+const GROUPS = ["Yeni", "1 həftəyədək", "1 ayadək", "1 aydan çox"];
 export default function ReviewPage() {
   const [progress, setProgress] = useState<Progress | null>(null);
   useEffect(() => {
@@ -33,6 +35,8 @@ function Session({ progress, onDeck }: { progress: Progress; onDeck: (deck: Deck
   const [picked, setPicked] = useState<string | null>(null);
   const [done, setDone] = useState(0);
   const [right, setRight] = useState(0);
+  const [before, setBefore] = useState<ReviewCard | null>(null); // cavabdan əvvəlki kart
+  const [failed, setFailed] = useState<number[]>([]); // bu sessiyada səhv cavablananlar
 
   const word = queue.length ? baseWords.find((w) => w.id === queue[0]) : undefined;
   const options = useMemo(() => (word ? buildOptions(word, baseWords, "en2az") : []), [word]);
@@ -41,7 +45,13 @@ function Session({ progress, onDeck }: { progress: Progress; onDeck: (deck: Deck
     if (!word || picked !== null) return;
     const ok = option === word.az;
     setPicked(option);
-    onDeck({ ...deck, [word.id]: review(deck[word.id], ok, today) });
+    // Səhv sözün sessiya sonundakı təkrarı növbəti tarixi dəyişmir
+    if (!failed.includes(word.id)) {
+      // Cavab dərhal yazılır: düzgündürsə «Yaxşı» kimi
+      setBefore(deck[word.id]);
+      onDeck({ ...deck, [word.id]: schedule(deck[word.id], ok ? Rating.Good : Rating.Again, today).card });
+      if (!ok) setFailed((f) => [...f, word.id]);
+    }
     setDone((n) => n + 1);
     if (ok) setRight((n) => n + 1);
   };
@@ -50,15 +60,23 @@ function Session({ progress, onDeck }: { progress: Progress; onDeck: (deck: Deck
     // Səhv cavablanan söz bu sessiyanın sonunda bir daha gəlir
     setQueue((q) => (picked === word?.az ? q.slice(1) : [...q.slice(1), q[0]]));
     setPicked(null);
+    setBefore(null);
+  };
+  // Başqa qiymət seçilsə, cavabdan əvvəlki kartdan yenidən hesablanır
+  const rate = (grade: Grade) => {
+    if (!word || !before) return;
+    onDeck({ ...deck, [word.id]: schedule(before, grade, today).card });
+    next();
   };
 
-  const counts = boxCounts(deck);
+  const counts = memoryCounts(deck);
+  const canRate = picked !== null && picked === word?.az && before !== null;
   return (
     <Page title="Təkrar">
-      <Card title="Qutular">
-        <p className="text-sm text-neutral-500">Düzgün cavab sözü növbəti qutuya keçirir və təkrar arası uzanır (1, 2, 4, 8, 16 gün). Səhv cavab sözü 1-ci qutuya qaytarır.</p>
-        <ul className="grid grid-cols-5 gap-2 text-center text-sm">
-          {counts.map((c, i) => <li key={i} className="rounded-xl border border-neutral-800 p-2"><div className="text-lg font-semibold tabular-nums">{c}</div><div className="text-xs text-neutral-500">{i + 1}-ci qutu</div></li>)}
+      <Card title="Yadda qalma müddəti">
+        <p className="text-sm text-neutral-500">Söz nə qədər yaxşı yadda qalırsa, bir o qədər gec soruşulur. Səhv cavablanan söz tezliklə qayıdır.</p>
+        <ul className="grid grid-cols-2 gap-2 text-center text-sm sm:grid-cols-4">
+          {counts.map((c, i) => <li key={GROUPS[i]} className="rounded-xl border border-neutral-800 p-2"><div className="text-lg font-semibold tabular-nums">{c}</div><div className="text-xs text-neutral-500">{GROUPS[i]}</div></li>)}
         </ul>
       </Card>
       {Object.keys(deck).length === 0 ? (
@@ -81,7 +99,18 @@ function Session({ progress, onDeck }: { progress: Progress; onDeck: (deck: Deck
           <div role="status" aria-live="polite" className="min-h-6 text-sm">
             {picked !== null && (picked === word.az ? "Düzdür ✓" : `Səhv. Doğru cavab: ${word.az}`)}
           </div>
-          {picked !== null && <Button onClick={next}>Növbəti</Button>}
+          {canRate ? (
+            <div className="grid grid-cols-3 gap-2" role="group" aria-label="Sözü nə qədər asan xatırladınız?">
+              {GRADES.map(([grade, label]) => (
+                <Button key={grade} variant={grade === Rating.Good ? "primary" : "secondary"} className="flex-col !gap-1.5 !px-1 py-2" onClick={() => rate(grade)}>
+                  <span>{label}</span>
+                  <span className="text-xs font-normal">{schedule(before, grade, today).days} gün sonra</span>
+                </Button>
+              ))}
+            </div>
+          ) : (
+            picked !== null && <Button onClick={next}>Növbəti</Button>
+          )}
         </Card>
       )}
     </Page>

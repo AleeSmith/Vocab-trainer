@@ -14,7 +14,7 @@ import { GAME } from "@/app/game";
 import { speak } from "@/lib/practice";
 import { CLEAR_STREAK_TARGET, cleanMistakes, countDay, directionOf, updateMistakes, visibleStreak, type Learned, type MistakeStreaks, type Streak } from "@/app/quiz/logic";
 import { EMPTY_PROGRESS, useProgressSync, type Progress } from "@/app/progress";
-import { LEITNER_KEY, parseDeck, type Deck } from "@/lib/leitner";
+import { LEITNER_KEY, parseDeck, type Deck } from "@/lib/spaced";
 import { buildOptions, isCorrect, pickKind, sentenceFor, DIRECTIONS, FORMATS, KIND_LABEL, KIND_TIME_MS, TEACHER_WORD_ID, type Direction, type Format, type Kind } from "@/app/questions";
 
 type WordItem = {
