@@ -5,7 +5,6 @@ import { Card, HardWords, Page, StudentReport, date, percent, type Hard, type Re
 import Decks, { type Group } from "./Decks";
 import Tests from "./Tests";
 import Timeline from "@/components/Charts";
-import Completion from "@/components/Completion";
 
 const BRANCHES = ["Elmlər", "28 May"];
 
@@ -123,7 +122,7 @@ export default function TeacherPage() {
       {!stats ? (
         <p role="status" className="text-sm text-neutral-400">{error || "Yüklənir..."}</p>
       ) : report ? (
-        <StudentReport report={report} statsUrl={`/api/stats?student=${studentId}`} onClose={() => setReport(null)} />
+        <StudentReport report={report} studentId={studentId} statsUrl={`/api/stats?student=${studentId}`} onClose={() => setReport(null)} />
       ) : (
         <>
           <div role="group" aria-label="Filial" className="grid grid-cols-2 gap-2">
@@ -248,8 +247,6 @@ export default function TeacherPage() {
               </div>
             )}
           </Card>
-
-          {current && <Completion url={`/api/completion?group=${current.id}`} />}
 
           {current && (
             <Card title={`«${current.name}» qrupunun statistikası`}>

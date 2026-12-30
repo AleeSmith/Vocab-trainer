@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { Card, DailyChart, Page, StudentReport, date, percent, type Report } from "@/app/Report";
-import Completion from "@/components/Completion";
 
 type User = {
   id: string;
@@ -44,6 +43,7 @@ export default function AdminPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [report, setReport] = useState<Report | null>(null);
+  const [studentId, setStudentId] = useState("");
 
   useEffect(() => {
     fetch("/api/admin")
@@ -72,6 +72,7 @@ export default function AdminPage() {
   const openReport = async (id: string) => {
     const res = await fetch(`/api/teacher?student=${id}`).catch(() => null);
     if (res?.ok) {
+      setStudentId(id);
       setReport(await res.json());
       window.scrollTo(0, 0);
     } else setNotice("Hesabatı açmaq olmadı.");
@@ -82,7 +83,7 @@ export default function AdminPage() {
         {!stats ? (
           <p role="status" className="text-sm text-neutral-400">{error || "Yüklənir..."}</p>
         ) : report ? (
-          <StudentReport report={report} onClose={() => setReport(null)} />
+          <StudentReport report={report} studentId={studentId} onClose={() => setReport(null)} />
         ) : (
           <>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -103,8 +104,6 @@ export default function AdminPage() {
             </p>
 
             <DailyChart daily={stats.daily} />
-
-            <Completion url="/api/completion" />
 
             <Card title="İstifadəçilər">
               <p className="text-xs text-neutral-500">Nəticələrə baxmaq üçün istifadəçinin adına klikləyin.</p>
