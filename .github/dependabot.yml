@@ -1,0 +1,14 @@
+# Asılılıqların həftəlik yenilənməsi
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Kiçik yeniləmələr bir Pull Request-də gəlir
+      kicik-yenilemeler:
+        update-types:
+          - minor
+          - patch
