@@ -15,6 +15,9 @@ type Row = {
   answers?: number;
   correct?: number;
   days?: number;
+  streak?: number;
+  avg_ms?: number | null;
+  mastered?: number;
 };
 
 const MONTHS = [
@@ -29,13 +32,21 @@ type Props = {
 
 function Profile({ row, onBack }: { row: Row; onBack: () => void }) {
   const stats = [
-    [row.place, "yer (bu ay)"],
-    [row.points, "xal (bu ay)"],
+    [row.place, "sıralama üzrə"],
+    [row.points, "xal"],
     [row.words ?? 0, "öyrənilən söz"],
     [row.answers ?? 0, "cavab"],
     [row.answers ? `${Math.round(((row.correct ?? 0) / row.answers) * 100)}%` : "—", "doğruluq"],
     [row.days ?? 0, "aktiv gün"],
   ];
+  // Baza hələ yenilənməyibsə, yeni göstəricilər gizlənir
+  if (row.streak !== undefined) {
+    stats.push(
+      [`🔥 ${row.streak}`, "ardıcıl gün"],
+      [row.mastered ?? 0, "möhkəm söz"],
+      [row.avg_ms ? `${(row.avg_ms / 1000).toFixed(1)} san` : "—", "orta cavab"],
+    );
+  }
   const info = [
     ["Filial", row.branch],
     ["Qrup", row.group],

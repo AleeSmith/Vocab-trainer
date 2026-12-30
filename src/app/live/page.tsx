@@ -30,7 +30,7 @@ export default function LivePage() {
   };
 
   return (
-    <Page title="Canlı oyun">
+    <Page title="Canlı oyun" feedback={!game}>
       {!game && canHost && <Link href="/live/host" className="btn btn-lg w-full">🎮 Oyun yarat</Link>}
       {game ? (
         <Game id={game} onExit={() => setGame(null)} />

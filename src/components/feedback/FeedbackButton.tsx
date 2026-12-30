@@ -1,0 +1,97 @@
+"use client";
+
+// «Rəy bildir» düyməsi və forması. Düymə səhifənin axınındadır, ona görə cavab düymələrinin üstünü örtmür
+import React, { useId, useRef, useState } from "react";
+import Button from "@/components/Button";
+import { HINTS, KINDS, MAX_TEXT, MIN_TEXT, textLength, type Kind } from "@/lib/feedback";
+import { sendFeedback } from "./send";
+
+export default function FeedbackButton() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const id = useId();
+  const [kind, setKind] = useState<Kind>("problem");
+  const [text, setText] = useState("");
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  const open = () => {
+    setSent(false);
+    setError("");
+    dialog.current?.showModal();
+  };
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (busy || textLength(text) < MIN_TEXT) return;
+    setBusy(true);
+    setError("");
+    const result = await sendFeedback(kind, text);
+    setBusy(false);
+    // Xəta olsa, yazılan mətn qalır və yenidən göndərmək olur
+    if (result.error) return setError(result.error);
+    setText("");
+    setSent(true);
+  };
+
+  return (
+    <>
+      <Button variant="secondary" size="sm" aria-haspopup="dialog" onClick={open}>💬 Rəy bildir</Button>
+      <dialog
+        ref={dialog}
+        aria-labelledby={`${id}-title`}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close();
+        }}
+        className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-md rounded-3xl border border-neutral-800 bg-neutral-950 text-left text-neutral-100 backdrop:bg-black/70"
+      >
+        <div className="space-y-4 p-5">
+          <div className="flex items-center justify-between gap-3">
+            <h2 id={`${id}-title`} className="font-semibold">Rəy bildir</h2>
+            <button type="button" aria-label="Bağla" onClick={() => dialog.current?.close()} className="cursor-pointer px-2 text-neutral-400">✕</button>
+          </div>
+          {sent ? (
+            <div className="space-y-3">
+              <p role="status" className="notice">Təşəkkür edirik! Rəyiniz bizə çatdı.</p>
+              <Button variant="secondary" autoFocus onClick={() => dialog.current?.close()}>Bağla</Button>
+            </div>
+          ) : (
+            <form onSubmit={submit} className="space-y-3">
+              <fieldset className="flex flex-wrap gap-4 text-sm">
+                <legend className="mb-1 text-neutral-500">Növ</legend>
+                {KINDS.map(([value, label]) => (
+                  <label key={value} className="flex cursor-pointer items-center gap-1.5">
+                    <input type="radio" name={`${id}-kind`} value={value} checked={kind === value} onChange={() => setKind(value)} />
+                    {label}
+                  </label>
+                ))}
+              </fieldset>
+              <div className="space-y-1">
+                <label htmlFor={`${id}-text`} className="block text-sm">{HINTS[kind]}</label>
+                <textarea
+                  id={`${id}-text`}
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  rows={5}
+                  maxLength={MAX_TEXT}
+                  required
+                  aria-describedby={`${id}-count ${id}-note`}
+                  className="input py-2"
+                />
+                <p id={`${id}-count`} className="text-right text-xs text-neutral-500">
+                  {textLength(text) < MIN_TEXT && `Ən azı ${MIN_TEXT} simvol · `}
+                  {MAX_TEXT - text.length} simvol qalıb
+                </p>
+              </div>
+              {error && <p role="alert" className="text-sm text-amber-300">{error}</p>}
+              <Button type="submit" loading={busy} disabled={textLength(text) < MIN_TEXT}>Göndər</Button>
+              <p id={`${id}-note`} className="text-xs text-neutral-500">
+                Mesajla birlikdə səhifənin ünvanı və cihazın növü göndərilir. Parol və şəxsi məlumat yazmayın.
+              </p>
+            </form>
+          )}
+        </div>
+      </dialog>
+    </>
+  );
+}

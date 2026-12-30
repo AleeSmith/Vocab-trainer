@@ -7,6 +7,9 @@ import Home from "@/app/Home";
 import Countdown from "@/app/Countdown";
 import Leaderboard from "@/app/Leaderboard";
 import AuthScreen, { type Account } from "@/app/AuthScreen";
+import FeedbackButton from "@/components/feedback/FeedbackButton";
+import RatingCard from "@/components/feedback/RatingCard";
+import { canAsk } from "@/lib/feedback";
 import Link from "next/link";
 import Arena from "@/app/Arena";
 import SettingsPanel from "@/app/SettingsPanel";
@@ -72,6 +75,8 @@ export default function HomePage() {
   // «Səhv etdiklərim» dəstəsi: cavab zamanı siyahı sürüşməsin deyə ayrıca saxlanılır
   const [mistakeQueue, setMistakeQueue] = useState<number[]>([]);
   const [sessionScore, setSessionScore] = useState<number>(0);
+  const [answered, setAnswered] = useState<number>(0); // bu məşqdə cavablanan sual sayı
+  const [askRating, setAskRating] = useState<boolean>(false); // «Məşq necə keçdi?» kartı
 
   const [mode, setMode] = useState<Mode>("normal");
   const [isStarted, setIsStarted] = useState<boolean>(false); // test «Başla» ilə açılır
@@ -339,7 +344,16 @@ export default function HomePage() {
     window.scrollTo(0, 0); // telefonda test yuxarıdan açılsın
     if (activeDeck === MISTAKES_DECK) setMistakeQueue(mistakeIds);
     setCardNo((n) => n + 1);
+    setAnswered(0);
+    setAskRating(false);
     setIsStarted(true);
+  };
+
+  // Sual yalnız məşqdən «✕ Çıx» ilə çıxanda verilir
+  const handleExit = () => {
+    setIsStarted(false);
+    setResult(null);
+    setAskRating(canAsk(answered));
   };
 
   const handleModeChange = (next: Mode) => {
@@ -417,6 +431,7 @@ export default function HomePage() {
     const { streaks, note } = updateMistakes(mistakeStreaks, currentWord.id, correct);
     saveMistakeStreaks(streaks);
     countToday();
+    if (value !== TIMED_OUT) setAnswered((n) => n + 1);
     setResult({ correct, timedOut: value === TIMED_OUT, answer: value, en: currentWord.en, az: currentWord.az, note });
     setAnswerNo((n) => n + 1);
     sendAttempt(currentWord.id, value, kind);
@@ -444,7 +459,7 @@ export default function HomePage() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !currentWord) return;
       const target = e.target as HTMLElement;
-      if (target.closest("input, dialog")) return;
+      if (target.closest("input, textarea, select, dialog")) return;
       if (isWaiting) {
         if (e.key === "Enter" && !target.closest("button")) handleStart();
         return;
@@ -543,6 +558,7 @@ export default function HomePage() {
     return (
       <main className="qgame min-h-dvh bg-neutral-950 text-neutral-100">
         {topBar}
+        {askRating && <RatingCard onClose={() => setAskRating(false)} />}
         <Home
           decks={decks}
           selected={activeDeck}
@@ -564,6 +580,7 @@ export default function HomePage() {
           settings={settings}
         />
         <footer className="phone-only flex flex-wrap justify-center gap-4 pb-6 text-xs text-neutral-400">{accountLinks}</footer>
+        <div className="flex justify-center pb-6"><FeedbackButton /></div>
       </main>
     );
   }
@@ -585,7 +602,7 @@ export default function HomePage() {
 
         {!GAME && (
           <div className="focus-bar">
-            <button type="button" onClick={() => { setIsStarted(false); setResult(null); }} className="chip">✕ Çıx</button>
+            <button type="button" onClick={handleExit} className="chip">✕ Çıx</button>
             <span className="meter"><i style={{ width: `${progress}%` }} /></span>
             <span className="text-sm text-neutral-500 tabular-nums">
               {currentWord ? currentIndex + 1 : 0} / {filteredWords.length}
