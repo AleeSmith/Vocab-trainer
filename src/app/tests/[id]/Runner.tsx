@@ -3,6 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import Button from "@/components/Button";
+import Confetti from "@/components/magicui/Confetti";
+import ResultRing from "@/components/magicui/ResultRing";
 import { Card, Page } from "@/app/Report";
 import { speak } from "@/lib/practice";
 
@@ -94,6 +96,8 @@ export default function Runner() {
         <p role="status" className="text-sm text-neutral-400">Yüklənir...</p>
       ) : result ? (
         <Card title="Nəticə">
+          {result.total > 0 && <ResultRing percent={Math.round((result.score / result.total) * 100)} />}
+          {result.total > 0 && result.score / result.total >= 0.8 && <Confetti />}
           <p role="status" className="text-3xl font-semibold tabular-nums">{result.score}/{result.total}</p>
           {result.points !== undefined && <p className="tabular-nums">{result.points} xal</p>}
           <p className="text-sm text-neutral-500">Nəticəniz müəllimə göndərildi.</p>

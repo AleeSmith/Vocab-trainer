@@ -3,6 +3,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Button from "@/components/Button";
+import Confetti from "@/components/magicui/Confetti";
+import ResultRing from "@/components/magicui/ResultRing";
 import { Card, Page } from "@/app/Report";
 import { buildOptions } from "@/app/questions";
 import { baseWords, speak } from "@/lib/practice";
@@ -82,7 +84,11 @@ function Session({ progress, onDeck }: { progress: Progress; onDeck: (deck: Deck
       {Object.keys(deck).length === 0 ? (
         <p className="notice">Hələ öyrənilmiş söz yoxdur. <Link href="/" className="font-semibold underline">Ana səhifədə</Link> sözləri öyrənin, sonra burada təkrar edin.</p>
       ) : !word ? (
-        <p role="status" className="notice">{done ? `Bitdi! ${right}/${done} doğru.` : "Bu gün təkrar ediləcək söz yoxdur. Sabah yenidən baxın."}</p>
+        <>
+          {done > 0 && <ResultRing percent={Math.round((right / done) * 100)} />}
+          {done > 0 && right / done >= 0.8 && <Confetti />}
+          <p role="status" className="notice">{done ? `Bitdi! ${right}/${done} doğru.` : "Bu gün təkrar ediləcək söz yoxdur. Sabah yenidən baxın."}</p>
+        </>
       ) : (
         <Card title={`Qalıb: ${queue.length}`}>
           <div className="flex items-center gap-3">

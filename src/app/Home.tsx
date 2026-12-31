@@ -4,6 +4,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { categoryLabel, type DeckInfo } from "@/app/DeckPicker";
+import ShineBorder from "@/components/magicui/ShineBorder";
 
 type Row = { place: number; nickname: string; points: number; is_me: boolean };
 
@@ -72,6 +73,7 @@ export default function Home(props: Props) {
   return (
     <div className="home">
       <section className="hero">
+        <ShineBorder colors={["#93c5fd", "#ffffff", "#c4b5fd"]} />
         <div className="min-w-0">
           <p>{position > 0 ? "Qaldığın yerdən davam et" : "Seçilmiş dəstə"}</p>
           <h1>{title}</h1>
