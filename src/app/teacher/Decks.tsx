@@ -4,6 +4,9 @@
 import React, { useEffect, useState } from "react";
 import { Card } from "@/app/Report";
 import { downloadTemplate, downloadWords, readWords, type Word } from "./files";
+import Picker from "./Picker";
+
+const WAYS = [["base", "📚 Bazadan seç"], ["hand", "✏️ Əllə yaz"], ["file", "📄 Excel"]] as const;
 
 type Deck = { id: string; name: string; words: { id: number; en: string; az: string }[]; groups: string[] };
 export type Group = { id: string; name: string; branch: string; size: number };
@@ -34,6 +37,8 @@ export default function Decks({ groups }: { groups: Group[] }) {
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState<{ id: number; en: string; az: string } | null>(null);
   const [newName, setNewName] = useState<string | null>(null); // null: ad dəyişdirilmir
+  const [way, setWay] = useState<(typeof WAYS)[number][0]>("base"); // söz əlavə etmə üsulu
+  const [creating, setCreating] = useState(false);
 
   const load = async () => {
     const res = await fetch("/api/teacher?decks=1").catch(() => null);
@@ -72,6 +77,12 @@ export default function Decks({ groups }: { groups: Group[] }) {
     for (let i = 0; i < words.length; i += 500) {
       if (!(await change({ action: "addWords", deck: deckId, words: words.slice(i, i + 500) }))) return false;
     }
+    return true;
+  };
+
+  const addPicked = async (words: Word[]) => {
+    if (!deck || !(await send(deck.id, words))) return false;
+    setMessage(`${words.length} söz əlavə edildi.`);
     return true;
   };
 
@@ -133,8 +144,12 @@ export default function Decks({ groups }: { groups: Group[] }) {
                   {d.name} ({d.words.length})
                 </button>
               ))}
+              {!creating && (
+                <button type="button" onClick={() => setCreating(true)} className="btn btn-secondary btn-sm">+ Yeni dəstə</button>
+              )}
             </div>
           )}
+          {(creating || decks.length === 0) && (
           <form className="flex gap-2"
             onSubmit={async (e) => {
               e.preventDefault();
@@ -142,6 +157,7 @@ export default function Decks({ groups }: { groups: Group[] }) {
               if (made) {
                 setName("");
                 setSelected(made.id);
+                setCreating(false);
               }
             }}>
             <input value={name} onChange={(e) => setName(e.target.value)} aria-label="Yeni dəstənin adı"
@@ -149,6 +165,7 @@ export default function Decks({ groups }: { groups: Group[] }) {
               className={`${field} flex-1`} />
             <button type="submit" disabled={busy} className={button}>Dəstə yarat</button>
           </form>
+          )}
 
           {deck && (
             <div className="space-y-3 border-t border-neutral-800 pt-3">
@@ -172,12 +189,28 @@ export default function Decks({ groups }: { groups: Group[] }) {
                 </div>
               </fieldset>
 
+              <div role="group" aria-label="Söz əlavə etmə üsulu" className="flex flex-wrap gap-2">
+                {WAYS.map(([id, title]) => (
+                  <button key={id} type="button" aria-pressed={way === id} onClick={() => { setWay(id); setMessage(""); }}
+                    className={`btn btn-sm ${way === id ? "" : "btn-secondary"}`}>
+                    {title}
+                  </button>
+                ))}
+              </div>
+
+              {way === "base" && <Picker key={deck.id} deckName={deck.name} existing={deck.words} busy={busy} onAdd={addPicked} />}
+
+              {way === "hand" && (
               <form onSubmit={addWords} className="space-y-2">
                 <textarea value={text} onChange={(e) => setText(e.target.value)} aria-label="Yeni sözlər" rows={5}
                   placeholder={"Hər sətirdə bir söz:\napple - alma\ngive up - imtina etmək"}
                   className={`${field} w-full`} />
                 <button type="submit" disabled={busy || !text.trim()} className={button}>Sözləri əlavə et</button>
               </form>
+              )}
+
+              {way === "file" && (
+              <>
               <div className="card space-y-2 text-sm">
                 <p className="font-semibold">Excel faylı belə olmalıdır</p>
                 <table className="w-full border-collapse text-left">
@@ -208,6 +241,8 @@ export default function Decks({ groups }: { groups: Group[] }) {
                 <input type="file" accept=".xlsx,.csv" disabled={busy} onChange={addFile}
                   className={`${field} w-full cursor-pointer`} />
               </label>
+              </>
+              )}
               {!editing && newName === null && message && <p role="status" className="text-sm text-amber-300">{message}</p>}
 
               {deck.words.length > 0 && (
