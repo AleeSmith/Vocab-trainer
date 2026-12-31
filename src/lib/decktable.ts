@@ -4,6 +4,9 @@ import { dueIds, upgrade, type Deck } from "@/lib/spaced";
 
 export const NEW_PER_DAY = 20; // hər qrup üçün gündəlik yeni söz həddi
 export const TEACHER_GROUP = "Müəllim";
+// Cədvəldəki iki kateqoriya
+export const SYSTEM_TITLE = "Hazır dəstələr";
+export const TEACHER_TITLE = "Müəllim dəstələri";
 
 export type Row = { name: string; words: number; fresh: number[]; again: number[]; due: number[] };
 export type Group = Row & { children: Row[] };

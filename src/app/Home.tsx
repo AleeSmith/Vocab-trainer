@@ -4,7 +4,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { categoryLabel, type DeckInfo } from "@/app/DeckPicker";
-import { COLUMNS, deckTable, rowQueue, type Row as TableRow } from "@/lib/decktable";
+import { COLUMNS, deckTable, rowQueue, SYSTEM_TITLE, TEACHER_GROUP, TEACHER_TITLE, type Group, type Row as TableRow } from "@/lib/decktable";
 import { dayString, seed, type Deck } from "@/lib/spaced";
 import ShineBorder from "@/components/magicui/ShineBorder";
 import { DAILY_GOAL } from "@/lib/daily";
@@ -23,6 +23,7 @@ type Props = {
   allValue: string;
   mistakesValue: string;
   mistakeCount: number;
+  teacher: boolean; // müəllim və ya admin hesabı
   title: string;
   position: number;
   total: number;
@@ -139,7 +140,7 @@ function Numbers({ rows, query, label }: { rows: TableRow[]; query: Record<strin
 }
 
 // Söz dəstələri cədvəli (Anki kimi): ada basanda test üçün seçilir
-function HomeDecks({ decks, words, review, learnedIds, selected, allValue, mistakesValue, mistakeCount, onSelect }: Props) {
+function HomeDecks({ decks, words, review, learnedIds, selected, allValue, mistakesValue, mistakeCount, teacher, onSelect }: Props) {
   const today = dayString();
   const groups = deckTable(words, seed(review, learnedIds, today), today);
   const current = decks.find((d) => d.name === selected)?.category ?? groups[0]?.name;
@@ -158,6 +159,25 @@ function HomeDecks({ decks, words, review, learnedIds, selected, allValue, mista
   );
   const tone = (value: string) => `border-b border-neutral-800 ${selected === value ? "bg-neutral-800" : ""}`;
 
+  const own = groups.find((g) => g.name === TEACHER_GROUP);
+  const category = (title: string) => (
+    <tr className="border-b border-neutral-800">
+      <th scope="colgroup" colSpan={5} className="pb-1 pt-4 text-left text-xs font-bold uppercase tracking-wide text-neutral-400">{title}</th>
+    </tr>
+  );
+  const child = (g: Group, c: TableRow) => {
+    const info = decks.find((d) => d.category === g.name && (d.range === c.name || d.name === c.name));
+    if (!info) return null;
+    const childName = c.name.replace(/^★ /, "");
+    return (
+      <tr key={c.name} className={tone(info.name)}>
+        <th scope="row" className="pl-5 text-left font-normal">{pick(info.name, childName)}</th>
+        {directions([info])}
+        <Numbers rows={[c]} query={{ group: g.name, deck: c.name }} label={`${categoryLabel(g.name)} ${childName}`} />
+      </tr>
+    );
+  };
+
   return (
     <div className="card !p-3">
       <table className="w-full text-sm">
@@ -169,7 +189,8 @@ function HomeDecks({ decks, words, review, learnedIds, selected, allValue, mista
           </tr>
         </thead>
         <tbody>
-          {groups.map((g) => {
+          {category(SYSTEM_TITLE)}
+          {groups.filter((g) => g.name !== TEACHER_GROUP).map((g) => {
             const shown = toggled[g.name] ?? g.name === current;
             const label = categoryLabel(g.name);
             const inGroup = decks.filter((d) => d.category === g.name);
@@ -187,21 +208,21 @@ function HomeDecks({ decks, words, review, learnedIds, selected, allValue, mista
                   {directions(inGroup)}
                   <Numbers rows={[g]} query={{ group: g.name }} label={label} />
                 </tr>
-                {shown && g.children.map((c) => {
-                  const info = inGroup.find((d) => d.range === c.name || d.name === c.name);
-                  if (!info) return null;
-                  const childName = c.name.replace(/^★ /, "");
-                  return (
-                    <tr key={c.name} className={tone(info.name)}>
-                      <th scope="row" className="pl-5 text-left font-normal">{pick(info.name, childName)}</th>
-                      {directions([info])}
-                      <Numbers rows={[c]} query={{ group: g.name, deck: c.name }} label={`${label} ${childName}`} />
-                    </tr>
-                  );
-                })}
+                {shown && g.children.map((c) => child(g, c))}
               </React.Fragment>
             );
           })}
+          {category(TEACHER_TITLE)}
+          {own ? own.children.map((c) => child(own, c)) : (
+            <tr className="border-b border-neutral-800">
+              <td colSpan={5} className="py-3 pl-5 text-neutral-500">
+                Hələ müəllim dəstəsi yoxdur.{" "}
+                <Link href={teacher ? "/teacher" : "/me"} className="underline underline-offset-4">
+                  {teacher ? "Müəllim panelində yaradın" : "Qrup kodu ilə qoşulun"}
+                </Link>
+              </td>
+            </tr>
+          )}
           <tr className={tone(mistakesValue)}>
             <th scope="row" className="text-left font-normal">
               {pick(mistakesValue, "Səhv etdiklərim", true)}

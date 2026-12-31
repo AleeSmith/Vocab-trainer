@@ -567,6 +567,7 @@ export default function HomePage() {
           allValue="All"
           mistakesValue={MISTAKES_DECK}
           mistakeCount={mistakeIds.length}
+          teacher={account.isTeacher || account.isAdmin}
           title={
             current
               ? current.category === "Müəllim" ? current.name : `${categoryLabel(current.category)} ${current.range}`

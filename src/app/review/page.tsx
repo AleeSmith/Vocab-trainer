@@ -9,7 +9,7 @@ import { buildOptions, type Word } from "@/app/questions";
 import { speak } from "@/lib/practice";
 import { useDecks } from "@/lib/decks";
 import { categoryLabel } from "@/app/DeckPicker";
-import { COLUMNS, deckTable, NEW_PER_DAY, queueFromQuery, rowQueue, type Group, type Row } from "@/lib/decktable";
+import { COLUMNS, deckTable, NEW_PER_DAY, queueFromQuery, rowQueue, type Group, type Row, SYSTEM_TITLE, TEACHER_GROUP, TEACHER_TITLE } from "@/lib/decktable";
 import { bumpDays } from "@/lib/days";
 import { countDay } from "@/app/quiz/logic";
 import { EMPTY_PROGRESS, readProgress, useProgressSync, writeProgress, type Progress } from "@/app/progress";
@@ -86,6 +86,18 @@ function DeckTable({ groups, onStart }: { groups: Group[]; onStart: (queue: numb
     <button type="button" className={`cursor-pointer text-left underline underline-offset-4 disabled:cursor-default disabled:no-underline ${bold ? "font-semibold" : ""}`}
       disabled={!rowQueue(row).length} onClick={() => onStart(rowQueue(row))}>{label}</button>
   );
+  const own = groups.find((g) => g.name === TEACHER_GROUP);
+  const category = (title: string) => (
+    <tr className="border-b border-neutral-800">
+      <th scope="colgroup" colSpan={4} className="pb-1 pt-4 text-left text-xs font-bold uppercase tracking-wide text-neutral-400">{title}</th>
+    </tr>
+  );
+  const child = (c: Row) => (
+    <tr key={c.name} className="border-b border-neutral-800">
+      <th scope="row" className="py-3 pl-9 text-left font-normal">{name(c, c.name.replace(/^★ /, ""), false)}</th>
+      <Numbers values={values(c)} />
+    </tr>
+  );
   return (
     <>
       <div className="card">
@@ -97,7 +109,8 @@ function DeckTable({ groups, onStart }: { groups: Group[]; onStart: (queue: numb
             </tr>
           </thead>
           <tbody>
-            {groups.map((g) => {
+            {category(SYSTEM_TITLE)}
+            {groups.filter((g) => g.name !== TEACHER_GROUP).map((g) => {
               const shown = open.includes(g.name);
               const label = categoryLabel(g.name);
               return (
@@ -116,15 +129,16 @@ function DeckTable({ groups, onStart }: { groups: Group[]; onStart: (queue: numb
                     </th>
                     <Numbers values={values(g)} />
                   </tr>
-                  {shown && g.children.map((c) => (
-                    <tr key={c.name} className="border-b border-neutral-800">
-                      <th scope="row" className="py-3 pl-9 text-left font-normal">{name(c, c.name, false)}</th>
-                      <Numbers values={values(c)} />
-                    </tr>
-                  ))}
+                  {shown && g.children.map(child)}
                 </React.Fragment>
               );
             })}
+            {own && (
+              <>
+                {category(TEACHER_TITLE)}
+                {own.children.map(child)}
+              </>
+            )}
             <tr>
               <th scope="row" className="py-3 text-left">Cəmi</th>
               <Numbers values={totals} />

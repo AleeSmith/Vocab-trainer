@@ -35,3 +35,13 @@ test("rəqəm yalnız öz sütununun sözlərini açır", async ({ page, api }) 
   await page.getByRole("link", { name: "Sifətlər 1-50: Vaxtı çatıb 2, təkrar et" }).click();
   await expect(page.getByText("Qalıb: 2", { exact: true })).toBeVisible();
 });
+
+test("cədvəldə hazır və müəllim dəstələri ayrı kateqoriyadır", async ({ page, api }) => {
+  signIn(api);
+  await page.route("**/api/words", (route) => route.fulfill({ json: [{ id: 1_000_001, deck: "★ Unit 5", en: "river", az: "çay" }] }));
+  await page.goto("/");
+  await expect(page.getByRole("columnheader", { name: "Hazır dəstələr" })).toBeVisible();
+  await expect(page.getByRole("columnheader", { name: "Müəllim dəstələri" })).toBeVisible();
+  await page.getByRole("button", { name: "Unit 5", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Unit 5", exact: true })).toHaveAttribute("aria-pressed", "true");
+});
