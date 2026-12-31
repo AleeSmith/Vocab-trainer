@@ -497,6 +497,7 @@ export default function HomePage() {
   const accountLinks = account && (
     <>
       <Link href="/me" className="navbtn">📊 Nəticələrim</Link>
+      <Link href="/plans" className="navbtn">💳 Planlar</Link>
       <Link href="/tests" className="navbtn">📝 Testlərim</Link>
       {(account.isTeacher || account.isAdmin) && <Link href="/teacher" className="navbtn">🎓 Müəllim paneli</Link>}
       {account.isAdmin && <Link href="/admin" className="navbtn">⚙️ Admin panel</Link>}

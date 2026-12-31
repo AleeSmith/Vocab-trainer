@@ -150,8 +150,8 @@ html[data-game] {
 .auth-submit:disabled { opacity: 0.6; }
 .auth-message { font-size: 0.875rem; color: #b45309; text-align: center; }
 .auth-links { display: grid; gap: 0.6rem; justify-items: center; font-size: 0.875rem; color: var(--text-2); }
-.auth-links button { text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.auth-links button:hover { color: var(--text); }
+.auth-links button, .auth-links a { text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.auth-links button:hover, .auth-links a:hover { color: var(--text); }
 
 @media (min-width: 900px) {
   .auth { grid-template-columns: 34% 1fr minmax(300px, 380px); gap: 3rem; align-items: center; align-content: stretch; padding: 1.5rem 3.5rem 1.5rem 0; }

@@ -1,6 +1,7 @@
 "use client";
 
 import WordWall from "@/app/WordWall";
+import Link from "next/link";
 import React, { useState } from "react";
 
 export type Account = { name: string; isAdmin: boolean; isTeacher: boolean };
@@ -94,6 +95,7 @@ export default function AuthScreen({ guestId, onSignedIn }: Props) {
           {view !== "login" && <button type="button" onClick={() => go("login")}>Hesabım var, daxil ol</button>}
           {view !== "signup" && <button type="button" onClick={() => go("signup")}>Qeydiyyatdan keç</button>}
           {view === "login" && <button type="button" onClick={() => go("recover")}>Parolu unutdum</button>}
+          <Link href="/plans">Planlar və qiymətlər</Link>
         </div>
       </form>
     </main>
