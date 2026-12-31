@@ -12,10 +12,11 @@ export const PLANS: { role: string; plans: Plan[] }[] = [
     plans: [
       { name: "Pulsuz", price: "0", features: [
         { text: "Gündə 50 söz" }, { text: "Bütün hazır dəstələr" },
-        { text: "Söz axtarışı" }, { text: "Reytinq və canlı oyun" },
+        { text: "Söz axtarışı, flaş kartlar, cüt tap" }, { text: "Reytinq və canlı oyun" },
       ] },
       { name: "Plus", price: "4.99", popular: true, features: [
-        { text: "Limitsiz söz məşqi" }, { text: "Təkrar sistemi (aralıqlı)" },
+        { text: "Pulsuz plandakı hər şey" }, { text: "Limitsiz söz məşqi" },
+        { text: "Öyrən, Təkrar, Dinlə və seç" },
         { text: "Seriya təqvimi və statistika" }, { text: "Səhv sözlər üzrə məşq" },
       ] },
       { name: "Premium", price: "7.99", features: [
