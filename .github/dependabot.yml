@@ -12,3 +12,8 @@ updates:
         update-types:
           - minor
           - patch
+    # Böyük versiya yeniləmələri sayt pozula biləcəyi üçün avtomatik təklif edilmir
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
