@@ -73,7 +73,7 @@ function Learn({ words, all, onAgain }: { words: Word[]; all: Word[]; onAgain: (
         <div className="grid gap-2 sm:grid-cols-2">
           {options.map((o) => (
             <Button key={o} variant="secondary" size="lg" disabled={given !== null}
-              className={given !== null && o === word.az ? "!border-emerald-500 !bg-emerald-50" : given === o ? "!border-rose-500 !bg-rose-50" : ""}
+              className={given !== null && o === word.az ? "!border-2 !border-emerald-600 !bg-emerald-100 !opacity-100" : given === o ? "!border-2 !border-rose-600 !bg-rose-100 !opacity-100" : ""}
               onClick={() => setGiven(o)}>{o}</Button>
           ))}
         </div>

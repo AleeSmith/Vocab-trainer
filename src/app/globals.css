@@ -277,7 +277,7 @@ html[data-theme="dark"]:not([data-game]) {
   --color-neutral-950: #0b1120; --color-neutral-900: #1e293b; --color-neutral-800: #2b3a52; --color-neutral-700: #3b4d6b;
   --color-neutral-600: #64748b; --color-neutral-500: #93a4bb; --color-neutral-400: #b0bfd3; --color-neutral-300: #c3cfdf;
   --color-neutral-200: #dbe4f0; --color-neutral-100: #e8eef7; --color-white: #f8fafc;
-  --color-emerald-50: #0c3b2e; --color-rose-50: #4a1424; --color-blue-50: #172a4d;
+  --color-emerald-50: #0c3b2e; --color-rose-50: #4a1424; --color-emerald-100: #0f4d3a; --color-rose-100: #5c1a2e; --color-blue-50: #172a4d;
   --color-emerald-300: #6ee7b7; --color-emerald-400: #34d399; --color-rose-300: #fda4af; --color-rose-400: #fb7185;
   --color-amber-300: #fcd34d; --color-amber-400: #fbbf24;
   .btn-secondary:hover:not(:disabled) { background: var(--soft); border-color: #60a5fa; color: #93c5fd; }

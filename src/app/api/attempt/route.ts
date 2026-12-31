@@ -68,7 +68,8 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       console.error("Attempt not saved:", response.status, errText);
-      return NextResponse.json({ error: errText }, { status: 500 });
+      // Bazanın xəta mətni yalnız server jurnalında qalır
+      return NextResponse.json({ error: "Cavab yadda saxlanmadı" }, { status: 500 });
     }
 
     return NextResponse.json({ ok: true });

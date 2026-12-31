@@ -41,7 +41,7 @@ function Quiz({ learned }: { learned: number[] }) {
           <div className="grid gap-2 sm:grid-cols-2">
             {options.map((o) => (
               <Button key={o} variant="secondary" size="lg" lang="en" disabled={picked !== null}
-                className={picked !== null && o === word.en ? "!border-emerald-500 !bg-emerald-50" : picked === o ? "!border-rose-500 !bg-rose-50" : ""}
+                className={picked !== null && o === word.en ? "!border-2 !border-emerald-600 !bg-emerald-100 !opacity-100" : picked === o ? "!border-2 !border-rose-600 !bg-rose-100 !opacity-100" : ""}
                 onClick={() => choose(o)}>{o}</Button>
             ))}
           </div>

@@ -192,8 +192,8 @@ export function StudentReport({ report, onClose, statsUrl, studentId }: { report
       ) : (
         <Decks decks={report.decks} />
       )}
-      {statsUrl && <Timeline url={statsUrl} />}
-      <DailyChart daily={report.daily} />
+      {/* 30 günlük qrafiklər varsa, «Son 14 gün» təkrar göstərilmir */}
+      {statsUrl ? <Timeline url={statsUrl} /> : <DailyChart daily={report.daily} />}
       <HardWords words={report.hardest} title="Təkrarlanan səhvlər" />
     </div>
   );
