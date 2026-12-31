@@ -14,6 +14,9 @@ const CATEGORY_LABELS: Record<string, string> = {
   Adjectives: "Sifətlər",
   Verbs: "Fellər",
   "Essential Words": "Əsas sözlər",
+  Nouns: "İsimlər",
+  Adverbs: "Zərflər",
+  Phrases: "İfadələr",
   "Müəllim": "Müəllim sözləri",
 };
 

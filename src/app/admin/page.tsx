@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Card, DailyChart, Page, StudentReport, date, percent, type Report } from "@/app/Report";
 import AdminFeedback from "@/components/feedback/AdminFeedback";
+import AdminWords from "./AdminWords";
 
 type User = {
   id: string;
@@ -105,6 +106,8 @@ export default function AdminPage() {
             </p>
 
             <DailyChart daily={stats.daily} />
+
+            <AdminWords />
 
             <AdminFeedback />
 

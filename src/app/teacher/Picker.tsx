@@ -3,11 +3,10 @@
 
 import React, { useMemo, useState } from "react";
 import { categoryLabel } from "@/app/DeckPicker";
-import { baseWords } from "@/lib/practice";
+import { baseWords, useBankWords } from "@/lib/practice";
 import { searchWords } from "@/lib/wordtools";
 import type { Word } from "./files";
 
-const SECTIONS = Array.from(new Set(baseWords.map((w) => w.deck)));
 // "Adjectives 1-50" -> "Sifətlər 1-50"
 const sectionLabel = (deck: string) => {
   const match = /^(.*) (\d+-\d+)$/.exec(deck);
@@ -23,16 +22,18 @@ type Props = {
 };
 
 export default function Picker({ deckName, existing, busy, onAdd }: Props) {
-  const [section, setSection] = useState(SECTIONS[0]);
+  const bank = useBankWords();
+  const sections = useMemo(() => Array.from(new Set(bank.map((w) => w.deck))), [bank]);
+  const [section, setSection] = useState(baseWords[0].deck);
   const [query, setQuery] = useState("");
   // Seçim bölmə və axtarış dəyişəndə də qalır
   const [picked, setPicked] = useState<Map<string, Word>>(new Map());
 
   const have = useMemo(() => new Set(existing.map((w) => key(w.en))), [existing]);
   const list = useMemo(() => {
-    const found = query.trim() ? searchWords(baseWords, query, 50) : baseWords.filter((w) => w.deck === section);
+    const found = query.trim() ? searchWords(bank, query, 50) : bank.filter((w) => w.deck === section);
     return Array.from(new Map(found.map((w) => [key(w.en), w])).values());
-  }, [query, section]);
+  }, [bank, query, section]);
   const free = list.filter((w) => !have.has(key(w.en)));
   const allPicked = free.length > 0 && free.every((w) => picked.has(key(w.en)));
   const chosen = Array.from(picked.values()).filter((w) => !have.has(key(w.en)));
@@ -52,7 +53,7 @@ export default function Picker({ deckName, existing, busy, onAdd }: Props) {
         placeholder="Söz axtar" aria-label="Bazada söz axtar" />
       {!query.trim() && (
         <select className="input" value={section} onChange={(e) => setSection(e.target.value)} aria-label="Bazanın bölməsi">
-          {SECTIONS.map((s) => <option key={s} value={s}>{sectionLabel(s)}</option>)}
+          {sections.map((s) => <option key={s} value={s}>{sectionLabel(s)}</option>)}
         </select>
       )}
       {list.length === 0 ? (

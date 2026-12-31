@@ -203,7 +203,7 @@ export default function HomePage() {
 
   const deckWords = useMemo(() => {
     // «Bütün sözlər» əsas sözlərdir; müəllim dəstəsi ayrıca seçilir
-    if (activeDeck === "All") return baseWords;
+    if (activeDeck === "All") return allWords.filter((w) => w.id < TEACHER_WORD_ID);
     if (activeDeck === MISTAKES_DECK) {
       return allWords.filter((w) => mistakeQueue.includes(w.id));
     }

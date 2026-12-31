@@ -11,10 +11,12 @@ export async function POST(req: Request) {
     const { player_id, nickname, word_id, selected_option, mode, answer_ms, kind: body_kind } = body;
 
     // Reytinq saxtalaşdırılmasın deyə söz və cavabın doğruluğu serverdə müəyyən edilir
-    // Müəllim sözü yalnız onu görə bilən istifadəçi üçün tapılır
+    // Müəllim sözü yalnız onu görə bilən istifadəçi üçün tapılır; faylda olmayan digər söz admin əlavəsidir
     const id = Number(word_id);
     const custom: Word[] =
-      id >= TEACHER_WORD_ID && config() ? (((await rpc("vocab_my_words")).data as Word[] | null) ?? []) : [];
+      Number.isInteger(id) && id > 0 && !words.has(id) && config()
+        ? (((await rpc(id >= TEACHER_WORD_ID ? "vocab_my_words" : "vocab_added_words")).data as Word[] | null) ?? [])
+        : [];
     const word = words.get(id) ?? custom.find((w) => w.id === id);
     if (!player_id || !nickname || !word) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });

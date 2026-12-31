@@ -2,10 +2,25 @@
 
 import { useEffect, useState } from "react";
 import wordsData from "@/app/data/words.json";
-import type { Word } from "@/app/questions";
+import { TEACHER_WORD_ID, type Word } from "@/app/questions";
 
 export const LEARNED_KEY = "vocab_learned_ids"; // page.tsx ilə eyni açar
 export const baseWords = wordsData as Word[];
+
+// Baza sözləri + adminin sonradan əlavə etdikləri (müəllim dəstələri olmadan)
+export function useBankWords() {
+  const [bank, setBank] = useState(baseWords);
+  useEffect(() => {
+    fetch("/api/words")
+      .then((res) => res.json())
+      .then((words: Word[]) => {
+        const added = Array.isArray(words) ? words.filter((w) => w.id < TEACHER_WORD_ID) : [];
+        if (added.length) setBank([...baseWords, ...added]);
+      })
+      .catch(() => {});
+  }, []);
+  return bank;
+}
 
 // Cihazda öyrənilmiş sözlərin ID-ləri (yüklənənə qədər null)
 export function useLearnedIds() {

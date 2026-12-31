@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import wordsData from "@/app/data/words.json";
+import { useBankWords } from "@/lib/practice";
 import Button from "@/components/Button";
 import { Card, dateTime } from "@/app/Report";
 import type { Group } from "./Decks";
@@ -24,7 +24,6 @@ const KINDS = [
   ["tf", "Doğru / yanlış"],
   ["listen", "Dinləmə"],
 ];
-const bank = wordsData as { deck: string; en: string; az: string }[];
 
 function Podium({ students }: { students: Results["students"] }) {
   const top = students
@@ -46,6 +45,7 @@ function Podium({ students }: { students: Results["students"] }) {
 }
 
 export default function Tests({ groups, students }: { groups: Group[]; students: Student[] }) {
+  const bank = useBankWords();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [unavailable, setUnavailable] = useState(false);
   const [teacherDecks, setTeacherDecks] = useState<Deck[]>([]);
@@ -79,7 +79,7 @@ export default function Tests({ groups, students }: { groups: Group[]; students:
     for (const d of teacherDecks) map.set(`★ ${d.name}`, d.words);
     for (const w of bank) map.set(w.deck, [...(map.get(w.deck) ?? []), w]);
     return map;
-  }, [teacherDecks]);
+  }, [bank, teacherDecks]);
   const deckWords = (source ? sources.get(source) : null) ?? [];
   const chosen = deckWords.filter((w) => picked[w.en] !== false).slice(0, MAX_WORDS);
   const toggle = (list: string[], set: (v: string[]) => void, id: string) =>

@@ -187,7 +187,7 @@ export function StudentReport({ report, onClose, statsUrl, studentId }: { report
       {studentId ? (
         <>
           <DeckCompletion studentId={studentId} />
-          {teacherDecks.length > 0 && <Decks decks={teacherDecks} title="Müəllim dəstələri" />}
+          {teacherDecks.length > 0 && <Decks decks={teacherDecks} title="Müəllim və yeni dəstələr" />}
         </>
       ) : (
         <Decks decks={report.decks} />
