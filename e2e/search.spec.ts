@@ -9,12 +9,3 @@ test("söz axtarışı tərcüməni göstərir", async ({ page, api }) => {
   await page.getByRole("searchbox", { name: "Söz axtar" }).fill("be");
   expect(await overflow(page)).toBeLessThanOrEqual(0);
 });
-
-test("günün sözü cümlədə yoxlanır", async ({ page, api }) => {
-  signIn(api);
-  await page.goto("/");
-  const card = page.getByRole("region", { name: "Günün sözü" });
-  await card.getByRole("button", { name: "Cümlədə yoxla" }).click();
-  await card.locator(".grid button").first().click();
-  await expect(card.getByRole("status")).toBeVisible();
-});

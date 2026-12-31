@@ -12,7 +12,7 @@ export const PLANS: { role: string; plans: Plan[] }[] = [
     plans: [
       { name: "Pulsuz", price: "0", features: [
         { text: "Gündə 50 söz" }, { text: "Bütün hazır dəstələr" },
-        { text: "Söz axtarışı və günün sözü" }, { text: "Reytinq və canlı oyun" },
+        { text: "Söz axtarışı" }, { text: "Reytinq və canlı oyun" },
       ] },
       { name: "Plus", price: "4.99", popular: true, features: [
         { text: "Limitsiz söz məşqi" }, { text: "Təkrar sistemi (aralıqlı)" },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { monthCells, searchWords, shiftMonth, streaks, wordOfDay } from "./wordtools";
+import { monthCells, searchWords, shiftMonth, streaks } from "./wordtools";
 
 const words = [
   { en: "bear", az: "dözmək, ayı" },
@@ -25,13 +25,6 @@ describe("söz axtarışı", () => {
   });
   it("boş sorğuda heç nə qaytarmır", () => {
     expect(searchWords(words, "  ")).toEqual([]);
-  });
-});
-
-describe("günün sözü", () => {
-  it("eyni gündə eyni, siyahının daxilindədir", () => {
-    expect(wordOfDay(words, "2026-12-31")).toBe(wordOfDay(words, "2026-12-31"));
-    expect(words).toContain(wordOfDay(words, "2027-01-01"));
   });
 });
 

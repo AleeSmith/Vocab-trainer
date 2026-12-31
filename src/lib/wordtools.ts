@@ -1,4 +1,4 @@
-// Söz axtarışı, günün sözü və seriya təqvimi üçün təmiz funksiyalar
+// Söz axtarışı və seriya təqvimi üçün təmiz funksiyalar
 type Pair = { en: string; az: string };
 
 // «ə, ı, ö...» hərflərini yaza bilməyən klaviaturadan da tapılsın
@@ -22,13 +22,6 @@ export function searchWords<T extends Pair>(words: T[], query: string, limit = 3
     .sort((a, b) => a.r - b.r || a.w.en.localeCompare(b.w.en, "en"))
     .slice(0, limit)
     .map((x) => x.w);
-}
-
-// Eyni gündə hamıya eyni söz düşür
-export function wordOfDay<T>(words: T[], day: string): T {
-  let hash = 0;
-  for (const c of day) hash = (hash * 31 + c.charCodeAt(0)) >>> 0;
-  return words[hash % words.length];
 }
 
 export type DayCount = { day: string; answers: number };
