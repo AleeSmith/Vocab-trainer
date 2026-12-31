@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Page } from "@/app/Report";
 import FeedbackButton from "@/components/feedback/FeedbackButton";
+import TeacherRequest from "@/components/TeacherRequest";
 import { PLANS, yearly } from "./plans";
 
 export default function PlansPage() {
@@ -56,7 +57,9 @@ export default function PlansPage() {
               ))}
             </ul>
             {plan.price === null ? (
-              <FeedbackButton contact />
+              <FeedbackButton form="contact" />
+            ) : plan.price === "0" && PLANS[tab].role === "Müəllim" ? (
+              <TeacherRequest />
             ) : plan.price === "0" ? (
               <Link href="/" className="btn btn-secondary">Pulsuz başla</Link>
             ) : (

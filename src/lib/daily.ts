@@ -2,7 +2,8 @@
 export const DAILY_GOAL = 50;
 export const DAILY_KEY = "vocab_daily";
 
-export type Daily = { day: string; total: number; right: number; wrong: number[] };
+// total: bu gün bütün məşqlərdəki cavab; seen: bu dövrədə testdə verilən cavab
+export type Daily = { day: string; total: number; right: number; wrong: number[]; seen?: number };
 
 export const emptyDay = (day: string): Daily => ({ day, total: 0, right: 0, wrong: [] });
 
@@ -26,6 +27,7 @@ export function addAnswer(daily: Daily, day: string, wordId: number, correct: bo
   return {
     day,
     total: base.total + 1,
+    seen: (fresh ? 0 : base.seen ?? base.total % DAILY_GOAL) + 1,
     right: right + (correct ? 1 : 0),
     wrong: correct || wrong.includes(wordId) ? wrong : [...wrong, wordId],
   };

@@ -8,6 +8,8 @@ import ResultRing from "@/components/magicui/ResultRing";
 import { Card, Page } from "@/app/Report";
 import { buildOptions } from "@/app/questions";
 import { baseWords, speak } from "@/lib/practice";
+import { bumpDays } from "@/lib/days";
+import { countDay } from "@/app/quiz/logic";
 import { EMPTY_PROGRESS, readProgress, useProgressSync, writeProgress, type Progress } from "@/app/progress";
 import { dayString, dueIds, memoryCounts, Rating, schedule, seed, type Card as ReviewCard, type Deck, type Grade } from "@/lib/spaced";
 
@@ -27,10 +29,17 @@ export default function ReviewPage() {
   const { ready } = useProgressSync({ signedIn: progress !== null, paused: false, progress: progress ?? EMPTY_PROGRESS, apply });
 
   if (!progress || !ready) return <Page title="Təkrar"><p role="status" className="text-sm text-neutral-400">Yüklənir...</p></Page>;
-  return <Session progress={progress} onDeck={(deck) => apply({ ...progress, review: deck })} />;
+  // answered: bu çağırış yeni cavabdır (gündəlik saya düşür)
+  const save = (deck: Deck, answered = false) =>
+    apply({
+      ...progress,
+      review: deck,
+      ...(answered && { days: bumpDays(progress.days, dayString()), streak: countDay(progress.streak) }),
+    });
+  return <Session progress={progress} onDeck={save} />;
 }
 
-function Session({ progress, onDeck }: { progress: Progress; onDeck: (deck: Deck) => void }) {
+function Session({ progress, onDeck }: { progress: Progress; onDeck: (deck: Deck, answered?: boolean) => void }) {
   const today = dayString();
   const deck = seed(progress.review, progress.learned, today);
   const [queue, setQueue] = useState<number[]>(() => dueIds(deck, today).slice(0, 20));
@@ -51,9 +60,9 @@ function Session({ progress, onDeck }: { progress: Progress; onDeck: (deck: Deck
     if (!failed.includes(word.id)) {
       // Cavab dərhal yazılır: düzgündürsə «Yaxşı» kimi
       setBefore(deck[word.id]);
-      onDeck({ ...deck, [word.id]: schedule(deck[word.id], ok ? Rating.Good : Rating.Again, today).card });
+      onDeck({ ...deck, [word.id]: schedule(deck[word.id], ok ? Rating.Good : Rating.Again, today).card }, true);
       if (!ok) setFailed((f) => [...f, word.id]);
-    }
+    } else onDeck(deck, true);
     setDone((n) => n + 1);
     if (ok) setRight((n) => n + 1);
   };

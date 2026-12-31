@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import Button from "@/components/Button";
 import { Card, Page } from "@/app/Report";
 import { buildOptions } from "@/app/questions";
+import { recordAnswer } from "@/lib/days";
 import { baseWords, practicePool, speak, useLearnedIds } from "@/lib/practice";
 
 const ROUND = 10;
@@ -27,6 +28,7 @@ function Quiz({ learned }: { learned: number[] }) {
   const choose = (o: string) => {
     if (picked !== null) return;
     setPicked(o);
+    recordAnswer();
     if (o === word.en) setScore((s) => s + 1);
   };
   const next = () => { setPicked(null); setStep((s) => s + 1); };

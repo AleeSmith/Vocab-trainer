@@ -6,12 +6,28 @@ import Button from "@/components/Button";
 import { HINTS, KINDS, MAX_TEXT, MIN_TEXT, textLength, type Kind } from "@/lib/feedback";
 import { sendFeedback } from "./send";
 
-// contact: Planlar səhifəsində kurs mərkəzlərinin əlaqə forması (eyni rəy sistemi ilə göndərilir)
-export default function FeedbackButton({ contact = false }: { contact?: boolean }) {
-  const title = contact ? "Əlaqə saxla" : "Rəy bildir";
+// Eyni rəy sistemi ilə göndərilən xüsusi formalar (admin paneldə «Rəylər»ə düşür)
+const FORMS = {
+  contact: {
+    title: "Əlaqə saxla",
+    hint: "Kurs mərkəzinizin adı, tələbə sayı və əlaqə nömrəniz",
+    thanks: "Təşəkkür edirik! Sizinlə əlaqə saxlayacağıq.",
+    prefix: "Kurs mərkəzi: ",
+  },
+  teacher: {
+    title: "Müəllim olmaq istəyirəm",
+    hint: "Harada dərs deyirsiniz və neçə tələbəniz var?",
+    thanks: "Müraciətiniz göndərildi. Admin təsdiqləyəndən sonra müəllim paneli görünəcək.",
+    prefix: "Müəllim müraciəti: ",
+  },
+};
+
+export default function FeedbackButton({ form }: { form?: keyof typeof FORMS }) {
+  const special = form ? FORMS[form] : null;
+  const title = special?.title ?? "Rəy bildir";
   const dialog = useRef<HTMLDialogElement>(null);
   const id = useId();
-  const [kind, setKind] = useState<Kind>(contact ? "other" : "problem");
+  const [kind, setKind] = useState<Kind>(special ? "other" : "problem");
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
@@ -28,7 +44,7 @@ export default function FeedbackButton({ contact = false }: { contact?: boolean 
     if (busy || textLength(text) < MIN_TEXT) return;
     setBusy(true);
     setError("");
-    const result = await sendFeedback(kind, text);
+    const result = await sendFeedback(kind, (special?.prefix ?? "") + text);
     setBusy(false);
     // Xəta olsa, yazılan mətn qalır və yenidən göndərmək olur
     if (result.error) return setError(result.error);
@@ -38,8 +54,8 @@ export default function FeedbackButton({ contact = false }: { contact?: boolean 
 
   return (
     <>
-      <Button variant="secondary" size={contact ? "md" : "sm"} aria-haspopup="dialog" onClick={open}>
-        {contact ? title : "💬 Rəy bildir"}
+      <Button variant="secondary" size={special ? "md" : "sm"} aria-haspopup="dialog" onClick={open}>
+        {special ? title : "💬 Rəy bildir"}
       </Button>
       <dialog
         ref={dialog}
@@ -56,12 +72,12 @@ export default function FeedbackButton({ contact = false }: { contact?: boolean 
           </div>
           {sent ? (
             <div className="space-y-3">
-              <p role="status" className="notice">{contact ? "Təşəkkür edirik! Sizinlə əlaqə saxlayacağıq." : "Təşəkkür edirik! Rəyiniz bizə çatdı."}</p>
+              <p role="status" className="notice">{special?.thanks ?? "Təşəkkür edirik! Rəyiniz bizə çatdı."}</p>
               <Button variant="secondary" autoFocus onClick={() => dialog.current?.close()}>Bağla</Button>
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-3">
-              {!contact && <fieldset className="flex flex-wrap gap-4 text-sm">
+              {!special && <fieldset className="flex flex-wrap gap-4 text-sm">
                 <legend className="mb-1 text-neutral-500">Növ</legend>
                 {KINDS.map(([value, label]) => (
                   <label key={value} className="flex cursor-pointer items-center gap-1.5">
@@ -71,26 +87,26 @@ export default function FeedbackButton({ contact = false }: { contact?: boolean 
                 ))}
               </fieldset>}
               <div className="space-y-1">
-                <label htmlFor={`${id}-text`} className="block text-sm">{contact ? "Kurs mərkəzinizin adı, tələbə sayı və əlaqə nömrəniz" : HINTS[kind]}</label>
+                <label htmlFor={`${id}-text`} className="block text-sm">{special?.hint ?? HINTS[kind]}</label>
                 <textarea
                   id={`${id}-text`}
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   rows={5}
-                  maxLength={MAX_TEXT}
+                  maxLength={MAX_TEXT - (special?.prefix.length ?? 0)}
                   required
                   aria-describedby={`${id}-count ${id}-note`}
                   className="input py-2"
                 />
                 <p id={`${id}-count`} className="text-right text-xs text-neutral-500">
                   {textLength(text) < MIN_TEXT && `Ən azı ${MIN_TEXT} simvol · `}
-                  {MAX_TEXT - text.length} simvol qalıb
+                  {MAX_TEXT - (special?.prefix.length ?? 0) - text.length} simvol qalıb
                 </p>
               </div>
               {error && <p role="alert" className="text-sm text-amber-300">{error}</p>}
               <Button type="submit" loading={busy} disabled={textLength(text) < MIN_TEXT}>Göndər</Button>
               <p id={`${id}-note`} className="text-xs text-neutral-500">
-                {contact
+                {special
                   ? "Mesajı yalnız sayt administratoru görür. Parol yazmayın."
                   : "Mesajla birlikdə səhifənin ünvanı və cihazın növü göndərilir. Parol və şəxsi məlumat yazmayın."}
               </p>

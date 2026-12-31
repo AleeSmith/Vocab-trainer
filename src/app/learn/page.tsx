@@ -6,6 +6,7 @@ import Button from "@/components/Button";
 import { Page } from "@/app/Report";
 import { DeckSelect, shuffled, useDecks } from "@/lib/decks";
 import { answerItem, type Item } from "@/lib/learn";
+import { recordAnswer } from "@/lib/days";
 import { buildOptions, isCorrect, type Word } from "@/app/questions";
 
 export default function LearnPage() {
@@ -44,6 +45,10 @@ function Learn({ words, all, onAgain }: { words: Word[]; all: Word[]; onAgain: (
   }
   const written = item.stage === 2;
   const right = given !== null && isCorrect(written ? "write" : "en2az", word, given, all);
+  const give = (value: string) => {
+    setGiven(value);
+    recordAnswer();
+  };
   const next = () => {
     setQueue((q) => answerItem(q, right));
     setGiven(null);
@@ -62,7 +67,7 @@ function Learn({ words, all, onAgain }: { words: Word[]; all: Word[]; onAgain: (
           className="flex gap-2"
           onSubmit={(e) => {
             e.preventDefault();
-            if (given === null && typed.trim()) setGiven(typed);
+            if (given === null && typed.trim()) give(typed);
           }}
         >
           <input className="input" lang="en" autoFocus autoComplete="off" autoCapitalize="off" spellCheck={false}
@@ -74,7 +79,7 @@ function Learn({ words, all, onAgain }: { words: Word[]; all: Word[]; onAgain: (
           {options.map((o) => (
             <Button key={o} variant="secondary" size="lg" disabled={given !== null}
               className={given !== null && o === word.az ? "!border-2 !border-emerald-600 !bg-emerald-100 !opacity-100" : given === o ? "!border-2 !border-rose-600 !bg-rose-100 !opacity-100" : ""}
-              onClick={() => setGiven(o)}>{o}</Button>
+              onClick={() => give(o)}>{o}</Button>
           ))}
         </div>
       )}

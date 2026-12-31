@@ -3,6 +3,8 @@
 // «Mənim günlərim»: hansı gün hədəfə çatılıb. Məlumat bazadan gəlir, bütün cihazlarda eynidir
 import React, { useEffect, useState } from "react";
 import { DAILY_GOAL } from "@/lib/daily";
+import { mergeDays, readDays } from "@/lib/days";
+import { USER_KEY } from "@/app/progress";
 import { monthCells, shiftMonth, streaks, type DayCount } from "@/lib/wordtools";
 
 const DAYS = 180; // bazanın verdiyi ən uzun müddət
@@ -14,10 +16,14 @@ export default function StreakCalendar() {
   const [shown, setShown] = useState<string | null>(null); // «2026-12»
 
   useEffect(() => {
-    fetch(`/api/stats?days=${DAYS}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => Array.isArray(data) && data.length && setDays(data))
-      .catch(() => {});
+    const get = (url: string) => fetch(url).then((res) => (res.ok ? res.json() : null)).catch(() => null);
+    // Test cavabları bazadakı tarixçədən, qalan məşqlər irəliləyişdəki gün saylarından gəlir
+    Promise.all([get(`/api/stats?days=${DAYS}`), get("/api/progress")]).then(([stats, progress]) => {
+      if (!Array.isArray(stats) || !stats.length) return;
+      const mine = progress?.userId && localStorage.getItem(USER_KEY) === progress.userId ? readDays() : {};
+      const extra = mergeDays(progress?.data?.days, mine);
+      setDays((stats as DayCount[]).map((d) => ({ day: d.day, answers: Math.max(d.answers, extra[d.day] ?? 0) })));
+    });
   }, []);
   if (!days) return null;
 
@@ -65,7 +71,7 @@ export default function StreakCalendar() {
       <p className="flex flex-wrap justify-center gap-3 text-xs text-neutral-500">
         <span><i className="mr-1 inline-block size-3 rounded bg-[#2563eb]" />Hədəf tamam ({DAILY_GOAL}+)</span>
         <span><i className="mr-1 inline-block size-3 rounded bg-[#93c5fd]" />Qismən</span>
-        <span>Test cavabları sayılır</span>
+        <span>Test, Təkrar, Öyrən və Dinlə sayılır</span>
       </p>
     </section>
   );

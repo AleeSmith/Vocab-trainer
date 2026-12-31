@@ -13,6 +13,7 @@ import { canAsk } from "@/lib/feedback";
 import RoundSummary from "@/app/RoundSummary";
 import BottomNav from "@/components/BottomNav";
 import ThemeToggle from "@/components/ThemeToggle";
+import { bumpDays, DAYS_KEY, readDays, type Days } from "@/lib/days";
 import { addAnswer, DAILY_GOAL, DAILY_KEY, emptyDay, readDaily, roundCount, roundDone, type Daily } from "@/lib/daily";
 import Link from "next/link";
 import Arena from "@/app/Arena";
@@ -78,6 +79,7 @@ export default function HomePage() {
   const [sessionScore, setSessionScore] = useState<number>(0);
   const [answered, setAnswered] = useState<number>(0); // bu məşqdə cavablanan sual sayı
   const [askRating, setAskRating] = useState<boolean>(false); // «Məşq necə keçdi?» kartı
+  const [days, setDays] = useState<Days>({});
   const [daily, setDaily] = useState<Daily>(() => emptyDay(""));
   const [summary, setSummary] = useState<boolean>(false); // 50-lik dövrə bitdi
 
@@ -109,6 +111,7 @@ export default function HomePage() {
     setSelectedDeck(localStorage.getItem(DECK_KEY) || "All");
     try {
       setDaily(readDaily(localStorage.getItem(DAILY_KEY), dayString()));
+      setDays(readDays());
       setReviewDeck(parseDeck(localStorage.getItem(LEITNER_KEY)));
       setPositions(JSON.parse(localStorage.getItem(POSITIONS_KEY) || "{}") ?? {});
       const savedStreak = JSON.parse(localStorage.getItem(STREAK_KEY) || "null");
@@ -257,6 +260,8 @@ export default function HomePage() {
     setPositions(next.positions);
     setStreak(next.streak);
     setReviewDeck(next.review);
+    setDays(next.days);
+    localStorage.setItem(DAYS_KEY, JSON.stringify(next.days));
     localStorage.setItem(LEITNER_KEY, JSON.stringify(next.review));
     localStorage.setItem(LEARNED_KEY, JSON.stringify(next.learned));
     localStorage.setItem(LEARNED_DIR_KEY, JSON.stringify(next.by));
@@ -267,7 +272,7 @@ export default function HomePage() {
   const { leave: leaveProgress } = useProgressSync({
     signedIn: account !== null,
     paused: isStarted,
-    progress: { learned: learnedIds, by: learnedBy, mistakes: mistakeStreaks, positions, streak, review: reviewDeck },
+    progress: { learned: learnedIds, by: learnedBy, mistakes: mistakeStreaks, positions, streak, review: reviewDeck, days },
     apply: applyProgress,
   });
 
@@ -297,6 +302,10 @@ export default function HomePage() {
     setSelectedDeck("All");
     setIsStarted(false);
   };
+
+  // Ön-render zamanı tarix oxunmur. Başqa məşqlərdə və cihazlarda verilən cavablar da sayılır
+  const todayKey = daily.day || Object.keys(days).length ? dayString() : "";
+  const todayTotal = Math.max(daily.day === todayKey ? daily.total : 0, days[todayKey] ?? 0);
 
   const countToday = () => {
     const next = countDay(streak);
@@ -429,10 +438,15 @@ export default function HomePage() {
     const { streaks, note } = updateMistakes(mistakeStreaks, currentWord.id, correct);
     saveMistakeStreaks(streaks);
     countToday();
-    const today = addAnswer(daily, dayString(), currentWord.id, correct);
+    const date = dayString();
+    const before = daily.day === date ? daily : emptyDay(date);
+    const today = addAnswer({ ...before, total: todayTotal }, date, currentWord.id, correct);
     setDaily(today);
+    const nextDays = bumpDays(days, date);
+    setDays(nextDays);
     try {
       localStorage.setItem(DAILY_KEY, JSON.stringify(today));
+      localStorage.setItem(DAYS_KEY, JSON.stringify(nextDays));
     } catch {
       // Storage kvotası xətasını ötür
     }
@@ -513,8 +527,6 @@ export default function HomePage() {
   );
 
   const learnedCount = learnedIds.filter((id) => id < TEACHER_WORD_ID).length;
-  const todayTotal = daily.day && daily.day === dayString() ? daily.total : 0; // ön-render zamanı tarix oxunmur
-
   if (!isAuthReady) {
     return <main className="quest min-h-dvh" />;
   }

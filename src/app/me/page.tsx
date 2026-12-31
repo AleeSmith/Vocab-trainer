@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Card, Page, StudentReport, type Report } from "@/app/Report";
 import StreakCalendar from "@/components/StreakCalendar";
+import FeedbackButton from "@/components/feedback/FeedbackButton";
 
 type Data = {
   info: { role: "student" | "teacher"; isAdmin: boolean; teacher: string | null };
@@ -102,6 +103,10 @@ export default function MyResultsPage() {
                 </>
               )}
               {message && <p role="status" className="text-sm text-amber-300">{message}</p>}
+              <div className="border-t border-neutral-800 pt-3">
+                <p className="mb-2 text-sm text-neutral-400">Siz özünüz müəllimsiniz?</p>
+                <FeedbackButton form="teacher" />
+              </div>
             </Card>
           )}
         </>

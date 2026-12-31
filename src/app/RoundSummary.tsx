@@ -11,14 +11,16 @@ import { DAILY_GOAL, type Daily } from "@/lib/daily";
 type Word = { id: number; en: string; az: string };
 
 export default function RoundSummary({ daily, words, onMore, onHome }: { daily: Daily; words: Word[]; onMore: () => void; onHome: () => void }) {
-  const percent = Math.round((daily.right / DAILY_GOAL) * 100);
+  // Hədəfin bir hissəsi başqa məşqdə tamamlana bilər, ona görə faiz testdəki cavablardan hesablanır
+  const seen = daily.seen ?? DAILY_GOAL;
+  const percent = Math.round((daily.right / seen) * 100);
   const wrong = words.filter((w) => daily.wrong.includes(w.id));
   return (
     <section aria-label="Dövrənin nəticəsi" className="card space-y-3 text-center">
       <h2 className="text-lg font-semibold">{DAILY_GOAL} söz tamamlandı 🎉</h2>
       <ResultRing percent={percent} />
       {percent >= 80 && <Confetti />}
-      <p className="tabular-nums">{daily.right} doğru · {DAILY_GOAL - daily.right} səhv</p>
+      <p className="tabular-nums">{daily.right} doğru · {seen - daily.right} səhv</p>
       <p className="text-sm text-neutral-500">Bu gün cəmi {daily.total} söz.</p>
       {wrong.length > 0 && (
         <ul className="space-y-1 text-left text-sm">

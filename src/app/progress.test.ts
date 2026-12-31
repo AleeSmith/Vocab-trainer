@@ -34,4 +34,10 @@ describe("progress.resolve", () => {
   it("empty everything gives empty progress", () => {
     expect(resolve(EMPTY_PROGRESS, null, null, server(null))).toEqual(EMPTY_PROGRESS);
   });
+  it("day counts are merged by maximum and do not count as unsaved changes", () => {
+    const saved = JSON.stringify({ learned: [], by: { enaz: [], azen: [] }, mistakes: {}, positions: { a: 1 }, streak: { day: "", count: 0 } });
+    const r = resolve(local({ positions: { a: 1 }, days: { d1: 4 } }), "u1", saved, server({ positions: { a: 9 }, days: { d1: 2, d2: 7 } }));
+    expect(r.days).toEqual({ d1: 4, d2: 7 });
+    expect(r.positions).toEqual({ a: 9 });
+  });
 });

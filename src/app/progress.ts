@@ -1,6 +1,7 @@
 // İrəliləyişin hesabla sinxronlaşdırılması. Brauzerdəki nüsxə localStorage-də qalır
 import { useEffect, useRef, useState } from "react";
 import { LEITNER_KEY, parseDeck, type Deck } from "@/lib/spaced";
+import { DAYS_KEY, mergeDays, type Days } from "@/lib/days";
 
 export type Progress = {
   learned: number[];
@@ -9,6 +10,7 @@ export type Progress = {
   positions: Record<string, number>;
   streak: { day: string; count: number };
   review: Deck; // «Təkrar» bölməsinin kartları
+  days: Days; // gün üzrə cavab sayı
 };
 
 export const EMPTY_PROGRESS: Progress = {
@@ -18,9 +20,10 @@ export const EMPTY_PROGRESS: Progress = {
   positions: {},
   streak: { day: "", count: 0 },
   review: {},
+  days: {},
 };
 
-const USER_KEY = "vocab_progress_user"; // bu brauzerdəki nüsxə kimindir
+export const USER_KEY = "vocab_progress_user"; // bu brauzerdəki nüsxə kimindir
 const SAVED_KEY = "vocab_progress_saved"; // bazaya sonuncu yazılan nüsxə
 
 type Server = {
@@ -36,6 +39,7 @@ const KEYS = {
   mistakes: "vocab_mistake_streaks",
   positions: "vocab_positions",
   streak: "vocab_streak",
+  days: DAYS_KEY,
 };
 
 export function readProgress(): Progress {
@@ -52,6 +56,7 @@ export function readProgress(): Progress {
     mistakes: get(KEYS.mistakes, EMPTY_PROGRESS.mistakes),
     positions: get(KEYS.positions, EMPTY_PROGRESS.positions),
     streak: get(KEYS.streak, EMPTY_PROGRESS.streak),
+    days: get(KEYS.days, EMPTY_PROGRESS.days),
     review: parseDeck(localStorage.getItem(LEITNER_KEY)),
   };
 }
@@ -71,7 +76,11 @@ const encode = (p: Progress) =>
     streak: p.streak,
     // Boş olanda yazılmır ki, əvvəlki nüsxələrlə müqayisə pozulmasın
     review: Object.keys(p.review).length ? p.review : undefined,
+    days: Object.keys(p.days).length ? p.days : undefined, // həmişə sonda
   });
+
+// Gün sayları ayrıca birləşdirilir, «yazılmamış dəyişiklik» sayılmır
+const withoutDays = (saved: string) => JSON.stringify({ ...JSON.parse(saved), days: undefined });
 
 // owner: brauzerdəki nüsxənin sahibi (null = qonaq və ya köhnə versiya)
 export function resolve(local: Progress, owner: string | null, saved: string | null, server: Server): Progress {
@@ -81,7 +90,7 @@ export function resolve(local: Progress, owner: string | null, saved: string | n
   // Yazılmamış dəyişiklik varsa brauzer üstündür, sahibsiz nüsxə bazaya əlavə olunur, qalan halda baza
   // «review»-suz yazılmış köhnə nüsxə onsuz müqayisə olunur
   const compared = saved?.includes('"review":') ? local : { ...local, review: {} };
-  const unsaved = owner === server.userId && saved !== null && encode(compared) !== saved;
+  const unsaved = owner === server.userId && saved !== null && encode({ ...compared, days: {} }) !== withoutDays(saved);
   const keep = unsaved || owner === null ? mine : EMPTY_PROGRESS;
   // Üst-üstə düşən açarlarda: yazılmamış dəyişiklik varsa brauzer, yoxdursa baza
   const pick = <T extends object>(browser: T, base: T): T => (unsaved ? { ...base, ...browser } : { ...browser, ...base });
@@ -96,6 +105,7 @@ export function resolve(local: Progress, owner: string | null, saved: string | n
     streak: keep.streak.day > remote.streak.day ? keep.streak : remote.streak,
     // Kartlar silinmir, ona görə bu hesabın brauzerdəki kartları həmişə saxlanılır
     review: pick(mine.review, parseDeck(JSON.stringify(remote.review))),
+    days: mergeDays(remote.days, mine.days),
   };
 }
 
