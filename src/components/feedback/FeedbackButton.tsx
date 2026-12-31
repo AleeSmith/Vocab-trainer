@@ -6,10 +6,12 @@ import Button from "@/components/Button";
 import { HINTS, KINDS, MAX_TEXT, MIN_TEXT, textLength, type Kind } from "@/lib/feedback";
 import { sendFeedback } from "./send";
 
-export default function FeedbackButton() {
+// contact: Planlar səhifəsində kurs mərkəzlərinin əlaqə forması (eyni rəy sistemi ilə göndərilir)
+export default function FeedbackButton({ contact = false }: { contact?: boolean }) {
+  const title = contact ? "Əlaqə saxla" : "Rəy bildir";
   const dialog = useRef<HTMLDialogElement>(null);
   const id = useId();
-  const [kind, setKind] = useState<Kind>("problem");
+  const [kind, setKind] = useState<Kind>(contact ? "other" : "problem");
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
@@ -36,7 +38,9 @@ export default function FeedbackButton() {
 
   return (
     <>
-      <Button variant="secondary" size="sm" aria-haspopup="dialog" onClick={open}>💬 Rəy bildir</Button>
+      <Button variant="secondary" size={contact ? "md" : "sm"} aria-haspopup="dialog" onClick={open}>
+        {contact ? title : "💬 Rəy bildir"}
+      </Button>
       <dialog
         ref={dialog}
         aria-labelledby={`${id}-title`}
@@ -47,17 +51,17 @@ export default function FeedbackButton() {
       >
         <div className="space-y-4 p-5">
           <div className="flex items-center justify-between gap-3">
-            <h2 id={`${id}-title`} className="font-semibold">Rəy bildir</h2>
+            <h2 id={`${id}-title`} className="font-semibold">{title}</h2>
             <button type="button" aria-label="Bağla" onClick={() => dialog.current?.close()} className="cursor-pointer px-2 text-neutral-400">✕</button>
           </div>
           {sent ? (
             <div className="space-y-3">
-              <p role="status" className="notice">Təşəkkür edirik! Rəyiniz bizə çatdı.</p>
+              <p role="status" className="notice">{contact ? "Təşəkkür edirik! Sizinlə əlaqə saxlayacağıq." : "Təşəkkür edirik! Rəyiniz bizə çatdı."}</p>
               <Button variant="secondary" autoFocus onClick={() => dialog.current?.close()}>Bağla</Button>
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-3">
-              <fieldset className="flex flex-wrap gap-4 text-sm">
+              {!contact && <fieldset className="flex flex-wrap gap-4 text-sm">
                 <legend className="mb-1 text-neutral-500">Növ</legend>
                 {KINDS.map(([value, label]) => (
                   <label key={value} className="flex cursor-pointer items-center gap-1.5">
@@ -65,9 +69,9 @@ export default function FeedbackButton() {
                     {label}
                   </label>
                 ))}
-              </fieldset>
+              </fieldset>}
               <div className="space-y-1">
-                <label htmlFor={`${id}-text`} className="block text-sm">{HINTS[kind]}</label>
+                <label htmlFor={`${id}-text`} className="block text-sm">{contact ? "Kurs mərkəzinizin adı, tələbə sayı və əlaqə nömrəniz" : HINTS[kind]}</label>
                 <textarea
                   id={`${id}-text`}
                   value={text}
@@ -86,7 +90,9 @@ export default function FeedbackButton() {
               {error && <p role="alert" className="text-sm text-amber-300">{error}</p>}
               <Button type="submit" loading={busy} disabled={textLength(text) < MIN_TEXT}>Göndər</Button>
               <p id={`${id}-note`} className="text-xs text-neutral-500">
-                Mesajla birlikdə səhifənin ünvanı və cihazın növü göndərilir. Parol və şəxsi məlumat yazmayın.
+                {contact
+                  ? "Mesajı yalnız sayt administratoru görür. Parol yazmayın."
+                  : "Mesajla birlikdə səhifənin ünvanı və cihazın növü göndərilir. Parol və şəxsi məlumat yazmayın."}
               </p>
             </form>
           )}

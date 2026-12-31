@@ -3,22 +3,31 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Page } from "@/app/Report";
-import { PLANS } from "./plans";
+import FeedbackButton from "@/components/feedback/FeedbackButton";
+import { PLANS, yearly } from "./plans";
 
 export default function PlansPage() {
   const [tab, setTab] = useState(0);
+  const [annual, setAnnual] = useState(false);
 
   return (
     <Page title="Planlar">
       <p role="note" className="card text-center text-sm">
         Ödəniş hələ aktiv deyil. <strong>Hazırda bütün imkanlar hamı üçün pulsuzdur.</strong>
       </p>
-      <p className="text-center text-sm text-neutral-400">İllik ödəyəndə 2 ay hədiyyə</p>
       <div role="group" aria-label="Kimin üçün" className="flex justify-center gap-2">
         {PLANS.map((p, i) => (
           <button key={p.role} type="button" aria-pressed={tab === i} onClick={() => setTab(i)}
             className={`btn ${tab === i ? "" : "btn-secondary"}`}>
             {p.role}
+          </button>
+        ))}
+      </div>
+      <div role="group" aria-label="Ödəniş müddəti" className="flex justify-center gap-2">
+        {[false, true].map((year) => (
+          <button key={String(year)} type="button" aria-pressed={annual === year} onClick={() => setAnnual(year)}
+            className={`btn btn-sm ${annual === year ? "" : "btn-secondary"}`}>
+            {year ? "İllik · 2 ay hədiyyə" : "Aylıq"}
           </button>
         ))}
       </div>
@@ -30,10 +39,14 @@ export default function PlansPage() {
               <span className="absolute -top-3 left-4 rounded-full bg-blue-600 px-3 py-0.5 text-xs font-bold text-[#fff]">Ən sərfəli</span>
             )}
             <h2 className="text-lg font-bold">{plan.name}</h2>
-            <p>
-              <span className="text-4xl font-extrabold tabular-nums">{plan.price} ₼</span>{" "}
-              <span className="text-sm text-neutral-500">{plan.price === "0" ? "həmişəlik" : "ayda"}</span>
-            </p>
+            {plan.price === null ? (
+              <p className="text-2xl font-extrabold">Razılaşma ilə</p>
+            ) : (
+              <p>
+                <span className="text-4xl font-extrabold tabular-nums">{annual ? yearly(plan.price) : plan.price} ₼</span>{" "}
+                <span className="text-sm text-neutral-500">{plan.price === "0" ? "həmişəlik" : annual ? "ildə" : "ayda"}</span>
+              </p>
+            )}
             <ul className="flex-1 space-y-2 text-sm">
               {plan.features.map((f) => (
                 <li key={f.text} className="flex gap-2">
@@ -42,7 +55,9 @@ export default function PlansPage() {
                 </li>
               ))}
             </ul>
-            {plan.price === "0" ? (
+            {plan.price === null ? (
+              <FeedbackButton contact />
+            ) : plan.price === "0" ? (
               <Link href="/" className="btn btn-secondary">Pulsuz başla</Link>
             ) : (
               <button type="button" disabled className="btn">Tezliklə</button>

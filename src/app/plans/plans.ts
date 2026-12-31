@@ -1,7 +1,7 @@
 // Planların siyahısı. Qiymət və ya tərkib dəyişəndə yalnız bu faylı redaktə edin
 export type Plan = {
   name: string;
-  price: string; // manatla
+  price: string | null; // aylıq, manatla; null: razılaşma ilə
   popular?: boolean;
   features: { text: string; soon?: boolean }[]; // soon: saytda hələ yoxdur
 };
@@ -27,18 +27,22 @@ export const PLANS: { role: string; plans: Plan[] }[] = [
   {
     role: "Müəllim",
     plans: [
-      { name: "Pulsuz", price: "0", features: [
-        { text: "1 qrup, 10 tələbə" }, { text: "Hazır dəstələr" },
-        { text: "Canlı sinif oyunu" }, { text: "Ümumi nəticələr" },
+      { name: "Müəllim 5", price: "0", features: [
+        { text: "5 tələbəyə qədər" }, { text: "Tələbələr qrupunuza ödənişsiz qoşulur" },
+        { text: "Testlərinizi ödənişsiz həll edirlər" }, { text: "Canlı sinif oyunu" },
       ] },
-      { name: "Müəllim Pro", price: "14.99", popular: true, features: [
-        { text: "5 qrup, 100 tələbə" }, { text: "Öz dəstələri və Excel yükləmə" },
-        { text: "Testlər və avtomatik yoxlama" }, { text: "Hər tələbənin hesabatı" },
+      { name: "Müəllim Limitsiz", price: "14.99", popular: true, features: [
+        { text: "Limitsiz tələbə və qrup" }, { text: "Tələbələr qrupunuza ödənişsiz qoşulur" },
+        { text: "Testlərinizi ödənişsiz həll edirlər" }, { text: "Öz dəstələri və Excel yükləmə" },
+        { text: "Hər tələbənin hesabatı" },
       ] },
-      { name: "Kurs mərkəzi", price: "49", features: [
-        { text: "Limitsiz qrup və tələbə" }, { text: "Bir neçə müəllim hesabı", soon: true },
-        { text: "Filiallar üzrə hesabat", soon: true }, { text: "Tələbələrə Plus daxildir", soon: true },
+      { name: "Enterprise", price: null, features: [
+        { text: "Kurs mərkəzləri üçün" }, { text: "Bir neçə müəllim hesabı", soon: true },
+        { text: "Filiallar üzrə hesabat", soon: true }, { text: "Şərtlər danışıqla müəyyən edilir" },
       ] },
     ],
   },
 ];
+
+// İllik ödənişdə 2 ay hədiyyə: 10 aylıq məbləğ
+export const yearly = (monthly: string) => (monthly === "0" ? "0" : (Number(monthly) * 10).toFixed(2));
