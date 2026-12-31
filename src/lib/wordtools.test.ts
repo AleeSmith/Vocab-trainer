@@ -19,6 +19,10 @@ describe("söz axtarışı", () => {
   it("böyük I ingilis sözündə düzgün kiçilir", () => {
     expect(searchWords(words, "ICE")[0].en).toBe("Ice");
   });
+  it("ingilis sözləri Azərbaycanca uyğunluqdan qabaqdır", () => {
+    const list = [{ en: "abundance", az: "bərəkət" }, { en: "bear", az: "ayı" }];
+    expect(searchWords(list, "be").map((w) => w.en)).toEqual(["bear", "abundance"]);
+  });
   it("boş sorğuda heç nə qaytarmır", () => {
     expect(searchWords(words, "  ")).toEqual([]);
   });

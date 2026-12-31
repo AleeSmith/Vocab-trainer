@@ -15,7 +15,8 @@ export function searchWords<T extends Pair>(words: T[], query: string, limit = 3
   return words
     .map((w) => ({
       w,
-      r: Math.min(rank(foldEn(w.en), en), ...w.az.split(/[,;]/).map((part) => rank(fold(part), az))),
+      // Eyni dərəcədə ingiliscə uyğunluq Azərbaycancadan qabaq gəlir
+      r: Math.min(rank(foldEn(w.en), en), ...w.az.split(/[,;]/).map((part) => rank(fold(part), az) + 0.5)),
     }))
     .filter((x) => x.r < 3)
     .sort((a, b) => a.r - b.r || a.w.en.localeCompare(b.w.en, "en"))
