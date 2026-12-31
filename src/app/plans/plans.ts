@@ -34,7 +34,7 @@ export const PLANS: { role: string; plans: Plan[] }[] = [
       ] },
       { name: "Müəllim Limitsiz", price: "9.99", popular: true, features: [
         { text: "Limitsiz tələbə və qrup" }, { text: "Tələbələr qrupunuza ödənişsiz qoşulur" },
-        { text: "Testlərinizi ödənişsiz həll edirlər" }, { text: "Öz dəstələri və Excel yükləmə" },
+        { text: "Testlərinizi ödənişsiz həll edirlər" }, { text: "Öz söz dəstələri" },
         { text: "Hər tələbənin hesabatı" },
       ] },
       { name: "Enterprise", price: null, features: [

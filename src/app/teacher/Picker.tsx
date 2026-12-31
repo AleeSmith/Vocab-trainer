@@ -56,7 +56,7 @@ export default function Picker({ deckName, existing, busy, onAdd }: Props) {
         </select>
       )}
       {list.length === 0 ? (
-        <p role="status" className="text-sm text-neutral-500">Bazada belə söz tapılmadı. «Əllə yaz» ilə əlavə edə bilərsiniz.</p>
+        <p role="status" className="text-sm text-neutral-500">Bazada belə söz tapılmadı.</p>
       ) : (
         <div className="max-h-80 overflow-y-auto rounded-xl border border-neutral-800 text-sm">
           <label className="flex cursor-pointer items-center gap-3 px-3 py-2 font-semibold">
