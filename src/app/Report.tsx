@@ -27,7 +27,7 @@ export const date = (iso: string | null) => (iso ? new Date(iso).toLocaleDateStr
 export const dateTime = (iso: string) => new Date(iso).toLocaleString("az-AZ", { dateStyle: "short", timeStyle: "short" });
 
 // feedback: test və ya canlı oyun gedərkən «Rəy bildir» gizlədilir
-export function Page({ title, children, feedback = true }: { title: string; children: React.ReactNode; feedback?: boolean }) {
+export function Page({ title, children, feedback = true, back = true }: { title: string; children: React.ReactNode; feedback?: boolean; back?: boolean }) {
   return (
     <main className="min-h-dvh bg-neutral-950 px-5 py-8 text-neutral-100">
       <div className="mx-auto w-full max-w-4xl space-y-4">
@@ -35,7 +35,7 @@ export function Page({ title, children, feedback = true }: { title: string; chil
           <h1 className="text-xl font-semibold">{title}</h1>
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <Link href="/" className="btn btn-secondary btn-sm shrink-0">← Proqrama qayıt</Link>
+            {back && <Link href="/" className="btn btn-secondary btn-sm shrink-0">← Proqrama qayıt</Link>}
           </div>
         </div>
         {children}

@@ -258,9 +258,10 @@ export default function TeacherPage() {
 
           <p><a href="/live/host" className="btn btn-secondary">🎮 Canlı sinif oyunu yarat</a></p>
 
-          <Tests groups={stats.groups} students={students.map((s) => ({ id: s.id, name: s.name }))} />
-
+          {/* Test üçün əvvəlcə dəstə lazımdır */}
           <Decks groups={stats.groups} />
+
+          <Tests groups={stats.groups} students={students.map((s) => ({ id: s.id, name: s.name }))} />
         </>
       )}
     </Page>

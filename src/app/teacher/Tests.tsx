@@ -66,9 +66,12 @@ export default function Tests({ groups, students }: { groups: Group[]; students:
     if (res?.ok) setRows(await res.json());
     else setUnavailable(true);
   };
+  // Yuxarıda yeni dəstə yaradıla bilər, ona görə siyahı seçim açılanda yenilənir
+  const loadDecks = () =>
+    fetch("/api/teacher?decks=1").then((r) => (r.ok ? r.json() : null)).then((d) => d && setTeacherDecks(d)).catch(() => {});
   useEffect(() => {
     queueMicrotask(load);
-    fetch("/api/teacher?decks=1").then((r) => (r.ok ? r.json() : [])).then(setTeacherDecks).catch(() => {});
+    loadDecks();
   }, []);
 
   const sources = useMemo(() => {
@@ -162,7 +165,7 @@ export default function Tests({ groups, students }: { groups: Group[]; students:
           <form onSubmit={create} className="space-y-3">
             <h3 className="text-sm font-semibold">Yeni test</h3>
             <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Testin adı" aria-label="Testin adı" maxLength={80} required />
-            <select className="input" value={source} onChange={(e) => { setSource(e.target.value); setPicked({}); }} aria-label="Söz dəstəsi">
+            <select className="input" value={source} onChange={(e) => { setSource(e.target.value); setPicked({}); }} aria-label="Söz dəstəsi" onFocus={loadDecks}>
               <option value="">Dəstə seçin…</option>
               {[...sources.keys()].map((k) => <option key={k} value={k}>{k}</option>)}
             </select>

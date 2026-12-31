@@ -17,6 +17,7 @@ import { dayString, memoryCounts, Rating, schedule, seed, type Card as ReviewCar
 
 // Təkrar: dəstə cədvəli (Anki kimi) və FSRS ilə sessiya
 const GRADES: [Grade, string][] = [[Rating.Hard, "Çətin"], [Rating.Good, "Yaxşı"], [Rating.Easy, "Asan"]];
+const PART = 20; // bir sessiyada ən çox bu qədər söz
 const GROUPS = ["Yeni", "1 həftəyədək", "1 ayadək", "1 aydan çox"];
 export default function ReviewPage() {
   const [progress, setProgress] = useState<Progress | null>(null);
@@ -51,9 +52,10 @@ function Review({ progress, words, onDeck }: Props) {
   const [queue, setQueue] = useState<number[] | null>(() => queueFromQuery(deckTable(words, deck, today), window.location.search));
   const counts = memoryCounts(deck);
   return (
-    <Page title="Təkrar">
+    <Page title="Təkrar" back={!queue}>
       {queue ? (
-        <Session start={queue} deck={deck} words={words} onDeck={onDeck} onExit={() => setQueue(null)} />
+        <Session key={queue.length} start={queue.slice(0, PART)} rest={queue.length - PART} deck={deck} words={words}
+          onDeck={onDeck} onMore={() => setQueue(queue.slice(PART))} onExit={() => setQueue(null)} />
       ) : (
         <>
           <DeckTable groups={deckTable(words, deck, today)} onStart={setQueue} />
@@ -142,13 +144,15 @@ function DeckTable({ groups, onStart }: { groups: Group[]; onStart: (queue: numb
 
 type SessionProps = {
   start: number[];
+  rest: number; // bu hissədən sonra qalan söz
+  onMore: () => void;
   deck: Deck;
   words: Word[];
   onDeck: (deck: Deck, answered?: boolean) => void;
   onExit: () => void;
 };
 
-function Session({ start, deck, words, onDeck, onExit }: SessionProps) {
+function Session({ start, rest, onMore, deck, words, onDeck, onExit }: SessionProps) {
   const today = dayString();
   const [queue, setQueue] = useState(start);
   const [picked, setPicked] = useState<string | null>(null);
@@ -197,8 +201,9 @@ function Session({ start, deck, words, onDeck, onExit }: SessionProps) {
         <>
           {done > 0 && <ResultRing percent={Math.round((right / done) * 100)} />}
           {done > 0 && right / done >= 0.8 && <Confetti />}
-          <p role="status" className="notice">Bitdi! {right}/{done} doğru.</p>
-          <Button onClick={onExit}>Cədvələ qayıt</Button>
+          <p role="status" className="notice">Bitdi! {right}/{done} doğru.{rest > 0 && ` Daha ${rest} söz qalıb.`}</p>
+          {rest > 0 && <Button onClick={onMore}>Növbəti {Math.min(PART, rest)} söz</Button>}
+          <Button variant={rest > 0 ? "secondary" : "primary"} onClick={onExit}>Cədvələ qayıt</Button>
         </>
       ) : (
         <Card title={`Qalıb: ${queue.length}`}>

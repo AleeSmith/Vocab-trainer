@@ -32,3 +32,18 @@ test("Təkrar cədvəli: qrup açılır və dəstədən sessiya başlayır", asy
   expect(await overflow(page)).toBeLessThanOrEqual(0);
 });
 
+
+test("Təkrar 20-lik hissələrlə gedir, sessiyada bir «geri» düyməsi var", async ({ page }) => {
+  await page.goto("/review?all=1");
+  await expect(page.getByText("Qalıb: 20", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "← Proqrama qayıt" })).toHaveCount(0);
+  for (let i = 0; i < 20; i++) {
+    const prompt = (await page.locator("p[lang=en]").innerText()).trim();
+    const options = words.filter((w) => w.en === prompt).map((w) => w.az);
+    await page.getByRole("button", { name: options[0], exact: true }).click();
+    await page.getByRole("group", { name: /asan xatırladınız/ }).getByRole("button", { name: /^Yaxşı/ }).click();
+  }
+  await expect(page.getByText("Daha 40 söz qalıb.")).toBeVisible();
+  await page.getByRole("button", { name: "Növbəti 20 söz" }).click();
+  await expect(page.getByText("Qalıb: 20", { exact: true })).toBeVisible();
+});

@@ -48,62 +48,66 @@ export default function MyResultsPage() {
     setData((d) => fresh ?? (d && { ...d, group: null, info: { ...d.info, teacher: result.teacher } }));
   };
 
+  // Qrupu olmayan şagirddə kod sahəsi səhifənin başında, qrupu olanda sonda görünür
+  const groupCard = data && data.info.role === "student" && !data.info.isAdmin && (
+        <Card title={data.group ? `Qrupum: ${data.group.name}` : "Müəllim qrupu"}>
+          {data.info.teacher ? (
+            <p className="text-sm">
+              Müəlliminiz: <strong>{data.info.teacher}</strong>. Nəticələrinizi görür.{" "}
+              <button type="button" onClick={() => changeGroup({ action: "leave" })}
+                className="btn btn-quiet-danger btn-sm ml-2">
+                Qrupdan çıx
+              </button>
+            </p>
+          ) : (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                changeGroup({ action: "join", code });
+              }}
+              className="space-y-2"
+            >
+              <p className="text-sm text-neutral-400">
+                Müəlliminizin verdiyi kodu yazın. Qoşulandan sonra o, nəticələrinizi görəcək.
+              </p>
+              <div className="flex gap-2">
+                <input value={code} onChange={(e) => setCode(e.target.value)} aria-label="Qrup kodu"
+                  placeholder="Qrup kodu" maxLength={20} required
+                  className="min-w-0 flex-1 rounded-xl border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm uppercase focus:border-neutral-500 focus:outline-none" />
+                <button type="submit" className="rounded-xl bg-neutral-100 px-4 text-sm font-medium text-neutral-950 hover:bg-white cursor-pointer">
+                  Qoşul
+                </button>
+              </div>
+            </form>
+          )}
+          {data.group && (
+            <>
+              <p className="text-xs text-neutral-500">
+                {data.group.branch} filialı · {data.group.members.length} tələbə
+              </p>
+              <ul className="text-sm">
+                {data.group.members.map((m, i) => (
+                  <li key={i} className="border-t border-neutral-900 py-1.5">
+                    {m.name} {m.me && <span className="text-xs text-neutral-500">(siz)</span>}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {message && <p role="status" className="text-sm text-amber-300">{message}</p>}
+        </Card>
+  );
+
   return (
     <Page title="Nəticələrim">
       {!data ? (
         <p role="status" className="text-sm text-neutral-400">{error || "Yüklənir..."}</p>
       ) : (
         <>
+          {!data.info.teacher && groupCard}
           <StreakCalendar />
           <StudentReport report={data.report} statsUrl="/api/stats" />
-          {data.info.role === "student" && !data.info.isAdmin && (
-            <Card title={data.group ? `Qrupum: ${data.group.name}` : "Müəllim qrupu"}>
-              {data.info.teacher ? (
-                <p className="text-sm">
-                  Müəlliminiz: <strong>{data.info.teacher}</strong>. Nəticələrinizi görür.{" "}
-                  <button type="button" onClick={() => changeGroup({ action: "leave" })}
-                    className="btn btn-quiet-danger btn-sm ml-2">
-                    Qrupdan çıx
-                  </button>
-                </p>
-              ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    changeGroup({ action: "join", code });
-                  }}
-                  className="space-y-2"
-                >
-                  <p className="text-sm text-neutral-400">
-                    Müəlliminizin verdiyi kodu yazın. Qoşulandan sonra o, nəticələrinizi görəcək.
-                  </p>
-                  <div className="flex gap-2">
-                    <input value={code} onChange={(e) => setCode(e.target.value)} aria-label="Qrup kodu"
-                      placeholder="Qrup kodu" maxLength={20} required
-                      className="min-w-0 flex-1 rounded-xl border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm uppercase focus:border-neutral-500 focus:outline-none" />
-                    <button type="submit" className="rounded-xl bg-neutral-100 px-4 text-sm font-medium text-neutral-950 hover:bg-white cursor-pointer">
-                      Qoşul
-                    </button>
-                  </div>
-                </form>
-              )}
-              {data.group && (
-                <>
-                  <p className="text-xs text-neutral-500">
-                    {data.group.branch} filialı · {data.group.members.length} tələbə
-                  </p>
-                  <ul className="text-sm">
-                    {data.group.members.map((m, i) => (
-                      <li key={i} className="border-t border-neutral-900 py-1.5">
-                        {m.name} {m.me && <span className="text-xs text-neutral-500">(siz)</span>}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              {message && <p role="status" className="text-sm text-amber-300">{message}</p>}
-            </Card>
-          )}
+          {data.info.teacher && groupCard}
         </>
       )}
     </Page>
