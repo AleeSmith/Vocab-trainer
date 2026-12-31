@@ -4,12 +4,14 @@ test("planlar giriş ekranından açılır, tələbə və müəllim qiymətləri
   await page.goto("/");
   await page.getByRole("link", { name: "Planlar və qiymətlər" }).click();
   await expect(page.getByRole("note")).toContainText("pulsuzdur");
-  await expect(page.getByRole("region", { name: "Plus" })).toContainText("4.99 ₼");
+  await expect(page.getByRole("region", { name: "Plus" })).toContainText("3.99 ₼");
+  await expect(page.getByRole("region", { name: "Plus" }).locator("s")).toContainText("4.99 ₼");
   await page.getByRole("button", { name: /İllik/ }).click();
-  await expect(page.getByRole("region", { name: "Plus" })).toContainText("49.90 ₼");
+  await expect(page.getByRole("region", { name: "Plus" })).toContainText("39.90 ₼");
   await page.getByRole("button", { name: "Aylıq" }).click();
   await page.getByRole("button", { name: "Müəllim", exact: true }).click();
-  await expect(page.getByRole("region", { name: "Müəllim Limitsiz" })).toContainText("14.99 ₼");
+  await expect(page.getByRole("region", { name: "Müəllim Limitsiz" })).toContainText("9.99 ₼");
+  await expect(page.getByRole("region", { name: "Müəllim Limitsiz" }).locator("s")).toContainText("14.99 ₼");
   await expect(page.getByRole("region", { name: "Müəllim 5" })).toContainText("5 tələbəyə qədər");
   // Kurs mərkəzinə qiymət yazılmır, əlaqə forması açılır
   const enterprise = page.getByRole("region", { name: "Enterprise" });
