@@ -1,7 +1,7 @@
-import { asGuest, expect, test } from "./fixtures";
+import { signIn, expect, test } from "./fixtures";
 
-test("test həll edilir; 10 cavabdan sonra çıxanda rəy kartı görünür", async ({ page }) => {
-  await asGuest(page);
+test("test həll edilir; 10 cavabdan sonra çıxanda rəy kartı görünür", async ({ page, api }) => {
+  signIn(api);
   await page.goto("/");
   await page.locator(".hero > button").click();
   await expect(page.getByRole("button", { name: "✕ Çıx" })).toBeVisible();

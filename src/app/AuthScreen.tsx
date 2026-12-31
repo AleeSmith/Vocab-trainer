@@ -5,26 +5,22 @@ import React, { useState } from "react";
 
 export type Account = { name: string; isAdmin: boolean; isTeacher: boolean };
 
-type View = "signup" | "login" | "recover" | "guest";
+type View = "signup" | "login" | "recover";
 
 type Props = {
   guestId: string;
-  guestName: string;
   onSignedIn: (account: Account, claimed: number) => void;
-  onGuest: (name: string) => void;
-  onCancel?: () => void;
 };
 
 const TITLES: Record<View, [string, string]> = {
   signup: ["Qeydiyyat", "Qeydiyyatdan keç"],
   login: ["Hesaba giriş", "Daxil ol"],
   recover: ["Parolun bərpası", "Link göndər"],
-  guest: ["Qonaq kimi", "Davam et"],
 };
 
-export default function AuthScreen({ guestId, guestName, onSignedIn, onGuest, onCancel }: Props) {
+export default function AuthScreen({ guestId, onSignedIn }: Props) {
   const [view, setView] = useState<View>("signup");
-  const [name, setName] = useState(guestName);
+  const [name, setName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -38,10 +34,6 @@ export default function AuthScreen({ guestId, guestName, onSignedIn, onGuest, on
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (view === "guest") {
-      if (name.trim()) onGuest(name.trim());
-      return;
-    }
     setBusy(true);
     setMessage("");
     try {
@@ -85,14 +77,8 @@ export default function AuthScreen({ guestId, guestName, onSignedIn, onGuest, on
               placeholder="Soyad" aria-label="Soyad" autoComplete="family-name" maxLength={30} required />
           </div>
         )}
-        {view === "guest" && (
-          <input value={name} onChange={(e) => setName(e.target.value)}
-            placeholder="Ad və ya ləqəb" aria-label="Ad və ya ləqəb" autoComplete="nickname" maxLength={40} required />
-        )}
-        {view !== "guest" && (
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-            placeholder="E-poçt" aria-label="E-poçt" autoComplete="email" required />
-        )}
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
+          placeholder="E-poçt" aria-label="E-poçt" autoComplete="email" required />
         {(view === "signup" || view === "login") && (
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
             placeholder={view === "signup" ? "Parol (ən azı 8 simvol)" : "Parol"} aria-label="Parol"
@@ -108,8 +94,6 @@ export default function AuthScreen({ guestId, guestName, onSignedIn, onGuest, on
           {view !== "login" && <button type="button" onClick={() => go("login")}>Hesabım var, daxil ol</button>}
           {view !== "signup" && <button type="button" onClick={() => go("signup")}>Qeydiyyatdan keç</button>}
           {view === "login" && <button type="button" onClick={() => go("recover")}>Parolu unutdum</button>}
-          {view !== "guest" && <button type="button" onClick={() => go("guest")}>Qonaq kimi davam et (reytinqsiz)</button>}
-          {onCancel && <button type="button" onClick={onCancel}>Ləğv et</button>}
         </div>
       </form>
     </main>

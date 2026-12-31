@@ -1,9 +1,9 @@
-import { asGuest, expect, test } from "./fixtures";
+import { signIn, expect, test } from "./fixtures";
 
 test("rəy göndərilir; xəta olanda yazılan mətn itmir", async ({ page, api }) => {
   let fail = true;
   api["/api/feedback"] = () => (fail ? { status: 502, json: { error: "failed" } } : { json: { id: "1" } });
-  await asGuest(page);
+  signIn(api);
   await page.goto("/");
   await page.getByRole("button", { name: "💬 Rəy bildir" }).click();
   const dialog = page.getByRole("dialog", { name: "Rəy bildir" });

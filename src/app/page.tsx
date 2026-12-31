@@ -36,7 +36,6 @@ type WordItem = {
 type Result = { correct: boolean; timedOut: boolean; answer: string; en: string; az: string; note: string };
 
 const PLAYER_ID_KEY = "vocab_player_id";
-const NICKNAME_KEY = "vocab_nickname";
 const LEARNED_KEY = "vocab_learned_ids";
 const MISTAKES_KEY = "vocab_mistake_streaks";
 const MISTAKES_DECK = "__MISTAKES__";
@@ -58,10 +57,8 @@ export default function HomePage() {
   const [teacherWords, setTeacherWords] = useState<WordItem[]>([]);
 
   const [playerId, setPlayerId] = useState<string>("");
-  const [nickname, setNickname] = useState<string>("");
   const [account, setAccount] = useState<Account | null>(null);
   const [isAuthReady, setIsAuthReady] = useState<boolean>(false);
-  const [isAuthOpen, setIsAuthOpen] = useState<boolean>(false);
   const shownAtRef = useRef<number>(0); // cavab müddətini ölçmək üçün
 
   const [selectedDeck, setSelectedDeck] = useState<string>("All");
@@ -103,8 +100,6 @@ export default function HomePage() {
     }
     setPlayerId(existingId);
 
-    const savedNick = localStorage.getItem(NICKNAME_KEY) || "";
-    setNickname(savedNick);
     if (localStorage.getItem(MODE_KEY) === "fast") setMode("fast");
     const savedFormat = FORMATS.find(([f]) => f === localStorage.getItem(FORMAT_KEY));
     if (savedFormat) setFormat(savedFormat[0]);
@@ -165,9 +160,9 @@ export default function HomePage() {
     [account, teacherWords]
   );
 
-  // Hesab varsa onun adı, yoxdursa qonaq adı
-  const displayName = account?.name ?? nickname;
-  const showAuth = isAuthOpen || !displayName;
+  // Sayt yalnız hesabla işləyir
+  const displayName = account?.name ?? "";
+  const showAuth = !account;
 
   // Dəstələr və hər birində öyrənilən söz sayı
   const decks = useMemo(() => {
@@ -278,19 +273,12 @@ export default function HomePage() {
 
   const handleSignedIn = (next: Account, claimed: number) => {
     setAccount(next);
-    setIsAuthOpen(false);
     // Qonaq nəticələri hesaba bağlandısa, bu brauzerə yeni qonaq ID-si verilir
     if (claimed > 0) {
       const fresh = crypto.randomUUID?.() ?? `player-${Date.now()}`;
       localStorage.setItem(PLAYER_ID_KEY, fresh);
       setPlayerId(fresh);
     }
-  };
-
-  const handleGuest = (name: string) => {
-    localStorage.setItem(NICKNAME_KEY, name);
-    setNickname(name);
-    setIsAuthOpen(false);
   };
 
   const handleLogout = async () => {
@@ -301,11 +289,9 @@ export default function HomePage() {
       body: JSON.stringify({ action: "logout" }),
     }).catch(() => null);
     if (!res?.ok) return;
-    localStorage.removeItem(NICKNAME_KEY);
     if (saved) applyProgress(EMPTY_PROGRESS);
     localStorage.removeItem(DAILY_KEY);
     setDaily(emptyDay(""));
-    setNickname("");
     setAccount(null);
     setTeacherWords([]);
     setSelectedDeck("All");
@@ -506,24 +492,9 @@ export default function HomePage() {
   const primaryButton =
     "qbig w-full rounded-2xl bg-neutral-100 py-2 text-sm font-medium text-neutral-950 transition hover:bg-white cursor-pointer";
 
-  const openAuth = () => {
-    setIsAuthOpen(true);
-    setIsStarted(false);
-  };
+  const nameButton = <span className="truncate py-0.5 text-sm text-neutral-400">{displayName}</span>;
 
-  const nameButton = (
-    <button
-      type="button"
-      onClick={openAuth}
-      disabled={account !== null}
-      title={account ? undefined : "Qeydiyyat / giriş"}
-      className="truncate py-0.5 text-sm text-neutral-400 hover:text-white cursor-pointer"
-    >
-      {displayName}
-    </button>
-  );
-
-  const accountLinks = account ? (
+  const accountLinks = account && (
     <>
       <Link href="/me" className="navbtn">📊 Nəticələrim</Link>
       <Link href="/tests" className="navbtn">📝 Testlərim</Link>
@@ -533,10 +504,6 @@ export default function HomePage() {
         🚪 Çıxış
       </button>
     </>
-  ) : (
-    <button type="button" onClick={openAuth} className="navbtn navbtn-primary">
-      Qeydiyyat / Daxil ol
-    </button>
   );
 
   const settings = (
@@ -555,10 +522,7 @@ export default function HomePage() {
     return (
       <AuthScreen
         guestId={playerId}
-        guestName={nickname}
         onSignedIn={handleSignedIn}
-        onGuest={handleGuest}
-        onCancel={displayName ? () => setIsAuthOpen(false) : undefined}
       />
     );
   }

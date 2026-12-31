@@ -1,11 +1,10 @@
 import { expect, test } from "./fixtures";
 
-test("yeni istifadəçi qonaq kimi davam edə bilir", async ({ page }) => {
+test("qonaq girişi yoxdur; köhnə qonaq da qeydiyyat ekranını görür", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("vocab_nickname", "Köhnə qonaq"));
   await page.goto("/");
-  await page.getByRole("button", { name: /Qonaq kimi davam et/ }).click();
-  await page.getByLabel("Ad və ya ləqəb").fill("Sınaq");
-  await page.getByRole("button", { name: "Davam et", exact: true }).click();
-  await expect(page.locator(".hero > button")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Qeydiyyatdan keç" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Qonaq/ })).toHaveCount(0);
 });
 
 test("yanlış paroldan sonra xəta görünür, düzgün parolla giriş olur", async ({ page, api }) => {

@@ -1,7 +1,7 @@
-import { asGuest, expect, overflow, test, words } from "./fixtures";
+import { signIn, expect, overflow, test, words } from "./fixtures";
 
-test("söz axtarışı tərcüməni göstərir", async ({ page }) => {
-  await asGuest(page);
+test("söz axtarışı tərcüməni göstərir", async ({ page, api }) => {
+  signIn(api);
   await page.goto("/search");
   await page.getByRole("searchbox", { name: "Söz axtar" }).fill(words[0].en);
   await expect(page.getByRole("region", { name: "Seçilmiş söz" })).toContainText(words[0].az);
@@ -10,8 +10,8 @@ test("söz axtarışı tərcüməni göstərir", async ({ page }) => {
   expect(await overflow(page)).toBeLessThanOrEqual(0);
 });
 
-test("günün sözü cümlədə yoxlanır", async ({ page }) => {
-  await asGuest(page);
+test("günün sözü cümlədə yoxlanır", async ({ page, api }) => {
+  signIn(api);
   await page.goto("/");
   const card = page.getByRole("region", { name: "Günün sözü" });
   await card.getByRole("button", { name: "Cümlədə yoxla" }).click();

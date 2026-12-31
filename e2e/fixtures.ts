@@ -29,7 +29,10 @@ export const test = base.extend<{ api: Record<string, Handler> }>({
   ],
 });
 
-// Adı yadda qalmış qonaq: giriş ekranı keçilir
-export const asGuest = (page: Page) => page.addInitScript(() => localStorage.setItem("vocab_nickname", "Sınaq"));
+// Daxil olmuş istifadəçi: giriş ekranı keçilir
+export const account = { name: "Sınaq", isAdmin: false, isTeacher: false };
+export const signIn = (api: Record<string, Handler>) => {
+  api["/api/auth"] = () => ({ json: { account } });
+};
 
 export const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
