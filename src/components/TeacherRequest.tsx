@@ -1,6 +1,7 @@
 "use client";
 
-// Planlar səhifəsində: müəllim statusu istəyi. Statusu admin verir
+// Planlar səhifəsində müəllim planı. Yeni istifadəçi rolu qeydiyyatda seçir;
+// hesabı olan tələbə buradan müraciət edir. Statusu admin verir
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import FeedbackButton from "@/components/feedback/FeedbackButton";
@@ -16,7 +17,7 @@ export default function TeacherRequest() {
   }, []);
 
   if (account === undefined) return <span className="btn btn-secondary" aria-busy="true">Yüklənir...</span>;
-  if (!account) return <Link href="/" className="btn btn-secondary">Əvvəlcə qeydiyyatdan keçin</Link>;
+  if (!account) return <Link href="/" className="btn btn-secondary">Müəllim kimi qeydiyyat</Link>;
   if (account.isTeacher || account.isAdmin) return <Link href="/teacher" className="btn btn-secondary">Müəllim panelinə keç</Link>;
   return <FeedbackButton form="teacher" />;
 }

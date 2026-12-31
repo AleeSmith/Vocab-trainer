@@ -1,6 +1,8 @@
 "use client";
 
 import WordWall from "@/app/WordWall";
+import { deviceType } from "@/lib/feedback";
+import { INFO_MAX, ROLES, type SignupRole } from "@/lib/signup";
 import Link from "next/link";
 import React, { useState } from "react";
 
@@ -25,6 +27,8 @@ export default function AuthScreen({ guestId, onSignedIn }: Props) {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [role, setRole] = useState<SignupRole>("student");
+  const [roleInfo, setRoleInfo] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -43,15 +47,22 @@ export default function AuthScreen({ guestId, onSignedIn }: Props) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: view, first_name: name, last_name: lastName,
-          email, password, guest_id: guestId,
+          email, password, guest_id: guestId, role, role_info: roleInfo,
+          width: window.innerWidth,
+          device: deviceType(window.innerWidth, window.innerHeight, window.matchMedia("(pointer: coarse)").matches),
         }),
       });
       const data = await res.json();
       if (!res.ok) setMessage(data.error);
-      else if (data.account) onSignedIn(data.account, data.claimed);
-      else if (data.confirmEmail) {
+      else if (data.account) {
+        if (data.requested === true) window.alert("Müraciətiniz adminə göndərildi. Təsdiqlənənə qədər tələbə kimi istifadə edə bilərsiniz.");
+        if (data.requested === false) window.alert("Hesab yarandı, amma müraciət göndərilmədi. Planlar səhifəsindən yenidən göndərin.");
+        onSignedIn(data.account, data.claimed);
+      } else if (data.confirmEmail) {
         setView("login");
-        setMessage("E-poçtunuza təsdiq linki göndərildi. Təsdiqləyib daxil olun.");
+        const note = data.requested === true ? " Müraciətiniz adminə göndərildi."
+          : data.requested === false ? " Müraciət göndərilmədi, daxil olandan sonra Planlar səhifəsindən göndərin." : "";
+        setMessage(`E-poçtunuza təsdiq linki göndərildi. Təsdiqləyib daxil olun.${note}`);
       } else setMessage("Bu e-poçtla hesab varsa, bərpa linki göndərildi.");
     } catch {
       setMessage("Şəbəkə xətası");
@@ -84,6 +95,33 @@ export default function AuthScreen({ guestId, onSignedIn }: Props) {
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
             placeholder={view === "signup" ? "Parol (ən azı 8 simvol)" : "Parol"} aria-label="Parol"
             autoComplete={view === "signup" ? "new-password" : "current-password"} minLength={8} required />
+        )}
+
+        {view === "signup" && (
+          <>
+            <fieldset className="auth-roles">
+              <legend>Kim kimi qeydiyyatdan keçirsiniz?</legend>
+              {ROLES.map(([value, label]) => (
+                <label key={value}>
+                  <input type="radio" name="role" value={value} checked={role === value} onChange={() => setRole(value)} />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </fieldset>
+            {role !== "student" && (
+              <>
+                <input value={roleInfo} onChange={(e) => setRoleInfo(e.target.value)} maxLength={INFO_MAX}
+                  required={role === "center"}
+                  placeholder={role === "center" ? "Mərkəz, tələbə sayı, telefon" : "Dərs yeri (istəyə bağlı)"}
+                  aria-label={role === "center" ? "Kurs mərkəzi haqqında" : "Dərs haqqında"} />
+                <p className="auth-note">
+                  Ad, e-poçt və bu məlumat adminə göndəriləcək. {role === "teacher"
+                    ? "Təsdiqlənənə qədər hesabınız tələbə hesabı olacaq."
+                    : "Şərtləri razılaşdırmaq üçün sizinlə əlaqə saxlayacağıq."}
+                </p>
+              </>
+            )}
+          </>
         )}
 
         <button type="submit" disabled={busy} className="auth-submit">

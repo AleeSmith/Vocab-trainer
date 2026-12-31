@@ -24,3 +24,24 @@ test("yanlış paroldan sonra xəta görünür, düzgün parolla giriş olur", a
   await page.getByRole("button", { name: "Daxil ol", exact: true }).click();
   await expect(page.locator(".hero > button")).toBeVisible();
 });
+
+test("qeydiyyatda müəllim seçimi serverə gedir və müraciət bildirilir", async ({ page, api }) => {
+  let sent: Record<string, unknown> = {};
+  api["/api/auth"] = (request) => {
+    if (request.method() !== "POST") return { json: { account: null } };
+    sent = request.postDataJSON();
+    return { json: { confirmEmail: true, requested: true } };
+  };
+  await page.goto("/");
+  await expect(page.getByRole("radio", { name: "Tələbə" })).toBeChecked();
+  await page.getByRole("radio", { name: "Kurs mərkəzi" }).check({ force: true });
+  await expect(page.getByLabel("Kurs mərkəzi haqqında")).toHaveAttribute("required", "");
+  await page.getByRole("radio", { name: "Müəllim" }).check({ force: true });
+  await page.getByLabel("Ad", { exact: true }).fill("Sınaq");
+  await page.getByLabel("Soyad").fill("Müəllim");
+  await page.getByLabel("E-poçt").fill("muellim@example.com");
+  await page.getByLabel("Parol").fill("duzgun-parol");
+  await page.getByRole("button", { name: "Qeydiyyatdan keç" }).click();
+  await expect(page.getByText("Müraciətiniz adminə göndərildi.")).toBeVisible();
+  expect(sent.role).toBe("teacher");
+});

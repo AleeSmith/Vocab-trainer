@@ -7,6 +7,8 @@ import {
   saveSession,
   supabaseFetch,
 } from "@/lib/supabase";
+import { parseFeedback } from "@/lib/feedback";
+import { roleRequest } from "@/lib/signup";
 
 const fail = (error: string, status = 400) => NextResponse.json({ error }, { status });
 
@@ -34,6 +36,27 @@ export async function GET() {
     });
   } catch {
     return NextResponse.json({ account: null });
+  }
+}
+
+// Müəllim / kurs mərkəzi seçiləndə müraciəti admin üçün rəylərə yazır. Alınmasa, qeydiyyat pozulmur
+async function sendRoleRequest(body: Record<string, unknown>, message: string, token?: string) {
+  const request = parseFeedback({
+    kind: "other", message, page: "/", device: body.device, width: body.width, guestId: body.guest_id,
+  });
+  if (!request) return false;
+  try {
+    const res = await supabaseFetch("/rest/v1/rpc/vocab_send_feedback", {
+      method: "POST",
+      body: JSON.stringify({
+        p_kind: request.kind, p_rating: null, p_message: request.message,
+        p_page: request.page, p_device: request.device, p_width: request.width, p_guest: request.guestId,
+      }),
+    }, token);
+    if (!res.ok) console.error("role request failed:", res.status, await res.text());
+    return res.ok;
+  } catch {
+    return false;
   }
 }
 
@@ -96,7 +119,13 @@ export async function POST(req: Request) {
 
     const session = await res.json();
     // E-poçt təsdiqi açıqdırsa, qeydiyyat sessiya qaytarmır
-    if (!session.access_token) return NextResponse.json({ confirmEmail: true });
+    const wanted = action === "signup" ? roleRequest(body?.role, name, email, body?.role_info) : null;
+    if (!session.access_token) {
+      // identities boşdursa, bu e-poçtla hesab artıq var: başqasının adından müraciət yazılmır
+      const existing = Array.isArray(session.identities) && session.identities.length === 0;
+      const requested = wanted && !existing ? await sendRoleRequest(body, wanted) : undefined;
+      return NextResponse.json({ confirmEmail: true, requested });
+    }
     await saveSession(session);
 
     let claimed = 0;
@@ -107,9 +136,12 @@ export async function POST(req: Request) {
     );
     if (claim.ok) claimed = Number(await claim.json()) || 0;
 
+    const requested = wanted ? await sendRoleRequest(body, wanted, session.access_token) : undefined;
+
     return NextResponse.json({
       account: await accountOf(session.access_token, session.user),
       claimed,
+      requested,
     });
   } catch {
     return fail("Serverə qoşulmaq alınmadı", 502);
