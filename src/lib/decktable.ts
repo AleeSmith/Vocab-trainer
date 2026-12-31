@@ -45,6 +45,20 @@ export function deckTable(words: Item[], deck: Deck, today: string): Group[] {
   });
 }
 
+// Cədvəlin rəngli sütunları
+export const COLUMNS = [["fresh", "Yeni", "text-blue-600"], ["again", "Təkrar", "text-rose-600"], ["due", "Vaxtı çatıb", "text-emerald-600"]] as const;
+
+// Ünvandan (?group=Verbs&deck=1-50 və ya ?all=1) açılacaq sessiya; tapılmasa null
+export function queueFromQuery(groups: Group[], search: string): number[] | null {
+  const query = new URLSearchParams(search);
+  if (query.has("all")) return rowQueue(...groups);
+  const group = groups.find((g) => g.name === query.get("group"));
+  const name = query.get("deck");
+  const row = name === null ? group : group?.children.find((c) => c.name === name);
+  const queue = row ? rowQueue(row) : [];
+  return queue.length ? queue : null;
+}
+
 // Sessiyanın sırası: səhvlər, vaxtı çatanlar, yenilər
 export const rowQueue = (...rows: Row[]) => [
   ...rows.flatMap((r) => r.again),

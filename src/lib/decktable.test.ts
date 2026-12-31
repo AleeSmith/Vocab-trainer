@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deckTable, NEW_PER_DAY, rowQueue, TEACHER_GROUP } from "./decktable";
+import { deckTable, NEW_PER_DAY, queueFromQuery, rowQueue, TEACHER_GROUP } from "./decktable";
 import { parseDeck, Rating, schedule, type Deck } from "./spaced";
 
 const today = "2026-12-31";
@@ -35,5 +35,13 @@ describe("Təkrar cədvəli", () => {
     expect(wrong.n).toBeUndefined();
     expect(parseDeck(JSON.stringify({ 1: wrong }))[1]).toEqual(wrong);
     expect(schedule(wrong, Rating.Good, wrong.due).card.f).toBeUndefined();
+  });
+  it("ünvandan dəstənin sessiyasını tapır", () => {
+    const groups = deckTable(words, {}, today);
+    expect(queueFromQuery(groups, "?group=Verbs&deck=51-100")?.[0]).toBe(31);
+    expect(queueFromQuery(groups, "?group=Verbs")).toHaveLength(NEW_PER_DAY);
+    expect(queueFromQuery(groups, "?all=1")).toHaveLength(NEW_PER_DAY + 1);
+    expect(queueFromQuery(groups, "?group=yox")).toBeNull();
+    expect(queueFromQuery(groups, "")).toBeNull();
   });
 });

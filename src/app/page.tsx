@@ -560,6 +560,9 @@ export default function HomePage() {
         {askRating && <RatingCard onClose={() => setAskRating(false)} />}
         <Home
           decks={decks}
+          words={allWords}
+          review={reviewDeck}
+          learnedIds={learnedIds}
           selected={activeDeck}
           allValue="All"
           mistakesValue={MISTAKES_DECK}

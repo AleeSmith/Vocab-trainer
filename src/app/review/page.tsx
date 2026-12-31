@@ -9,7 +9,7 @@ import { buildOptions, type Word } from "@/app/questions";
 import { speak } from "@/lib/practice";
 import { useDecks } from "@/lib/decks";
 import { categoryLabel } from "@/app/DeckPicker";
-import { deckTable, NEW_PER_DAY, rowQueue, type Group, type Row } from "@/lib/decktable";
+import { COLUMNS, deckTable, NEW_PER_DAY, queueFromQuery, rowQueue, type Group, type Row } from "@/lib/decktable";
 import { bumpDays } from "@/lib/days";
 import { countDay } from "@/app/quiz/logic";
 import { EMPTY_PROGRESS, readProgress, useProgressSync, writeProgress, type Progress } from "@/app/progress";
@@ -45,9 +45,10 @@ export default function ReviewPage() {
 type Props = { progress: Progress; words: Word[]; onDeck: (deck: Deck, answered?: boolean) => void };
 
 function Review({ progress, words, onDeck }: Props) {
-  const [queue, setQueue] = useState<number[] | null>(null); // null: cədvəl görünür
   const today = dayString();
   const deck = seed(progress.review, progress.learned, today);
+  // null: cədvəl görünür. Ana səhifədən gəlirsə, dəstənin sessiyası dərhal açılır
+  const [queue, setQueue] = useState<number[] | null>(() => queueFromQuery(deckTable(words, deck, today), window.location.search));
   const counts = memoryCounts(deck);
   return (
     <Page title="Təkrar">
@@ -67,8 +68,6 @@ function Review({ progress, words, onDeck }: Props) {
     </Page>
   );
 }
-
-const COLUMNS = [["fresh", "Yeni", "text-blue-600"], ["again", "Təkrar", "text-rose-600"], ["due", "Vaxtı çatıb", "text-emerald-600"]] as const;
 
 function Numbers({ values }: { values: number[] }) {
   return values.map((v, i) => (

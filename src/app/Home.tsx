@@ -4,6 +4,8 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { categoryLabel, type DeckInfo } from "@/app/DeckPicker";
+import { COLUMNS, deckTable, rowQueue, type Row as TableRow } from "@/lib/decktable";
+import { dayString, seed, type Deck } from "@/lib/spaced";
 import ShineBorder from "@/components/magicui/ShineBorder";
 import { DAILY_GOAL } from "@/lib/daily";
 
@@ -14,6 +16,9 @@ export type DeckCard = DeckInfo & { enaz: number; azen: number };
 
 type Props = {
   decks: DeckCard[];
+  words: { id: number; deck: string }[];
+  review: Deck;
+  learnedIds: number[];
   selected: string;
   allValue: string;
   mistakesValue: string;
@@ -31,10 +36,7 @@ type Props = {
 };
 
 export default function Home(props: Props) {
-  const { decks, selected, allValue, mistakesValue, mistakeCount, title, position, total } = props;
-  const categories = Array.from(new Set(decks.map((d) => d.category)));
-  const [chosenTab, setTab] = useState<string | null>(null);
-  const tab = chosenTab ?? decks.find((d) => d.name === selected)?.category ?? categories[0];
+  const { title, position, total } = props;
   const [rows, setRows] = useState<Row[]>([]);
 
   useEffect(() => {
@@ -48,29 +50,6 @@ export default function Home(props: Props) {
   const top = rows.slice(0, 3);
   if (mine && !top.includes(mine)) top.push(mine);
   const empty = total === 0;
-
-  // 100% yalnız bütün sözlər öyrənildikdə görünsün deyə aşağı yuvarlaqlaşdırılır
-  const bar = (label: string, done: number, total: number) => {
-    const percent = Math.floor((done / total) * 100);
-    return (
-      <span className="dir-bar">
-        <small>{label}</small>
-        <span className="meter"><i style={{ width: `${percent}%` }} /></span>
-        <small>{percent}%</small>
-      </span>
-    );
-  };
-
-  const tile = (name: string, label: string, note: string, deck?: DeckCard) => (
-    <button key={name} type="button" aria-pressed={selected === name} onClick={() => props.onSelect(name)} className="deck-tile">
-      <span className="flex items-baseline justify-between gap-2">
-        <b>{label}</b>
-        <small>{note}</small>
-      </span>
-      {deck && bar("EN → AZ", deck.enaz, deck.total)}
-      {deck && bar("AZ → EN", deck.azen, deck.total)}
-    </button>
-  );
 
   return (
     <div className="home">
@@ -93,22 +72,7 @@ export default function Home(props: Props) {
 
       <section className="decks space-y-3">
         <h2>Söz dəstələri</h2>
-        <div className="grid grid-cols-2 gap-3">
-          {tile(allValue, "Bütün sözlər", "Hamısı")}
-          {tile(mistakesValue, "Səhv etdiklərim", `${mistakeCount} söz`)}
-        </div>
-        <div role="group" aria-label="Bölmə" className="flex flex-wrap gap-2">
-          {categories.map((c) => (
-            <button key={c} type="button" aria-pressed={tab === c} onClick={() => setTab(c)} className="chip">
-              {categoryLabel(c)}
-            </button>
-          ))}
-        </div>
-        <div className="deck-grid">
-          {decks
-            .filter((d) => d.category === tab)
-            .map((d) => tile(d.name, d.category === "Müəllim" ? d.name : d.range, `${d.total} söz`, d))}
-        </div>
+        <HomeDecks {...props} />
       </section>
 
       <aside className="side space-y-4">
@@ -152,6 +116,107 @@ export default function Home(props: Props) {
           ))}
         </div>
       </aside>
+    </div>
+  );
+}
+
+// Faiz aşağı yuvarlaqlaşdırılır ki, 100% yalnız bütün sözlər öyrənildikdə görünsün
+const percent = (decks: DeckCard[], key: "enaz" | "azen") =>
+  Math.floor((decks.reduce((n, d) => n + d[key], 0) / Math.max(1, decks.reduce((n, d) => n + d.total, 0))) * 100);
+
+// Rəqəmə basanda həmin dəstənin «Təkrar» sessiyası açılır
+function Numbers({ rows, query, label }: { rows: TableRow[]; query: Record<string, string>; label: string }) {
+  return COLUMNS.map(([key, title, color]) => {
+    const value = rows.reduce((n, r) => n + r[key].length, 0);
+    return (
+      <td key={key} className={`px-1 text-right font-bold tabular-nums ${value ? color : "text-neutral-500"}`}>
+        {value && rowQueue(...rows).length ? (
+          <Link href={`/review?${new URLSearchParams(query)}`} className="inline-block min-w-8 py-3" aria-label={`${label}: ${title} ${value}, təkrar et`}>{value}</Link>
+        ) : value}
+      </td>
+    );
+  });
+}
+
+// Söz dəstələri cədvəli (Anki kimi): ada basanda test üçün seçilir
+function HomeDecks({ decks, words, review, learnedIds, selected, allValue, mistakesValue, mistakeCount, onSelect }: Props) {
+  const today = dayString();
+  const groups = deckTable(words, seed(review, learnedIds, today), today);
+  const current = decks.find((d) => d.name === selected)?.category ?? groups[0]?.name;
+  const [toggled, setToggled] = useState<Record<string, boolean>>({});
+
+  const directions = (list: DeckCard[]) => (
+    <td className="hidden whitespace-nowrap pr-3 text-right text-xs tabular-nums text-neutral-500 sm:table-cell">
+      {percent(list, "enaz")}% · {percent(list, "azen")}%
+    </td>
+  );
+  const pick = (value: string, label: string, bold = false) => (
+    <button type="button" aria-pressed={selected === value} onClick={() => onSelect(value)}
+      className={`cursor-pointer py-3 text-left underline-offset-4 hover:underline ${bold ? "font-semibold" : ""} ${selected === value ? "underline" : ""}`}>
+      {label}
+    </button>
+  );
+  const tone = (value: string) => `border-b border-neutral-800 ${selected === value ? "bg-neutral-800" : ""}`;
+
+  return (
+    <div className="card !p-3">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="border-b border-neutral-800 text-xs text-neutral-500">
+            <th scope="col" className="py-2 text-left">Dəstə</th>
+            <th scope="col" className="hidden pr-3 text-right sm:table-cell">EN→AZ · AZ→EN</th>
+            {COLUMNS.map(([key, title]) => <th scope="col" key={key} className="px-1 py-2 text-right">{title}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {groups.map((g) => {
+            const shown = toggled[g.name] ?? g.name === current;
+            const label = categoryLabel(g.name);
+            const inGroup = decks.filter((d) => d.category === g.name);
+            return (
+              <React.Fragment key={g.name}>
+                <tr className="border-b border-neutral-800">
+                  <th scope="row" className="text-left font-normal">
+                    <button type="button" aria-expanded={shown} className="cursor-pointer py-3 text-left"
+                      onClick={() => setToggled((t) => ({ ...t, [g.name]: !shown }))}>
+                      <span aria-hidden className="inline-block w-5 text-neutral-500">{shown ? "▾" : "▸"}</span>
+                      <span className="font-semibold">{label}</span>
+                      <span className="ml-2 whitespace-nowrap text-xs text-neutral-500">{g.words} söz</span>
+                    </button>
+                  </th>
+                  {directions(inGroup)}
+                  <Numbers rows={[g]} query={{ group: g.name }} label={label} />
+                </tr>
+                {shown && g.children.map((c) => {
+                  const info = inGroup.find((d) => d.range === c.name || d.name === c.name);
+                  if (!info) return null;
+                  const childName = c.name.replace(/^★ /, "");
+                  return (
+                    <tr key={c.name} className={tone(info.name)}>
+                      <th scope="row" className="pl-5 text-left font-normal">{pick(info.name, childName)}</th>
+                      {directions([info])}
+                      <Numbers rows={[c]} query={{ group: g.name, deck: c.name }} label={`${label} ${childName}`} />
+                    </tr>
+                  );
+                })}
+              </React.Fragment>
+            );
+          })}
+          <tr className={tone(mistakesValue)}>
+            <th scope="row" className="text-left font-normal">
+              {pick(mistakesValue, "Səhv etdiklərim", true)}
+              <span className="ml-2 whitespace-nowrap text-xs text-neutral-500">{mistakeCount} söz</span>
+            </th>
+            <td className="hidden sm:table-cell" />
+            <td colSpan={3} />
+          </tr>
+          <tr className={selected === allValue ? "bg-neutral-800" : ""}>
+            <th scope="row" className="text-left font-normal">{pick(allValue, "Bütün sözlər", true)}</th>
+            <td className="hidden sm:table-cell" />
+            <Numbers rows={groups} query={{ all: "1" }} label="Bütün sözlər" />
+          </tr>
+        </tbody>
+      </table>
     </div>
   );
 }
