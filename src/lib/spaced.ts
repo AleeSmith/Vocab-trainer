@@ -5,8 +5,9 @@ export { Rating, type Grade };
 
 // Yığcam saxlanılır: hesabdakı irəliləyiş 300 000 simvoldan böyük ola bilməz.
 // due və l: YYYY-MM-DD (cihazın yerli günü); s: yadda qalma müddəti (gün); d: çətinlik; l: sonuncu cavab günü.
-// s olmayan kart yeni sözdür. box (1-5) köhnə versiyası açıq qalan cihazlar kartı atmasın deyə yazılır.
-export type Card = { box: number; due: string; s?: number; d?: number; l?: string };
+// s olmayan kart yeni sözdür. f: sonuncu cavab səhvdir; n: ilk dəfə soruşulduğu gün (gündəlik hədd üçün).
+// box (1-5) köhnə versiyası açıq qalan cihazlar kartı atmasın deyə yazılır.
+export type Card = { box: number; due: string; s?: number; d?: number; l?: string; f?: 1; n?: string };
 export type Deck = Record<number, Card>; // söz ID -> kart
 
 export const LEITNER_KEY = "vocab_leitner"; // köhnə ad qalır ki, irəliləyiş itməsin
@@ -46,10 +47,14 @@ function toFsrs(card: Card, today: string): FsrsCard {
 
 // Cavabdan sonrakı kart və sözün neçə gün sonra qayıdacağı
 export function schedule(card: Card, grade: Grade, today: string): { card: Card; days: number } {
-  const next = scheduler.next(toFsrs(card, today), noon(today), grade).card;
+  const before = toFsrs(card, today);
+  const next = scheduler.next(before, noon(today), grade).card;
   // Kitabxana həddi bir-iki gün keçə bilər (məs. 366), ona görə ayrıca məhdudlaşdırılır
   const days = Math.min(MAX_DAYS, Math.max(1, next.scheduled_days));
-  return { card: { box: boxFor(days), due: addDays(today, days), s: round(next.stability), d: round(next.difficulty), l: today }, days };
+  const result: Card = { box: boxFor(days), due: addDays(today, days), s: round(next.stability), d: round(next.difficulty), l: today };
+  if (grade === Rating.Again) result.f = 1;
+  if (before.state === State.New) result.n = today;
+  return { card: result, days };
 }
 
 // Öyrənilmiş, amma hələ təkrarda olmayan sözləri bu günə yeni kart kimi əlavə edir
@@ -93,6 +98,8 @@ export function parseDeck(raw: string | null): Deck {
       if (typeof s === "number" && s > 0 && typeof d === "number" && d >= 1 && d <= 10 && typeof l === "string" && DAY.test(l)) {
         Object.assign(clean, { s, d, l });
       }
+      if (card.f === 1) clean.f = 1;
+      if (typeof card.n === "string" && DAY.test(card.n)) clean.n = card.n;
       deck[Number(id)] = clean;
     }
     return deck;

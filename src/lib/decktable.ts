@@ -1,0 +1,53 @@
+// «Təkrar» cədvəli (Anki kimi): hər qrup və dəstə üçün Yeni / Təkrar / Vaxtı çatıb sözləri
+import { TEACHER_WORD_ID } from "@/app/questions";
+import { dueIds, upgrade, type Deck } from "@/lib/spaced";
+
+export const NEW_PER_DAY = 20; // hər qrup üçün gündəlik yeni söz həddi
+export const TEACHER_GROUP = "Müəllim";
+
+export type Row = { name: string; words: number; fresh: number[]; again: number[]; due: number[] };
+export type Group = Row & { children: Row[] };
+
+type Item = { id: number; deck: string };
+
+// "Verbs 51-100" -> qrup "Verbs", dəstə "51-100"; müəllimin dəstələri bir qrupdadır
+function split({ id, deck }: Item): [string, string] {
+  if (id >= TEACHER_WORD_ID) return [TEACHER_GROUP, deck];
+  const match = /^(.*) (\d+-\d+)$/.exec(deck);
+  return match ? [match[1], match[2]] : [deck, deck];
+}
+
+export function deckTable(words: Item[], deck: Deck, today: string): Group[] {
+  const order = new Map(dueIds(deck, today).map((id, i) => [id, i]));
+  const groups = new Map<string, Map<string, number[]>>();
+  for (const word of words) {
+    const [group, child] = split(word);
+    const children = groups.get(group) ?? new Map<string, number[]>();
+    groups.set(group, children.set(child, [...(children.get(child) ?? []), word.id]));
+  }
+
+  const isNew = (id: number) => !deck[id] || upgrade(deck[id]).s === undefined;
+  return Array.from(groups, ([name, children]) => {
+    const all = Array.from(children.values()).flat();
+    const left = Math.max(0, NEW_PER_DAY - all.filter((id) => deck[id]?.n === today).length);
+    const row = (title: string, ids: number[]): Row => {
+      const waiting = ids.filter((id) => !isNew(id) && order.has(id)).sort((a, b) => order.get(a)! - order.get(b)!);
+      return {
+        name: title,
+        words: ids.length,
+        // Əvvəlcə ana səhifədə öyrənilmiş (kartı olan) sözlər, sonra qalanlar
+        fresh: ids.filter(isNew).sort((a, b) => Number(!deck[a]) - Number(!deck[b])).slice(0, left),
+        again: waiting.filter((id) => deck[id].f === 1),
+        due: waiting.filter((id) => deck[id].f !== 1),
+      };
+    };
+    return { ...row(name, all), children: Array.from(children, ([child, ids]) => row(child, ids)) };
+  });
+}
+
+// Sessiyanın sırası: səhvlər, vaxtı çatanlar, yenilər
+export const rowQueue = (...rows: Row[]) => [
+  ...rows.flatMap((r) => r.again),
+  ...rows.flatMap((r) => r.due),
+  ...rows.flatMap((r) => r.fresh),
+];
