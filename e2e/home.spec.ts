@@ -11,3 +11,27 @@ test("ana səhifədə dəstə cədvəli: seçim, rəqəmdən Təkrar sessiyası"
   await page.getByRole("link", { name: "Fellər 51-100: Yeni 20, təkrar et" }).click();
   await expect(page.getByText("Qalıb: 20")).toBeVisible();
 });
+
+test("telefonda cədvəl Başla düyməsinin altındadır, qeydiyyat düyməsi ilk ekrandadır", async ({ page, api }, info) => {
+  test.skip(info.project.name !== "telefon");
+  await page.goto("/");
+  const signup = await page.getByRole("button", { name: "Qeydiyyatdan keç" }).boundingBox();
+  expect(signup!.y + signup!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+  signIn(api);
+  await page.reload();
+  const decks = await page.getByRole("heading", { name: "Söz dəstələri" }).boundingBox();
+  const settings = await page.getByRole("heading", { name: "Test ayarları" }).boundingBox();
+  expect(decks!.y).toBeLessThan(settings!.y);
+});
+
+test("rəqəm yalnız öz sütununun sözlərini açır", async ({ page, api }) => {
+  signIn(api);
+  await page.addInitScript(() => {
+    const today = new Date().toLocaleDateString("en-CA");
+    const card = { box: 2, due: today, s: 3, d: 5, l: "2026-12-01" };
+    localStorage.setItem("vocab_leitner", JSON.stringify({ 1: card, 2: { ...card, f: 1 }, 3: card }));
+  });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Sifətlər 1-50: Vaxtı çatıb 2, təkrar et" }).click();
+  await expect(page.getByText("Qalıb: 2", { exact: true })).toBeVisible();
+});

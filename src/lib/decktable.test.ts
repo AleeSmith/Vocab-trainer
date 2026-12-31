@@ -43,5 +43,9 @@ describe("Təkrar cədvəli", () => {
     expect(queueFromQuery(groups, "?all=1")).toHaveLength(NEW_PER_DAY + 1);
     expect(queueFromQuery(groups, "?group=yox")).toBeNull();
     expect(queueFromQuery(groups, "")).toBeNull();
+    const mixed = deckTable(words, { 1: reviewed, 2: { ...reviewed, f: 1 } }, today);
+    expect(queueFromQuery(mixed, "?group=Verbs&column=due")).toEqual([1]);
+    expect(queueFromQuery(mixed, "?group=Verbs&deck=1-50&column=again")).toEqual([2]);
+    expect(queueFromQuery(mixed, "?all=1&column=fresh")).toHaveLength(NEW_PER_DAY + 1);
   });
 });

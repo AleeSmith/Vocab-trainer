@@ -48,14 +48,17 @@ export function deckTable(words: Item[], deck: Deck, today: string): Group[] {
 // Cədvəlin rəngli sütunları
 export const COLUMNS = [["fresh", "Yeni", "text-blue-600"], ["again", "Təkrar", "text-rose-600"], ["due", "Vaxtı çatıb", "text-emerald-600"]] as const;
 
-// Ünvandan (?group=Verbs&deck=1-50 və ya ?all=1) açılacaq sessiya; tapılmasa null
+// Ünvandan (?group=Verbs&deck=1-50 və ya ?all=1) açılacaq sessiya; tapılmasa null.
+// column verilibsə (fresh / again / due), yalnız həmin sütunun sözləri
 export function queueFromQuery(groups: Group[], search: string): number[] | null {
   const query = new URLSearchParams(search);
-  if (query.has("all")) return rowQueue(...groups);
+  const column = COLUMNS.find(([key]) => key === query.get("column"))?.[0];
+  const pick = (...rows: Row[]) => (column ? rows.flatMap((r) => r[column]) : rowQueue(...rows));
+  if (query.has("all")) return pick(...groups);
   const group = groups.find((g) => g.name === query.get("group"));
   const name = query.get("deck");
   const row = name === null ? group : group?.children.find((c) => c.name === name);
-  const queue = row ? rowQueue(row) : [];
+  const queue = row ? pick(row) : [];
   return queue.length ? queue : null;
 }
 

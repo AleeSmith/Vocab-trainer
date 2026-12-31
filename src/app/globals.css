@@ -161,6 +161,16 @@ html[data-game] {
 .auth-links button, .auth-links a { text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .auth-links button:hover, .auth-links a:hover { color: var(--text); }
 
+/* Telefonda bəzək hissəsi kiçilir ki, qeydiyyat düyməsi ilk ekranda görünsün */
+@media (max-width: 899px) {
+  .auth { gap: 0.75rem; }
+  .auth-words { height: 88px; }
+  .auth-words::before, .auth-words::after { height: 12px; }
+  .auth-intro h1 { font-size: 1.5rem; margin: 0.4rem 0 0; }
+  .auth-intro p { display: none; }
+  .auth-form { padding: 1.25rem; gap: 0.6rem; }
+}
+
 @media (min-width: 900px) {
   .auth { grid-template-columns: 34% 1fr minmax(300px, 380px); gap: 3rem; align-items: center; align-content: stretch; padding: 1.5rem 3.5rem 1.5rem 0; }
   .auth-words { height: 72dvh; min-height: 440px; border-radius: 0 28px 28px 0; }
@@ -175,7 +185,7 @@ html[data-game] {
 .wide-only { display: none; }
 
 /* Əsas səhifə */
-.home { display: grid; gap: 1.25rem; padding: 1rem; max-width: 1440px; margin-inline: auto; grid-template-areas: "hero" "side" "decks"; align-items: start; }
+.home { display: grid; gap: 1.25rem; padding: 1rem; max-width: 1440px; margin-inline: auto; grid-template-areas: "hero" "decks" "side"; align-items: start; }
 .home h2 { font-weight: 700; }
 .hero { position: relative; grid-area: hero; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem; background: #0f172a; color: #ffffff; border-radius: 22px; }
 .hero h1 { font-size: 1.8rem; font-weight: 700; margin-block: 0.25rem; }

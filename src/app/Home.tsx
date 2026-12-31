@@ -124,14 +124,14 @@ export default function Home(props: Props) {
 const percent = (decks: DeckCard[], key: "enaz" | "azen") =>
   Math.floor((decks.reduce((n, d) => n + d[key], 0) / Math.max(1, decks.reduce((n, d) => n + d.total, 0))) * 100);
 
-// Rəqəmə basanda həmin dəstənin «Təkrar» sessiyası açılır
+// Rəqəmə basanda həmin dəstənin yalnız o sütundakı sözləri «Təkrar»da açılır
 function Numbers({ rows, query, label }: { rows: TableRow[]; query: Record<string, string>; label: string }) {
   return COLUMNS.map(([key, title, color]) => {
     const value = rows.reduce((n, r) => n + r[key].length, 0);
     return (
       <td key={key} className={`px-1 text-right font-bold tabular-nums ${value ? color : "text-neutral-500"}`}>
         {value && rowQueue(...rows).length ? (
-          <Link href={`/review?${new URLSearchParams(query)}`} className="inline-block min-w-8 py-3" aria-label={`${label}: ${title} ${value}, təkrar et`}>{value}</Link>
+          <Link href={`/review?${new URLSearchParams({ ...query, column: key })}`} className="inline-block min-w-8 py-3" aria-label={`${label}: ${title} ${value}, təkrar et`}>{value}</Link>
         ) : value}
       </td>
     );
