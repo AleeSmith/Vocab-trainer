@@ -10,7 +10,6 @@ import { PLANS, yearly } from "./plans";
 export default function PlansPage() {
   const [tab, setTab] = useState(0);
   const [annual, setAnnual] = useState(false);
-  const amount = (monthly: string) => (annual ? yearly(monthly) : monthly);
 
   return (
     <Page title="Planlar">
@@ -45,17 +44,10 @@ export default function PlansPage() {
               <p className="text-2xl font-extrabold">Razılaşma ilə</p>
             ) : (
               <p>
-                {plan.launch && (
-                  <>
-                    <s className="mr-2 text-lg text-neutral-500 tabular-nums"><span className="sr-only">Rəsmi qiymət: </span>{amount(plan.price)} ₼</s>
-                    <span className="sr-only">Açılış qiyməti: </span>
-                  </>
-                )}
-                <span className="text-4xl font-extrabold tabular-nums">{amount(plan.launch ?? plan.price)} ₼</span>{" "}
+                <span className="text-4xl font-extrabold tabular-nums">{annual ? yearly(plan.price) : plan.price} ₼</span>{" "}
                 <span className="text-sm text-neutral-500">{plan.price === "0" ? "həmişəlik" : annual ? "ildə" : "ayda"}</span>
               </p>
             )}
-            {plan.launch && <p className="text-xs font-bold text-emerald-600">Açılış qiyməti</p>}
             <ul className="flex-1 space-y-2 text-sm">
               {plan.features.map((f) => (
                 <li key={f.text} className="flex gap-2">
