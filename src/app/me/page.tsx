@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Card, Page, StudentReport, type Report } from "@/app/Report";
+import StreakCalendar from "@/components/StreakCalendar";
 
 type Data = {
   info: { role: "student" | "teacher"; isAdmin: boolean; teacher: string | null };
@@ -53,6 +54,7 @@ export default function MyResultsPage() {
         <p role="status" className="text-sm text-neutral-400">{error || "Yüklənir..."}</p>
       ) : (
         <>
+          <StreakCalendar />
           <StudentReport report={data.report} statsUrl="/api/stats" />
           {data.info.role === "student" && !data.info.isAdmin && (
             <Card title={data.group ? `Qrupum: ${data.group.name}` : "Müəllim qrupu"}>

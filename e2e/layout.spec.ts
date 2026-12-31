@@ -1,6 +1,6 @@
 import { asGuest, expect, overflow, test } from "./fixtures";
 
-for (const path of ["/", "/review", "/cards", "/learn", "/tests", "/live"]) {
+for (const path of ["/", "/review", "/cards", "/learn", "/search", "/tests", "/live"]) {
   test(`${path} səhifəsi ekrandan daşmır`, async ({ page }) => {
     await asGuest(page);
     await page.goto(path);

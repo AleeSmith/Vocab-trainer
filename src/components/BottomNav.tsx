@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 
 const ITEMS = [
   ["/", "🏠", "Ana səhifə"],
+  ["/search", "🔎", "Axtar"],
   ["/review", "🔁", "Təkrar"],
   ["/me", "📊", "Nəticələrim"],
 ] as const;

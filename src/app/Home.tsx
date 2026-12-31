@@ -6,6 +6,7 @@ import Link from "next/link";
 import { categoryLabel, type DeckInfo } from "@/app/DeckPicker";
 import ShineBorder from "@/components/magicui/ShineBorder";
 import { DAILY_GOAL } from "@/lib/daily";
+import WordOfDay from "@/app/WordOfDay";
 
 type Row = { place: number; nickname: string; points: number; is_me: boolean };
 
@@ -74,6 +75,7 @@ export default function Home(props: Props) {
 
   return (
     <div className="home">
+      <div className="home-top">
       <section className="hero">
         <ShineBorder colors={["#93c5fd", "#ffffff", "#c4b5fd"]} />
         <div className="min-w-0">
@@ -90,6 +92,9 @@ export default function Home(props: Props) {
           {position > 0 ? "Davam et →" : "Başla →"}
         </button>
       </section>
+
+      <WordOfDay />
+      </div>
 
       <section className="decks space-y-3">
         <h2>Söz dəstələri</h2>
@@ -132,6 +137,7 @@ export default function Home(props: Props) {
         <div className="panel space-y-2">
           <h2>Əlavə məşqlər</h2>
           <nav aria-label="Əlavə məşqlər" className="grid gap-2 text-sm">
+            <Link href="/search" className="btn btn-secondary justify-start">🔎 Söz axtarışı</Link>
             <Link href="/learn" className="btn btn-secondary justify-start">🎓 Öyrən</Link>
             <Link href="/cards" className="btn btn-secondary justify-start">🃏 Flaş kartlar</Link>
             <Link href="/live" className="btn btn-secondary justify-start">🎮 Canlı sinif oyunu</Link>
