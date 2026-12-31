@@ -13,7 +13,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="az" data-game={GAME ? "" : undefined} className={`${inter.variable} ${GAME ? handjet.variable : ""} h-full antialiased`}>
+    <html lang="az" suppressHydrationWarning data-game={GAME ? "" : undefined} className={`${inter.variable} ${GAME ? handjet.variable : ""} h-full antialiased`}>
+      <head>
+        {/* Seçilmiş rejim ilk çəkilişdən əvvəl tətbiq olunur ki, ekran yanıb-sönməsin */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("vocab_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}` }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

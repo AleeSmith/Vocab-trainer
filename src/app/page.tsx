@@ -10,6 +10,10 @@ import AuthScreen, { type Account } from "@/app/AuthScreen";
 import FeedbackButton from "@/components/feedback/FeedbackButton";
 import RatingCard from "@/components/feedback/RatingCard";
 import { canAsk } from "@/lib/feedback";
+import RoundSummary from "@/app/RoundSummary";
+import BottomNav from "@/components/BottomNav";
+import ThemeToggle from "@/components/ThemeToggle";
+import { addAnswer, DAILY_GOAL, DAILY_KEY, emptyDay, readDaily, roundCount, roundDone, type Daily } from "@/lib/daily";
 import Link from "next/link";
 import Arena from "@/app/Arena";
 import SettingsPanel from "@/app/SettingsPanel";
@@ -17,7 +21,7 @@ import { GAME } from "@/app/game";
 import { speak } from "@/lib/practice";
 import { CLEAR_STREAK_TARGET, cleanMistakes, countDay, directionOf, updateMistakes, visibleStreak, type Learned, type MistakeStreaks, type Streak } from "@/app/quiz/logic";
 import { EMPTY_PROGRESS, useProgressSync, type Progress } from "@/app/progress";
-import { LEITNER_KEY, parseDeck, type Deck } from "@/lib/spaced";
+import { dayString, LEITNER_KEY, parseDeck, type Deck } from "@/lib/spaced";
 import { buildOptions, isCorrect, pickKind, sentenceFor, DIRECTIONS, FORMATS, KIND_LABEL, KIND_TIME_MS, TEACHER_WORD_ID, type Direction, type Format, type Kind } from "@/app/questions";
 
 type WordItem = {
@@ -77,6 +81,8 @@ export default function HomePage() {
   const [sessionScore, setSessionScore] = useState<number>(0);
   const [answered, setAnswered] = useState<number>(0); // bu məşqdə cavablanan sual sayı
   const [askRating, setAskRating] = useState<boolean>(false); // «Məşq necə keçdi?» kartı
+  const [daily, setDaily] = useState<Daily>(() => emptyDay(""));
+  const [summary, setSummary] = useState<boolean>(false); // 50-lik dövrə bitdi
 
   const [mode, setMode] = useState<Mode>("normal");
   const [isStarted, setIsStarted] = useState<boolean>(false); // test «Başla» ilə açılır
@@ -107,6 +113,7 @@ export default function HomePage() {
 
     setSelectedDeck(localStorage.getItem(DECK_KEY) || "All");
     try {
+      setDaily(readDaily(localStorage.getItem(DAILY_KEY), dayString()));
       setReviewDeck(parseDeck(localStorage.getItem(LEITNER_KEY)));
       setPositions(JSON.parse(localStorage.getItem(POSITIONS_KEY) || "{}") ?? {});
       const savedStreak = JSON.parse(localStorage.getItem(STREAK_KEY) || "null");
@@ -296,6 +303,8 @@ export default function HomePage() {
     if (!res?.ok) return;
     localStorage.removeItem(NICKNAME_KEY);
     if (saved) applyProgress(EMPTY_PROGRESS);
+    localStorage.removeItem(DAILY_KEY);
+    setDaily(emptyDay(""));
     setNickname("");
     setAccount(null);
     setTeacherWords([]);
@@ -346,12 +355,15 @@ export default function HomePage() {
     setCardNo((n) => n + 1);
     setAnswered(0);
     setAskRating(false);
+    setSummary(false);
+    setResult(null);
     setIsStarted(true);
   };
 
   // Sual yalnız məşqdən «✕ Çıx» ilə çıxanda verilir
   const handleExit = () => {
     setIsStarted(false);
+    setSummary(false);
     setResult(null);
     setAskRating(canAsk(answered));
   };
@@ -431,6 +443,14 @@ export default function HomePage() {
     const { streaks, note } = updateMistakes(mistakeStreaks, currentWord.id, correct);
     saveMistakeStreaks(streaks);
     countToday();
+    const today = addAnswer(daily, dayString(), currentWord.id, correct);
+    setDaily(today);
+    try {
+      localStorage.setItem(DAILY_KEY, JSON.stringify(today));
+    } catch {
+      // Storage kvotası xətasını ötür
+    }
+    if (roundDone(today)) setSummary(true);
     if (value !== TIMED_OUT) setAnswered((n) => n + 1);
     setResult({ correct, timedOut: value === TIMED_OUT, answer: value, en: currentWord.en, az: currentWord.az, note });
     setAnswerNo((n) => n + 1);
@@ -459,7 +479,7 @@ export default function HomePage() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !currentWord) return;
       const target = e.target as HTMLElement;
-      if (target.closest("input, textarea, select, dialog")) return;
+      if (target.closest("input, textarea, select, dialog") || summary) return;
       if (isWaiting) {
         if (e.key === "Enter" && !target.closest("button")) handleStart();
         return;
@@ -525,6 +545,7 @@ export default function HomePage() {
   );
 
   const learnedCount = learnedIds.filter((id) => id < TEACHER_WORD_ID).length;
+  const todayTotal = daily.day && daily.day === dayString() ? daily.total : 0; // ön-render zamanı tarix oxunmur
 
   if (!isAuthReady) {
     return <main className="quest min-h-dvh" />;
@@ -547,6 +568,7 @@ export default function HomePage() {
       <div className="auth-brand">Extere<i>um</i></div>
       <div className="topbar-links">
         <Leaderboard onOpenChange={setIsPickerOpen} />
+        <ThemeToggle />
         {account && <span className="wide-only topbar-name">{displayName}</span>}
         <span className="wide-only">{accountLinks}</span>
       </div>
@@ -573,6 +595,7 @@ export default function HomePage() {
           position={currentIndex}
           total={activeDeck === MISTAKES_DECK ? mistakeIds.length : filteredWords.length}
           learned={learnedCount}
+          today={todayTotal}
           streak={visibleStreak(streak)}
           onSelect={handleDeckChange}
           onStart={handleStart}
@@ -581,13 +604,14 @@ export default function HomePage() {
         />
         <footer className="phone-only flex flex-wrap justify-center gap-4 pb-6 text-xs text-neutral-400">{accountLinks}</footer>
         <div className="flex justify-center pb-6"><FeedbackButton /></div>
+        <BottomNav />
       </main>
     );
   }
 
-  const progress = currentWord
-    ? ((currentIndex + 1) / filteredWords.length) * 100
-    : 0;
+  // Zolaq 50-lik dövrəni göstərir
+  const inRound = summary ? DAILY_GOAL : roundCount({ ...daily, total: todayTotal });
+  const progress = (inRound / DAILY_GOAL) * 100;
 
   return (
     <main className={`qgame min-h-dvh bg-neutral-950 text-neutral-100 ${GAME ? "flex justify-center px-4 py-2 sm:items-center" : ""}`}>
@@ -604,8 +628,8 @@ export default function HomePage() {
           <div className="focus-bar">
             <button type="button" onClick={handleExit} className="chip">✕ Çıx</button>
             <span className="meter"><i style={{ width: `${progress}%` }} /></span>
-            <span className="text-sm text-neutral-500 tabular-nums">
-              {currentWord ? currentIndex + 1 : 0} / {filteredWords.length}
+            <span className="text-sm text-neutral-500 tabular-nums" title="Gündəlik hədəf">
+              {inRound} / {DAILY_GOAL}
             </span>
           </div>
         )}
@@ -640,7 +664,7 @@ export default function HomePage() {
 
         {/* Əvvəlki sualın nəticəsi */}
         <div aria-live="polite">
-          {result && (
+          {result && !summary && (
             <div className={`qresult rounded-2xl border px-4 py-3 text-sm ${result.correct ? "border-emerald-600 text-emerald-300" : "border-rose-600 text-rose-300"}`}>
               <p>
                 Əvvəlki sual: {result.correct ? "Doğru ✓" : result.timedOut ? "Vaxt bitdi ✗" : `Səhv ✗ (cavabınız: ${result.answer})`}
@@ -654,7 +678,9 @@ export default function HomePage() {
           )}
         </div>
 
-        {!currentWord ? (
+        {summary ? (
+          <RoundSummary daily={daily} words={allWords} onMore={handleStart} onHome={handleExit} />
+        ) : !currentWord ? (
           <div className="space-y-6 py-16 text-center">
             <p className="text-neutral-300">
               {format === "cloze" && deckWords.length > 0
@@ -793,7 +819,7 @@ export default function HomePage() {
         )}
 
         <footer className="text-center text-xs text-neutral-500">
-          {`Öyrənilib ${learnedCount}/${baseWords.length} · Sessiyada doğru ${sessionScore}`}
+          {`Bu gün ${todayTotal} söz · Sessiyada doğru ${sessionScore}`}
           {GAME && <span className="mt-2 flex flex-wrap justify-center gap-4 text-neutral-400">{accountLinks}</span>}
         </footer>
       </div>

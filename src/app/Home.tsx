@@ -4,6 +4,8 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { categoryLabel, type DeckInfo } from "@/app/DeckPicker";
+import ShineBorder from "@/components/magicui/ShineBorder";
+import { DAILY_GOAL } from "@/lib/daily";
 
 type Row = { place: number; nickname: string; points: number; is_me: boolean };
 
@@ -22,6 +24,7 @@ type Props = {
   learned: number;
   streak: number;
   onSelect: (deck: string) => void;
+  today: number; // bu gün cavablanan söz
   onStart: () => void;
   onRestart: () => void;
   settings: React.ReactNode;
@@ -72,11 +75,12 @@ export default function Home(props: Props) {
   return (
     <div className="home">
       <section className="hero">
+        <ShineBorder colors={["#93c5fd", "#ffffff", "#c4b5fd"]} />
         <div className="min-w-0">
           <p>{position > 0 ? "Qaldığın yerdən davam et" : "Seçilmiş dəstə"}</p>
           <h1>{title}</h1>
           <p>
-            {empty ? "Bu dəstədə söz yoxdur" : `${position + 1} / ${total} söz`}
+            {empty ? "Bu dəstədə söz yoxdur" : props.today >= DAILY_GOAL ? `Bugünkü hədəf tamamlandı ✓ (${props.today} söz)` : `Bu gün: ${props.today} / ${DAILY_GOAL} söz`}
             {position > 0 && (
               <button type="button" onClick={props.onRestart} className="hero-reset">↺ Əvvəldən başla</button>
             )}
@@ -90,7 +94,7 @@ export default function Home(props: Props) {
       <section className="decks space-y-3">
         <h2>Söz dəstələri</h2>
         <div className="grid grid-cols-2 gap-3">
-          {tile(allValue, "Bütün sözlər", `${decks.filter((d) => d.category !== "Müəllim").reduce((n, d) => n + d.total, 0)} söz`)}
+          {tile(allValue, "Bütün sözlər", "Hamısı")}
           {tile(mistakesValue, "Səhv etdiklərim", `${mistakeCount} söz`)}
         </div>
         <div role="group" aria-label="Bölmə" className="flex flex-wrap gap-2">
