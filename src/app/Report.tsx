@@ -4,6 +4,8 @@ import Link from "next/link";
 import wordsData from "@/app/data/words.json";
 import Timeline from "@/components/Charts";
 import FeedbackButton from "@/components/feedback/FeedbackButton";
+import BottomNav from "@/components/BottomNav";
+import ThemeToggle from "@/components/ThemeToggle";
 import DeckCompletion from "@/components/DeckCompletion";
 
 export type Daily = { day: string; answers: number }[];
@@ -31,10 +33,14 @@ export function Page({ title, children, feedback = true }: { title: string; chil
       <div className="mx-auto w-full max-w-4xl space-y-4">
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-semibold">{title}</h1>
-          <Link href="/" className="btn btn-secondary btn-sm shrink-0">← Proqrama qayıt</Link>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Link href="/" className="btn btn-secondary btn-sm shrink-0">← Proqrama qayıt</Link>
+          </div>
         </div>
         {children}
         {feedback && <div className="flex justify-center pt-4"><FeedbackButton /></div>}
+        {feedback && <BottomNav />}
       </div>
     </main>
   );
