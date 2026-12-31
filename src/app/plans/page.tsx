@@ -27,7 +27,7 @@ export default function PlansPage() {
           <section key={plan.name} aria-label={plan.name}
             className={`card relative flex flex-col gap-3 ${plan.popular ? "!border-2 !border-blue-600" : ""}`}>
             {plan.popular && (
-              <span className="absolute -top-3 left-4 rounded-full bg-blue-600 px-3 py-0.5 text-xs font-bold text-white">Ən sərfəli</span>
+              <span className="absolute -top-3 left-4 rounded-full bg-blue-600 px-3 py-0.5 text-xs font-bold text-[#fff]">Ən sərfəli</span>
             )}
             <h2 className="text-lg font-bold">{plan.name}</h2>
             <p>
