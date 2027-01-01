@@ -24,6 +24,7 @@ type Props = {
   mistakesValue: string;
   mistakeCount: number;
   teacher: boolean; // müəllim və ya admin hesabı
+  admin: boolean;
   title: string;
   position: number;
   total: number;
@@ -140,11 +141,24 @@ function Numbers({ rows, query, label }: { rows: TableRow[]; query: Record<strin
 }
 
 // Söz dəstələri cədvəli (Anki kimi): ada basanda test üçün seçilir
-function HomeDecks({ decks, words, review, learnedIds, selected, allValue, mistakesValue, mistakeCount, teacher, onSelect }: Props) {
+function HomeDecks({ decks, words, review, learnedIds, selected, allValue, mistakesValue, mistakeCount, teacher, admin, onSelect }: Props) {
   const today = dayString();
   const groups = deckTable(words, seed(review, learnedIds, today), today);
   const current = decks.find((d) => d.name === selected)?.category ?? groups[0]?.name;
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
+  // Admində hazır dəstələr hələlik bağlı açılır
+  const [ready, setReady] = useState<boolean | null>(null);
+  const showReady = ready ?? !admin;
+  // Öz boş dəstələri də görünsün: sözü olmayan dəstə söz siyahısından tapılmır
+  const [mine, setMine] = useState<{ id: string; name: string; words: unknown[] }[]>([]);
+  useEffect(() => {
+    if (!teacher) return;
+    fetch("/api/teacher?decks=1")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => Array.isArray(data) && setMine(data))
+      .catch(() => {});
+  }, [teacher]);
+  const emptyDecks = mine.filter((d) => d.words?.length === 0);
 
   const directions = (list: DeckCard[]) => (
     <td className="hidden whitespace-nowrap pr-3 text-right text-xs tabular-nums text-neutral-500 sm:table-cell">
@@ -189,8 +203,15 @@ function HomeDecks({ decks, words, review, learnedIds, selected, allValue, mista
           </tr>
         </thead>
         <tbody>
-          {category(SYSTEM_TITLE)}
-          {groups.filter((g) => g.name !== TEACHER_GROUP).map((g) => {
+          <tr className="border-b border-neutral-800">
+            <th scope="colgroup" colSpan={5} className="text-left">
+              <button type="button" aria-expanded={showReady} onClick={() => setReady(!showReady)}
+                className="cursor-pointer pb-1 pt-4 text-left text-xs font-bold uppercase tracking-wide text-neutral-400">
+                <span aria-hidden className="inline-block w-5">{showReady ? "▾" : "▸"}</span>{SYSTEM_TITLE}
+              </button>
+            </th>
+          </tr>
+          {showReady && groups.filter((g) => g.name !== TEACHER_GROUP).map((g) => {
             const shown = toggled[g.name] ?? g.name === current;
             const label = categoryLabel(g.name);
             const inGroup = decks.filter((d) => d.category === g.name);
@@ -213,7 +234,16 @@ function HomeDecks({ decks, words, review, learnedIds, selected, allValue, mista
             );
           })}
           {category(TEACHER_TITLE)}
-          {own ? own.children.map((c) => child(own, c)) : (
+          {own?.children.map((c) => child(own, c))}
+          {emptyDecks.map((d) => (
+            <tr key={d.id} className="border-b border-neutral-800">
+              <td colSpan={5} className="py-3 pl-5">
+                {d.name} <span className="ml-2 text-xs text-neutral-500">0 söz</span>{" "}
+                <Link href="/teacher" className="ml-2 underline underline-offset-4">Söz əlavə edin</Link>
+              </td>
+            </tr>
+          ))}
+          {!own && emptyDecks.length === 0 && (
             <tr className="border-b border-neutral-800">
               <td colSpan={5} className="py-3 pl-5 text-neutral-500">
                 Hələ müəllim dəstəsi yoxdur.{" "}

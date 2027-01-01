@@ -46,3 +46,14 @@ test("cədvəldə hazır və müəllim dəstələri ayrı kateqoriyadır", async
   await page.getByRole("button", { name: "Unit 5", exact: true }).click();
   await expect(page.getByRole("button", { name: "Unit 5", exact: true })).toHaveAttribute("aria-pressed", "true");
 });
+
+test("admində hazır dəstələr bağlıdır, öz boş dəstəsi görünür", async ({ page, api }) => {
+  api["/api/auth"] = () => ({ json: { account: { name: "Sınaq", isAdmin: true, isTeacher: true } } });
+  api["/api/teacher"] = () => ({ json: [{ id: "d1", name: "test", groups: [], words: [] }] });
+  await page.goto("/");
+  await expect(page.getByText("test 0 söz")).toBeVisible();
+  await expect(page.getByRole("row", { name: /A1 səviyyəsi/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "Hazır dəstələr" }).click();
+  await expect(page.getByRole("row", { name: /A1 səviyyəsi/ }).first()).toBeVisible();
+  expect(await overflow(page)).toBeLessThanOrEqual(0);
+});
