@@ -60,7 +60,7 @@ function Game({ learned }: { learned: number[] }) {
   };
   const finished = round.pairs.length > 0 && matched.length === round.pairs.length;
   const cls = (picked: boolean, bad: boolean) =>
-    `${picked ? "!border-blue-600 !bg-blue-50" : ""} ${bad ? "!border-rose-500 !bg-rose-50" : ""}`;
+    `${picked ? "!border-blue-600 !bg-blue-50" : ""} ${bad ? "!border-rose-500 !bg-rose-50 anim-bad" : ""}`;
 
   return (
     <Page title="Cüt tap">

@@ -287,6 +287,37 @@ html:not([data-game]) {
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* ---- Hərəkətlər ---- */
+html:not([data-game]) {
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  /* Düymə basılması */
+  :is(.btn, .start, .hero > button, .navbtn, .chip, .auth-submit, .focus .ans > button) { transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s, scale .25s var(--ease); }
+  :is(.btn, .start, .hero > button, .navbtn, .chip, .auth-submit, .focus .ans > button):active:not(:disabled) { scale: .96; transition-duration: .06s; }
+  /* Doğru və səhv cavab */
+  .focus .ans > button[data-state="good"], .focus input[data-state="good"] { border-color: #10b981; background: var(--color-emerald-50, #ecfdf5); color: var(--color-emerald-300); }
+  .focus .ans > button[data-state="bad"], .focus input[data-state="bad"] { border-color: #f43f5e; background: var(--color-rose-50, #fff1f2); color: var(--color-rose-300); }
+  .anim-good, [data-state="good"] { animation: pop .4s var(--ease); }
+  .anim-bad, [data-state="bad"] { animation: shake .4s; }
+  .mark { width: 1.2rem; height: 1.2rem; margin-left: auto; flex: none; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 30; animation: draw .45s .1s var(--ease) backwards; }
+  /* Sayğac və zolaqlar */
+  .roll { display: inline-block; animation: roll .45s var(--ease); }
+  .meter i { transition: width .6s var(--ease); }
+  /* Seçim fonu düymədən düyməyə sürüşür */
+  .seg { position: relative; }
+  .seg > .pill { position: absolute; pointer-events: none; border-radius: 10px; background: var(--color-neutral-100); transition: translate .35s var(--ease); }
+  .seg > button { position: relative; z-index: 1; }
+  /* Pəncərə və açılan sətirlər */
+  dialog { opacity: 0; scale: .92; transition: opacity .2s, scale .3s var(--ease), overlay .3s allow-discrete, display .3s allow-discrete; }
+  dialog[open] { opacity: 1; scale: 1; }
+  @starting-style { dialog[open] { opacity: 0; scale: .92; } }
+  .anim-open { animation: open .3s var(--ease); }
+}
+@keyframes pop { 40% { scale: 1.05; } }
+@keyframes shake { 20% { translate: -7px 0; } 40% { translate: 6px 0; } 60% { translate: -4px 0; } 80% { translate: 2px 0; } }
+@keyframes draw { from { stroke-dashoffset: 30; } }
+@keyframes roll { from { opacity: 0; translate: 0 100%; } }
+@keyframes open { from { opacity: 0; translate: 0 -6px; } }
+
 /* ---- Qaranlıq rejim ---- */
 html[data-theme="dark"]:not([data-game]) {
   color-scheme: dark;

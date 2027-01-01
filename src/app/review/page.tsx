@@ -93,7 +93,7 @@ function DeckTable({ groups, onStart }: { groups: Group[]; onStart: (queue: numb
     </tr>
   );
   const child = (c: Row) => (
-    <tr key={c.name} className="border-b border-neutral-800">
+    <tr key={c.name} className="anim-open border-b border-neutral-800">
       <th scope="row" className="py-3 pl-9 text-left font-normal">{name(c, c.name.replace(/^★ /, ""), false)}</th>
       <Numbers values={values(c)} />
     </tr>
@@ -228,7 +228,7 @@ function Session({ start, rest, onMore, deck, words, onDeck, onExit }: SessionPr
           <div className="grid gap-2 sm:grid-cols-2">
             {options.map((o) => (
               <Button key={o} variant="secondary" size="lg" disabled={picked !== null}
-                className={picked !== null && o === word.az ? "!border-2 !border-emerald-600 !bg-emerald-100 !opacity-100" : picked === o ? "!border-2 !border-rose-600 !bg-rose-100 !opacity-100" : ""}
+                className={picked !== null && o === word.az ? "!border-2 !border-emerald-600 !bg-emerald-100 !opacity-100 anim-good" : picked === o ? "!border-2 !border-rose-600 !bg-rose-100 !opacity-100 anim-bad" : ""}
                 onClick={() => answer(o)}>{o}</Button>
             ))}
           </div>

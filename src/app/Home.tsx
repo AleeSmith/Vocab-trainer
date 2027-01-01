@@ -170,7 +170,7 @@ function HomeDecks({ decks, words, review, learnedIds, selected, allValue, mista
     if (!info) return null;
     const childName = c.name.replace(/^★ /, "");
     return (
-      <tr key={c.name} className={tone(info.name)}>
+      <tr key={c.name} className={`anim-open ${tone(info.name)}`}>
         <th scope="row" className="pl-5 text-left font-normal">{pick(info.name, childName)}</th>
         {directions([info])}
         <Numbers rows={[c]} query={{ group: g.name, deck: c.name }} label={`${categoryLabel(g.name)} ${childName}`} />

@@ -52,6 +52,7 @@ const TIMED_OUT = ""; // selectedOption: vaxt bitdi, heç nə seçilmədi
 type Mode = import("@/app/SettingsPanel").Mode;
 
 const baseWords = wordsData as WordItem[];
+const REVEAL_MS = 700;
 
 
 export default function HomePage() {
@@ -61,6 +62,10 @@ export default function HomePage() {
   const [account, setAccount] = useState<Account | null>(null);
   const [isAuthReady, setIsAuthReady] = useState<boolean>(false);
   const shownAtRef = useRef<number>(0); // cavab müddətini ölçmək üçün
+  // Seçilən cavab qısa müddət doğru/səhv rəngində göstərilir, sonra növbəti suala keçilir
+  const [flash, setFlash] = useState<{ card: string; value: string; correct: boolean } | null>(null);
+  const revealRef = useRef<number | undefined>(undefined);
+  const pendingRef = useRef<(() => void) | undefined>(undefined);
 
   const [selectedDeck, setSelectedDeck] = useState<string>("All");
   const [positions, setPositions] = useState<Record<string, number>>({});
@@ -314,7 +319,7 @@ export default function HomePage() {
     localStorage.setItem(STREAK_KEY, JSON.stringify(next));
   };
 
-  const sendAttempt = async (wordId: number, option: string, asked: Kind) => {
+  const sendAttempt = async (wordId: number, option: string, asked: Kind, answerMs: number) => {
     if (!playerId || !displayName) return;
     try {
       const res = await fetch("/api/attempt", {
@@ -327,7 +332,7 @@ export default function HomePage() {
           selected_option: option,
           kind: asked,
           mode,
-          answer_ms: Date.now() - shownAtRef.current,
+          answer_ms: answerMs,
         }),
       });
       // İstifadəçiyə göstərilmir; səbəbi brauzer konsolunda (F12) görünür
@@ -357,10 +362,13 @@ export default function HomePage() {
 
   // Sual yalnız məşqdən «✕ Çıx» ilə çıxanda verilir
   const handleExit = () => {
+    // Rəng görünərkən çıxılsa, verilmiş cavab itməsin
+    const waiting = pendingRef.current ? 1 : 0;
+    pendingRef.current?.();
     setIsStarted(false);
     setSummary(false);
     setResult(null);
-    setAskRating(canAsk(answered));
+    setAskRating(canAsk(answered + waiting));
   };
 
   const handleModeChange = (next: Mode) => {
@@ -418,7 +426,7 @@ export default function HomePage() {
     savePosition(activeDeck, (currentIndex + 1) % filteredWords.length);
   };
 
-  const submit = (value: string) => {
+  const submit = (value: string, answeredAt = Date.now()) => {
     if (!currentWord) return;
     const correct = isCorrect(kind, currentWord, value, allWords);
     if (correct) {
@@ -454,7 +462,7 @@ export default function HomePage() {
     if (value !== TIMED_OUT) setAnswered((n) => n + 1);
     setResult({ correct, timedOut: value === TIMED_OUT, answer: value, en: currentWord.en, az: currentWord.az, note });
     setAnswerNo((n) => n + 1);
-    sendAttempt(currentWord.id, value, kind);
+    sendAttempt(currentWord.id, value, kind, answeredAt - shownAtRef.current);
     advance(activeDeck === MISTAKES_DECK && !(currentWord.id in streaks));
   };
 
@@ -463,13 +471,34 @@ export default function HomePage() {
     advance(false);
   };
 
+  const shown = flash?.card === cardKey && isStarted ? flash : null;
+
+  const reveal = (value: string) => {
+    if (!currentWord || revealRef.current !== undefined) return;
+    if (GAME) return submit(value);
+    const answeredAt = Date.now();
+    setFlash({ card: cardKey, value, correct: isCorrect(kind, currentWord, value, allWords) });
+    pendingRef.current = () => {
+      window.clearTimeout(revealRef.current);
+      revealRef.current = pendingRef.current = undefined;
+      submit(value, answeredAt);
+    };
+    revealRef.current = window.setTimeout(() => pendingRef.current?.(), REVEAL_MS);
+  };
+
+  // Kart dəyişəndə və ya hesabdan çıxanda gözləyən cavab ləğv olunur
+  useEffect(() => () => {
+    window.clearTimeout(revealRef.current);
+    revealRef.current = pendingRef.current = undefined;
+  }, [cardKey, isStarted, showAuth]);
+
   const confirmAnswer = () => {
-    if (answer.trim()) submit(answer);
+    if (answer.trim()) reveal(answer);
   };
 
   // Variant kliki dərhal cavab sayılır (oyun rejimində yalnız sürətli rejimdə)
   const chooseOption = (option: string) => {
-    if (!GAME || mode === "fast") submit(option);
+    if (!GAME || mode === "fast") reveal(option);
     else setDraft({ key: cardKey, value: option });
   };
 
@@ -610,7 +639,7 @@ export default function HomePage() {
             <button type="button" onClick={handleExit} className="chip">✕ Çıx</button>
             <span className="meter"><i style={{ width: `${progress}%` }} /></span>
             <span className="text-sm text-neutral-500 tabular-nums" title="Gündəlik hədəf">
-              {inRound} / {DAILY_GOAL}
+              <span key={inRound} className="roll">{inRound}</span> / {DAILY_GOAL}
             </span>
           </div>
         )}
@@ -728,7 +757,7 @@ export default function HomePage() {
 
             {/* Sürətli rejim: cavab vaxtı */}
             {mode === "fast" && !isPickerOpen && (
-              <Countdown key={`t-${cardKey}`} ms={KIND_TIME_MS[kind]} onDone={() => submit(TIMED_OUT)} showBar />
+              <Countdown key={`t-${cardKey}`} ms={KIND_TIME_MS[kind]} onDone={() => { if (revealRef.current === undefined) submit(TIMED_OUT); }} showBar />
             )}
 
             {kind === "write" || kind === "writeaz" ? (
@@ -751,6 +780,8 @@ export default function HomePage() {
                   spellCheck={false}
                   aria-label={kind === "writeaz" ? "Azərbaycanca cavab" : "İngiliscə cavab"}
                   placeholder={kind === "writeaz" ? "Azərbaycanca qarşılığını yazın" : "İngiliscə sözü yazın"}
+                  readOnly={!!shown}
+                  data-state={shown ? (shown.correct ? "good" : "bad") : undefined}
                   className="w-full rounded-2xl border border-neutral-700 bg-neutral-900 px-4 py-3.5 text-center text-lg"
                 />
               </form>
@@ -758,11 +789,14 @@ export default function HomePage() {
               <div className="ans space-y-2.5">
                 {options.map((option, i) => {
                   const isPending = answer === option;
+                  const right = !!shown && isCorrect(kind, currentWord, option, allWords);
+                  const state = !shown ? (isPending ? "picked" : undefined) : right ? "good" : option === shown.value ? "bad" : undefined;
                   return (
                     <button
                       key={option}
                       type="button"
-                      data-state={isPending ? "picked" : undefined}
+                      data-state={state}
+                      disabled={!!shown}
                       aria-pressed={GAME && mode === "normal" ? isPending : undefined}
                       onClick={() => chooseOption(option)}
                       className="flex w-full items-center gap-3 rounded-2xl px-4 py-2 text-left text-base transition cursor-pointer"
@@ -771,6 +805,7 @@ export default function HomePage() {
                         {i + 1}
                       </span>
                       {option}
+                      {state === "good" && <svg aria-hidden className="mark" viewBox="0 0 24 24"><path d="M4 13l5 5L20 7" /></svg>}
                     </button>
                   );
                 })}
@@ -782,7 +817,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={confirmAnswer}
-                  disabled={!answer.trim()}
+                  disabled={!answer.trim() || !!shown}
                   className={`${primaryButton} disabled:cursor-default disabled:opacity-40`}
                 >
                   Cavabla →
@@ -791,6 +826,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={skip}
+                disabled={!!shown}
                 className="w-full py-1 text-sm text-neutral-500 hover:text-neutral-200 cursor-pointer"
               >
                 Keç →
