@@ -5,6 +5,8 @@ import { Page } from "@/app/Report";
 import sentencesData from "@/app/data/sentences.json";
 import type { Word } from "@/app/questions";
 import { baseWords, speak, useLearnedIds } from "@/lib/practice";
+import { relevel } from "@/lib/levels";
+import { categoryLabel } from "@/app/DeckPicker";
 import { searchWords } from "@/lib/wordtools";
 
 const sentences: Record<string, string> = sentencesData;
@@ -23,7 +25,7 @@ export default function SearchPage() {
       .catch(() => {});
   }, []);
 
-  const found = useMemo(() => searchWords([...baseWords, ...teacher], query), [query, teacher]);
+  const found = useMemo(() => searchWords(relevel([...baseWords, ...teacher]), query), [query, teacher]);
   const word = found.find((w) => w.id === picked) ?? found[0];
   const sentence = word && sentences[word.id]?.split("___");
 
@@ -53,7 +55,7 @@ export default function SearchPage() {
               </p>
             )}
             <p className="flex justify-between gap-3 text-sm text-neutral-500">
-              <span>{word.deck}</span>
+              <span>{word.deck.replace(/^(.*) (\d+-\d+)$/, (_, c, r) => `${categoryLabel(c)} ${r}`)}</span>
               {learned?.includes(word.id) && <span className="font-semibold text-emerald-600">✓ Öyrənilib</span>}
             </p>
           </section>

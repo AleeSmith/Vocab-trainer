@@ -1,7 +1,8 @@
 // Panel səhifələrinin (admin, müəllim, tələbə) ortaq hissələri
-import React from "react";
+import React, { useMemo } from "react";
 import Link from "next/link";
-import wordsData from "@/app/data/words.json";
+import { categoryLabel } from "@/app/DeckPicker";
+import { useBankWords } from "@/lib/practice";
 import Timeline from "@/components/Charts";
 import FeedbackButton from "@/components/feedback/FeedbackButton";
 import BottomNav from "@/components/BottomNav";
@@ -113,8 +114,16 @@ const KINDS: Record<string, string> = {
   write: "Yazı",
   cloze: "Cümlə",
 };
-const DECK_SIZE = new Map<string, number>();
-for (const w of wordsData) DECK_SIZE.set(w.deck, (DECK_SIZE.get(w.deck) ?? 0) + 1);
+// Dəstə -> söz sayı
+function useDeckSizes() {
+  const bank = useBankWords();
+  return useMemo(() => {
+    const sizes = new Map<string, number>();
+    for (const w of bank) sizes.set(w.deck, (sizes.get(w.deck) ?? 0) + 1);
+    return sizes;
+  }, [bank]);
+}
+const deckLabel = (deck: string) => deck.replace(/^(.*) (\d+-\d+)$/, (_, c, r) => `${categoryLabel(c)} ${r}`);
 
 function Kinds({ kinds }: { kinds: Report["kinds"] }) {
   return (
@@ -133,6 +142,7 @@ function Kinds({ kinds }: { kinds: Report["kinds"] }) {
 }
 
 function Decks({ decks, title = "Dəstələr üzrə irəliləyiş" }: { decks: Report["decks"]; title?: string }) {
+  const sizes = useDeckSizes();
   const sorted = [...decks].sort((a, b) => a.deck.localeCompare(b.deck, "az", { numeric: true }));
   return (
     <Card title={title}>
@@ -140,11 +150,11 @@ function Decks({ decks, title = "Dəstələr üzrə irəliləyiş" }: { decks: R
       <ul className="space-y-2 text-sm">
         {sorted.map((d) => {
           // Müəllim dəstəsinin ümumi ölçüsü burada məlum deyil: işlədiyi sözlərə görə göstərilir
-          const size = DECK_SIZE.get(d.deck) ?? d.practiced;
+          const size = sizes.get(d.deck) ?? d.practiced;
           return (
             <li key={d.deck}>
               <div className="flex justify-between gap-3">
-                <span>{d.deck}</span>
+                <span>{deckLabel(d.deck)}</span>
                 <span className="shrink-0 text-neutral-400">doğru {d.known}/{size} · möhkəm {d.mastered}</span>
               </div>
               <div className="h-1.5 bg-neutral-800">
@@ -161,7 +171,8 @@ function Decks({ decks, title = "Dəstələr üzrə irəliləyiş" }: { decks: R
 // studentId müəllim və admin panelində verilir: onda bütün dəstələrin tamamlanma faizi göstərilir
 export function StudentReport({ report, onClose, statsUrl, studentId }: { report: Report; onClose?: () => void; statsUrl?: string; studentId?: string }) {
   const t = report.totals;
-  const teacherDecks = report.decks.filter((d) => !DECK_SIZE.has(d.deck));
+  const sizes = useDeckSizes();
+  const teacherDecks = report.decks.filter((d) => !sizes.has(d.deck));
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -187,7 +198,7 @@ export function StudentReport({ report, onClose, statsUrl, studentId }: { report
       {studentId ? (
         <>
           <DeckCompletion studentId={studentId} />
-          {teacherDecks.length > 0 && <Decks decks={teacherDecks} title="Müəllim və yeni dəstələr" />}
+          {teacherDecks.length > 0 && <Decks decks={teacherDecks} title="Müəllim və köhnə dəstələr" />}
         </>
       ) : (
         <Decks decks={report.decks} />

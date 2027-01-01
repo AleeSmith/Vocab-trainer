@@ -1,19 +1,22 @@
 "use client";
 
 // Tələbə profilində: hansı dəstənin neçə faizi tamamlanıb (ana səhifədəki zolaqlar kimi)
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { categoryLabel } from "@/app/DeckPicker";
 import { completion, type Done } from "@/lib/completion";
-import { baseWords } from "@/lib/practice";
+import { useBankWords } from "@/lib/practice";
 
-// Bölmə («Adjectives») -> dəstə («1-50») -> söz ID-ləri
-const categories = new Map<string, Map<string, Set<number>>>();
-for (const word of baseWords) {
-  const [, category = word.deck, range = word.deck] = word.deck.match(/^(.*) (\d+-\d+)$/) ?? [];
-  if (!categories.has(category)) categories.set(category, new Map());
-  const decks = categories.get(category)!;
-  if (!decks.has(range)) decks.set(range, new Set());
-  decks.get(range)!.add(word.id);
+// Bölmə («A1») -> dəstə («1-50») -> söz ID-ləri
+function group(words: { id: number; deck: string }[]) {
+  const categories = new Map<string, Map<string, Set<number>>>();
+  for (const word of words) {
+    const [, category = word.deck, range = word.deck] = word.deck.match(/^(.*) (\d+-\d+)$/) ?? [];
+    if (!categories.has(category)) categories.set(category, new Map());
+    const decks = categories.get(category)!;
+    if (!decks.has(range)) decks.set(range, new Set());
+    decks.get(range)!.add(word.id);
+  }
+  return categories;
 }
 const union = (decks: Map<string, Set<number>>) => new Set([...decks.values()].flatMap((ids) => [...ids]));
 
@@ -29,7 +32,9 @@ function Bar({ label, percent }: { label: string; percent: number }) {
 
 export default function DeckCompletion({ studentId }: { studentId: string }) {
   const [loaded, setLoaded] = useState<{ id: string; done: Done | null } | null>(null);
-  const [tab, setTab] = useState([...categories.keys()][0]);
+  const bank = useBankWords();
+  const categories = useMemo(() => group(bank), [bank]);
+  const [tab, setTab] = useState("A1");
   const current = loaded?.id === studentId ? loaded : null;
 
   useEffect(() => {

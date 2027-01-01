@@ -6,6 +6,7 @@ import suggestions from "@/app/data/suggestions.json";
 import { categoryLabel } from "@/app/DeckPicker";
 import { Card } from "@/app/Report";
 import { baseWords } from "@/lib/practice";
+import { relevel } from "@/lib/levels";
 import { searchWords } from "@/lib/wordtools";
 
 type Added = { id: number; deck: string; en: string; az: string };
@@ -180,7 +181,7 @@ export default function AdminWords() {
         <p className="text-sm text-neutral-500">Hələ söz əlavə etməmisiniz.</p>
       ) : (
         <ul className="max-h-96 overflow-y-auto text-sm" aria-label="Əlavə edilmiş sözlər">
-          {[...added].reverse().map((w) => (
+          {relevel([...baseWords, ...added]).slice(baseWords.length).reverse().map((w) => (
             <li key={w.id} className="flex items-center justify-between gap-3 border-t border-neutral-800 py-1.5">
               <span className="min-w-0 break-words">
                 <b lang="en">{w.en}</b> — {w.az} <span className="text-xs text-neutral-500">#{w.id} · {deckLabel(w.deck)}</span>

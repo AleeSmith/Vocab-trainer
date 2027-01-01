@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import wordsData from "@/app/data/words.json";
+import { relevel } from "@/lib/levels";
 import DeckPicker, { categoryLabel } from "@/app/DeckPicker";
 import Home from "@/app/Home";
 import Countdown from "@/app/Countdown";
@@ -165,7 +166,7 @@ export default function HomePage() {
   }, [account]);
 
   const allWords = useMemo(
-    () => (account && teacherWords.length ? [...baseWords, ...teacherWords] : baseWords),
+    () => (account && teacherWords.length ? relevel([...baseWords, ...teacherWords]) : baseWords),
     [account, teacherWords]
   );
 

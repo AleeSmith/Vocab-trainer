@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import wordsData from "@/app/data/words.json";
+import { relevel } from "@/lib/levels";
 import { TEACHER_WORD_ID, type Word } from "@/app/questions";
 
 export const LEARNED_KEY = "vocab_learned_ids"; // page.tsx ilə eyni açar
@@ -15,7 +16,7 @@ export function useBankWords() {
       .then((res) => res.json())
       .then((words: Word[]) => {
         const added = Array.isArray(words) ? words.filter((w) => w.id < TEACHER_WORD_ID) : [];
-        if (added.length) setBank([...baseWords, ...added]);
+        if (added.length) setBank(relevel([...baseWords, ...added]));
       })
       .catch(() => {});
   }, []);

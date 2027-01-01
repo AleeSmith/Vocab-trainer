@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import wordsData from "@/app/data/words.json";
+import { relevel } from "@/lib/levels";
 import { isCorrect, sentenceFor, TEACHER_WORD_ID, type Kind, type Word } from "@/app/questions";
 import { accountOf, config, getSession, rpc, supabaseFetch } from "@/lib/supabase";
 
@@ -17,7 +18,7 @@ export async function POST(req: Request) {
       Number.isInteger(id) && id > 0 && !words.has(id) && config()
         ? (((await rpc(id >= TEACHER_WORD_ID ? "vocab_my_words" : "vocab_added_words")).data as Word[] | null) ?? [])
         : [];
-    const word = words.get(id) ?? custom.find((w) => w.id === id);
+    const word = words.get(id) ?? relevel([...wordsData, ...custom]).find((w) => w.id === id);
     if (!player_id || !nickname || !word) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }

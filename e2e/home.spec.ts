@@ -1,14 +1,14 @@
-import { expect, overflow, signIn, test } from "./fixtures";
+import { expect, overflow, signIn, test, words } from "./fixtures";
 
 test("ana səhifədə dəstə cədvəli: seçim, rəqəmdən Təkrar sessiyası", async ({ page, api }) => {
   signIn(api);
   await page.goto("/");
-  await expect(page.getByRole("row", { name: /Fellər/ }).getByRole("cell").last()).toHaveText("0");
-  await page.getByRole("button", { name: /Fellər/ }).click();
-  await page.getByRole("button", { name: "51-100", exact: true }).nth(1).click(); // 0: Sifətlər (açıqdır)
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Fellər 51-100");
+  await expect(page.getByRole("row", { name: /A2 səviyyəsi/ }).getByRole("cell").last()).toHaveText("0");
+  await page.getByRole("button", { name: /A2 səviyyəsi/ }).click();
+  await page.getByRole("button", { name: "51-100", exact: true }).nth(1).click(); // 0: A1 (açıqdır)
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("A2 səviyyəsi 51-100");
   expect(await overflow(page)).toBeLessThanOrEqual(0);
-  await page.getByRole("link", { name: "Fellər 51-100: Yeni 20, təkrar et" }).click();
+  await page.getByRole("link", { name: "A2 səviyyəsi 51-100: Yeni 20, təkrar et" }).click();
   await expect(page.getByText("Qalıb: 20")).toBeVisible();
 });
 
@@ -26,13 +26,14 @@ test("telefonda cədvəl Başla düyməsinin altındadır, qeydiyyat düyməsi i
 
 test("rəqəm yalnız öz sütununun sözlərini açır", async ({ page, api }) => {
   signIn(api);
-  await page.addInitScript(() => {
+  const ids = words.filter((w) => w.deck === "A1 1-50").slice(0, 3).map((w) => w.id);
+  await page.addInitScript(([a, b, c]) => {
     const today = new Date().toLocaleDateString("en-CA");
     const card = { box: 2, due: today, s: 3, d: 5, l: "2026-12-01" };
-    localStorage.setItem("vocab_leitner", JSON.stringify({ 1: card, 2: { ...card, f: 1 }, 3: card }));
-  });
+    localStorage.setItem("vocab_leitner", JSON.stringify({ [a]: card, [b]: { ...card, f: 1 }, [c]: card }));
+  }, ids);
   await page.goto("/");
-  await page.getByRole("link", { name: "Sifətlər 1-50: Vaxtı çatıb 2, təkrar et" }).click();
+  await page.getByRole("link", { name: "A1 səviyyəsi 1-50: Vaxtı çatıb 2, təkrar et" }).click();
   await expect(page.getByText("Qalıb: 2", { exact: true })).toBeVisible();
 });
 

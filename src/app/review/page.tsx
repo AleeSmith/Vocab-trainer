@@ -50,7 +50,9 @@ function Review({ progress, words, onDeck }: Props) {
   const deck = seed(progress.review, progress.learned, today);
   // null: cədvəl görünür. Ana səhifədən gəlirsə, dəstənin sessiyası dərhal açılır
   const [queue, setQueue] = useState<number[] | null>(() => queueFromQuery(deckTable(words, deck, today), window.location.search));
-  const counts = memoryCounts(deck);
+  // Saytdan çıxarılmış təkrar nömrələrin kartları sayılmır
+  const known = new Set(words.map((w) => w.id));
+  const counts = memoryCounts(Object.fromEntries(Object.entries(deck).filter(([id]) => known.has(Number(id)))));
   return (
     <Page title="Təkrar" back={!queue}>
       {queue ? (

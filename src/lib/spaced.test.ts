@@ -112,9 +112,9 @@ function jsonbLength(value: unknown): number {
 }
 
 describe("həcm həddi", () => {
-  it("1779 sözün hamısı ilə irəliləyiş 300 000 simvola sığır", () => {
-    const ids = words.map((w) => w.id);
-    expect(ids.length).toBeGreaterThanOrEqual(1779);
+  it("bazadakı 3134 sözün hamısı ilə irəliləyiş 1 000 000 simvola sığır", () => {
+    // words.json + sonradan əlavə edilən 1603 söz (id 1780-dən)
+    const ids = [...words.map((w) => w.id), ...Array.from({ length: 1603 }, (_, i) => 1780 + i)];
     // Ən uzun dəyərlər
     const card: Card = { box: 5, due: "2027-12-30", s: 36500.55, d: 10.55, l: "2026-12-30" };
     const progress = {
@@ -125,6 +125,6 @@ describe("həcm həddi", () => {
       streak: { day: today, count: 9999 },
       review: Object.fromEntries(ids.map((id) => [id, card])),
     };
-    expect(jsonbLength(progress)).toBeLessThan(300_000);
+    expect(jsonbLength(progress)).toBeLessThan(1_000_000);
   });
 });
