@@ -71,7 +71,9 @@ export async function POST(req: Request) {
     if (action === "logout") {
       const session = await getSession();
       if (session) {
-        await supabaseFetch("/auth/v1/logout?scope=local", { method: "POST" }, session.token);
+        const scope = body?.all === true ? "global" : "local";
+        const res = await supabaseFetch(`/auth/v1/logout?scope=${scope}`, { method: "POST" }, session.token);
+        if (!res.ok && scope === "global") return fail("Çıxış alınmadı, yenidən yoxlayın", 502);
       }
       await clearSession();
       return NextResponse.json({ ok: true });

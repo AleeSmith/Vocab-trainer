@@ -50,7 +50,7 @@ export async function clearSession() {
   store.delete(REFRESH);
 }
 
-type User = { id: string; user_metadata?: { name?: string } };
+type User = { id: string; email?: string; created_at?: string; user_metadata?: { name?: string } };
 
 // Daxil olmuş istifadəçi; token köhnəlibsə yenilənir
 export async function getSession(): Promise<{ token: string; user: User } | null> {

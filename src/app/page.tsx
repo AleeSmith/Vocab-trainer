@@ -20,6 +20,7 @@ import Arena from "@/app/Arena";
 import SettingsPanel from "@/app/SettingsPanel";
 import { GAME } from "@/app/game";
 import { speak } from "@/lib/practice";
+import { AUTOSPEAK_KEY, LOGOUT_KEY } from "@/lib/settings";
 import { CLEAR_STREAK_TARGET, cleanMistakes, countDay, directionOf, updateMistakes, visibleStreak, type Learned, type MistakeStreaks, type Streak } from "@/app/quiz/logic";
 import { EMPTY_PROGRESS, useProgressSync, type Progress } from "@/app/progress";
 import { dayString, LEITNER_KEY, parseDeck, type Deck } from "@/lib/spaced";
@@ -274,7 +275,7 @@ export default function HomePage() {
     localStorage.setItem(STREAK_KEY, JSON.stringify(next.streak));
   };
 
-  const { leave: leaveProgress } = useProgressSync({
+  const { leave: leaveProgress, ready: progressReady } = useProgressSync({
     signedIn: account !== null,
     paused: isStarted,
     progress: { learned: learnedIds, by: learnedBy, mistakes: mistakeStreaks, positions, streak, review: reviewDeck, days },
@@ -291,12 +292,12 @@ export default function HomePage() {
     }
   };
 
-  const handleLogout = async () => {
+  const handleLogout = async (all = false) => {
     const saved = await leaveProgress();
     const res = await fetch("/api/auth", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "logout" }),
+      body: JSON.stringify({ action: "logout", all }),
     }).catch(() => null);
     if (!res?.ok) return;
     if (saved) applyProgress(EMPTY_PROGRESS);
@@ -307,6 +308,23 @@ export default function HomePage() {
     setSelectedDeck("All");
     setIsStarted(false);
   };
+
+  // Tənzimləmələr səhifəsindən gələn çıxış istəyi
+  useEffect(() => {
+    if (!account || !progressReady) return;
+    const wanted = sessionStorage.getItem(LOGOUT_KEY);
+    if (!wanted) return;
+    sessionStorage.removeItem(LOGOUT_KEY);
+    window.setTimeout(() => handleLogout(wanted === "all"));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- yalnız bu dəyişikliklərdə işləməlidir
+  }, [account, progressReady]);
+
+  // Ayar açıqdırsa, yeni ingiliscə söz özü səslənir
+  useEffect(() => {
+    if (!isStarted || !currentWord || (kind !== "en2az" && kind !== "writeaz")) return;
+    if (localStorage.getItem(AUTOSPEAK_KEY) === "1") speak(currentWord.en);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- yalnız bu dəyişikliklərdə işləməlidir
+  }, [isStarted, cardKey]);
 
   // Ön-render zamanı tarix oxunmur. Başqa məşqlərdə və cihazlarda verilən cavablar da sayılır
   const todayKey = daily.day || Object.keys(days).length ? dayString() : "";
@@ -540,13 +558,10 @@ export default function HomePage() {
   const accountLinks = account && (
     <>
       <Link href="/me" className="navbtn">📊 Nəticələrim</Link>
-      <Link href="/plans" className="navbtn">💳 Planlar</Link>
       <Link href="/tests" className="navbtn">📝 Testlərim</Link>
       {(account.isTeacher || account.isAdmin) && <Link href="/teacher" className="navbtn">🎓 Müəllim paneli</Link>}
-      {account.isAdmin && <Link href="/admin" className="navbtn">⚙️ Admin panel</Link>}
-      <button type="button" onClick={handleLogout} className="navbtn navbtn-danger">
-        🚪 Çıxış
-      </button>
+      {account.isAdmin && <Link href="/admin" className="navbtn">🛡️ Admin panel</Link>}
+      <Link href="/settings" className="navbtn">⚙️ Tənzimləmələr</Link>
     </>
   );
 
@@ -575,7 +590,7 @@ export default function HomePage() {
       <div className="topbar-links">
         <Leaderboard onOpenChange={setIsPickerOpen} />
         <ThemeToggle />
-        {account && <span className="wide-only topbar-name">{displayName}</span>}
+        {account && <Link href="/settings" className="wide-only topbar-name">{displayName}</Link>}
         <span className="wide-only">{accountLinks}</span>
       </div>
     </nav>
