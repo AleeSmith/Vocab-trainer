@@ -1,6 +1,6 @@
 "use client";
 
-// 50 sözlük dövrənin nəticəsi
+// Dövrənin nəticəsi: 50 söz və ya müəllim dəstəsinin bütün sözləri (deckSize)
 import React from "react";
 import Button from "@/components/Button";
 import Confetti from "@/components/magicui/Confetti";
@@ -10,14 +10,14 @@ import { DAILY_GOAL, type Daily } from "@/lib/daily";
 
 type Word = { id: number; en: string; az: string };
 
-export default function RoundSummary({ daily, words, onMore, onHome }: { daily: Daily; words: Word[]; onMore: () => void; onHome: () => void }) {
+export default function RoundSummary({ daily, deckSize, words, onMore, onHome }: { daily: Daily; deckSize?: number; words: Word[]; onMore: () => void; onHome: () => void }) {
   // Hədəfin bir hissəsi başqa məşqdə tamamlana bilər, ona görə faiz testdəki cavablardan hesablanır
   const seen = daily.seen ?? DAILY_GOAL;
   const percent = Math.round((daily.right / seen) * 100);
   const wrong = words.filter((w) => daily.wrong.includes(w.id));
   return (
     <section aria-label="Dövrənin nəticəsi" className="card space-y-3 text-center">
-      <h2 className="text-lg font-semibold">{DAILY_GOAL} söz tamamlandı 🎉</h2>
+      <h2 className="text-lg font-semibold">{deckSize ?? DAILY_GOAL} söz tamamlandı 🎉</h2>
       <ResultRing percent={percent} />
       {percent >= 80 && <Confetti />}
       <p className="tabular-nums">{daily.right} doğru · {seen - daily.right} səhv</p>
@@ -33,7 +33,7 @@ export default function RoundSummary({ daily, words, onMore, onHome }: { daily: 
         </ul>
       )}
       <div className="flex justify-center gap-2">
-        <Button onClick={onMore}>Daha {DAILY_GOAL} söz</Button>
+        <Button onClick={onMore}>{deckSize ? "Yenidən" : `Daha ${DAILY_GOAL} söz`}</Button>
         <Button variant="secondary" onClick={onHome}>Ana səhifə</Button>
       </div>
     </section>

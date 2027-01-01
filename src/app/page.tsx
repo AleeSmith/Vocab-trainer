@@ -88,7 +88,8 @@ export default function HomePage() {
   const [askRating, setAskRating] = useState<boolean>(false); // «Məşq necə keçdi?» kartı
   const [days, setDays] = useState<Days>({});
   const [daily, setDaily] = useState<Daily>(() => emptyDay(""));
-  const [summary, setSummary] = useState<boolean>(false); // 50-lik dövrə bitdi
+  const [summary, setSummary] = useState<boolean>(false); // dövrə bitdi
+  const [run, setRun] = useState<Daily>(() => emptyDay("")); // müəllim dəstəsində bu dövrənin cavabları
 
   const [mode, setMode] = useState<Mode>("normal");
   const [isStarted, setIsStarted] = useState<boolean>(false); // test «Başla» ilə açılır
@@ -227,6 +228,9 @@ export default function HomePage() {
   const savedIndex = positions[`${activeDeck}|${direction}`] ?? positions[activeDeck] ?? 0;
   const currentIndex = savedIndex < filteredWords.length ? savedIndex : 0;
   const currentWord = filteredWords[currentIndex];
+
+  // Müəllim dəstəsində gündəlik hədəf yox, dəstənin öz söz sayı göstərilir
+  const ownDeck = activeDeck.startsWith("★ ");
 
   const savePosition = (deck: string, index: number) => {
     const next = { ...positions, [`${deck}|${direction}`]: index };
@@ -375,6 +379,7 @@ export default function HomePage() {
     setAnswered(0);
     setAskRating(false);
     setSummary(false);
+    setRun(emptyDay(""));
     setResult(null);
     setIsStarted(true);
   };
@@ -477,7 +482,11 @@ export default function HomePage() {
     } catch {
       // Storage kvotası xətasını ötür
     }
-    if (roundDone(today)) setSummary(true);
+    if (ownDeck) {
+      const nextRun = addAnswer(run, "", currentWord.id, correct);
+      setRun(nextRun);
+      if (nextRun.total >= filteredWords.length) setSummary(true);
+    } else if (roundDone(today)) setSummary(true);
     if (value !== TIMED_OUT) setAnswered((n) => n + 1);
     setResult({ correct, timedOut: value === TIMED_OUT, answer: value, en: currentWord.en, az: currentWord.az, note });
     setAnswerNo((n) => n + 1);
@@ -623,6 +632,7 @@ export default function HomePage() {
           total={activeDeck === MISTAKES_DECK ? mistakeIds.length : filteredWords.length}
           learned={learnedCount}
           today={todayTotal}
+          ownDeck={ownDeck}
           streak={visibleStreak(streak)}
           onSelect={handleDeckChange}
           onStart={handleStart}
@@ -636,9 +646,10 @@ export default function HomePage() {
     );
   }
 
-  // Zolaq 50-lik dövrəni göstərir
-  const inRound = summary ? DAILY_GOAL : roundCount({ ...daily, total: todayTotal });
-  const progress = (inRound / DAILY_GOAL) * 100;
+  // Zolaq 50-lik dövrəni, müəllim dəstəsində isə dəstənin sözlərini göstərir
+  const goal = ownDeck ? filteredWords.length : DAILY_GOAL;
+  const inRound = summary ? goal : ownDeck ? run.total : roundCount({ ...daily, total: todayTotal });
+  const progress = (inRound / Math.max(1, goal)) * 100;
 
   return (
     <main className={`qgame min-h-dvh bg-neutral-950 text-neutral-100 ${GAME ? "flex justify-center px-4 py-2 sm:items-center" : ""}`}>
@@ -655,8 +666,8 @@ export default function HomePage() {
           <div className="focus-bar">
             <button type="button" onClick={handleExit} className="chip">✕ Çıx</button>
             <span className="meter"><i style={{ width: `${progress}%` }} /></span>
-            <span className="text-sm text-neutral-500 tabular-nums" title="Gündəlik hədəf">
-              <span key={inRound} className="roll">{inRound}</span> / {DAILY_GOAL}
+            <span className="text-sm text-neutral-500 tabular-nums" title={ownDeck ? "Dəstədəki sözlər" : "Gündəlik hədəf"}>
+              <span key={inRound} className="roll">{inRound}</span> / {goal}
             </span>
           </div>
         )}
@@ -706,7 +717,7 @@ export default function HomePage() {
         </div>
 
         {summary ? (
-          <RoundSummary daily={daily} words={allWords} onMore={handleStart} onHome={handleExit} />
+          <RoundSummary daily={ownDeck ? { ...run, total: todayTotal } : daily} deckSize={ownDeck ? goal : undefined} words={allWords} onMore={handleStart} onHome={handleExit} />
         ) : !currentWord ? (
           <div className="space-y-6 py-16 text-center">
             <p className="text-neutral-300">

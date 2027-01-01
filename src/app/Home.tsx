@@ -32,6 +32,7 @@ type Props = {
   streak: number;
   onSelect: (deck: string) => void;
   today: number; // bu gün cavablanan söz
+  ownDeck: boolean; // müəllim dəstəsi seçilib
   onStart: () => void;
   onRestart: () => void;
   settings: React.ReactNode;
@@ -61,7 +62,7 @@ export default function Home(props: Props) {
           <p>{position > 0 ? "Qaldığın yerdən davam et" : "Seçilmiş dəstə"}</p>
           <h1>{title}</h1>
           <p>
-            {empty ? "Bu dəstədə söz yoxdur" : props.today >= DAILY_GOAL ? `Bugünkü hədəf tamamlandı ✓ (${props.today} söz)` : `Bu gün: ${props.today} / ${DAILY_GOAL} söz`}
+            {empty ? "Bu dəstədə söz yoxdur" : props.ownDeck ? `Dəstədə ${total} söz` : props.today >= DAILY_GOAL ? `Bugünkü hədəf tamamlandı ✓ (${props.today} söz)` : `Bu gün: ${props.today} / ${DAILY_GOAL} söz`}
             {position > 0 && (
               <button type="button" onClick={props.onRestart} className="hero-reset">↺ Əvvəldən başla</button>
             )}
