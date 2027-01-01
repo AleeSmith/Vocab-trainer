@@ -11,6 +11,7 @@ export type DeckInfo = {
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
+  A1: "A1 səviyyəsi",
   Adjectives: "Sifətlər",
   Verbs: "Fellər",
   "Essential Words": "Əsas sözlər",
