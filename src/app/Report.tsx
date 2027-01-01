@@ -1,7 +1,7 @@
 // Panel səhifələrinin (admin, müəllim, tələbə) ortaq hissələri
 import React, { useMemo } from "react";
 import Link from "next/link";
-import { categoryLabel } from "@/app/DeckPicker";
+import { deckLabel } from "@/lib/levels";
 import { useBankWords } from "@/lib/practice";
 import Timeline from "@/components/Charts";
 import FeedbackButton from "@/components/feedback/FeedbackButton";
@@ -123,7 +123,6 @@ function useDeckSizes() {
     return sizes;
   }, [bank]);
 }
-const deckLabel = (deck: string) => deck.replace(/^(.*) (\d+-\d+)$/, (_, c, r) => `${categoryLabel(c)} ${r}`);
 
 function Kinds({ kinds }: { kinds: Report["kinds"] }) {
   return (

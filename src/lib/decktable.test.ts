@@ -48,4 +48,12 @@ describe("Təkrar cədvəli", () => {
     expect(queueFromQuery(mixed, "?group=Verbs&deck=1-50&column=again")).toEqual([2]);
     expect(queueFromQuery(mixed, "?all=1&column=fresh")).toHaveLength(NEW_PER_DAY + 1);
   });
+
+  it("mövzunun hissələri bir sətirdə toplanır, həm mövzu, həm hissə açılır", () => {
+    const food = Array.from({ length: 50 }, (_, i) => ({ id: i + 1, deck: `A1 Yemək və içki ${i < 25 ? 1 : 2}` }));
+    const groups = deckTable([...food, { id: 51, deck: "A1 Heyvanlar" }], {}, today);
+    expect(groups[0].children.map((c) => [c.name, c.words, c.parts?.length])).toEqual([["Yemək və içki", 50, 2], ["Heyvanlar", 1, undefined]]);
+    expect(queueFromQuery(groups, `?group=A1&deck=${encodeURIComponent("Yemək və içki 2")}`)?.[0]).toBe(26);
+    expect(queueFromQuery(groups, `?group=A1&deck=${encodeURIComponent("Yemək və içki")}`)).toHaveLength(20);
+  });
 });

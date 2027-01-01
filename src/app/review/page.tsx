@@ -1,5 +1,6 @@
 "use client";
 
+import { categoryLabel } from "@/lib/levels";
 import React, { useEffect, useMemo, useState } from "react";
 import Button from "@/components/Button";
 import Confetti from "@/components/magicui/Confetti";
@@ -8,7 +9,6 @@ import { Card, Page } from "@/app/Report";
 import { buildOptions, type Word } from "@/app/questions";
 import { speak } from "@/lib/practice";
 import { useDecks } from "@/lib/decks";
-import { categoryLabel } from "@/app/DeckPicker";
 import { COLUMNS, deckTable, NEW_PER_DAY, queueFromQuery, rowQueue, type Group, type Row, SYSTEM_TITLE, TEACHER_GROUP, TEACHER_TITLE } from "@/lib/decktable";
 import { bumpDays } from "@/lib/days";
 import { countDay } from "@/app/quiz/logic";

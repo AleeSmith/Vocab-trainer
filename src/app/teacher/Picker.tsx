@@ -2,16 +2,11 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { categoryLabel } from "@/app/DeckPicker";
+import { deckLabel } from "@/lib/levels";
 import { baseWords, useBankWords } from "@/lib/practice";
 import { searchWords } from "@/lib/wordtools";
 import type { Word } from "./files";
 
-// "Adjectives 1-50" -> "Sifətlər 1-50"
-const sectionLabel = (deck: string) => {
-  const match = /^(.*) (\d+-\d+)$/.exec(deck);
-  return match ? `${categoryLabel(match[1])} ${match[2]}` : categoryLabel(deck);
-};
 const key = (en: string) => en.trim().toLowerCase();
 
 type Props = {
@@ -53,7 +48,7 @@ export default function Picker({ deckName, existing, busy, onAdd }: Props) {
         placeholder="Söz axtar" aria-label="Bazada söz axtar" />
       {!query.trim() && (
         <select className="input" value={section} onChange={(e) => setSection(e.target.value)} aria-label="Bazanın bölməsi">
-          {sections.map((s) => <option key={s} value={s}>{sectionLabel(s)}</option>)}
+          {sections.map((s) => <option key={s} value={s}>{deckLabel(s)}</option>)}
         </select>
       )}
       {list.length === 0 ? (

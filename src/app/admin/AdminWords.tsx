@@ -3,10 +3,9 @@
 // Söz bazası: admin hazır siyahıdan işarə qoyub söz əlavə edir, əlavə etdiklərini silə bilir
 import React, { useEffect, useMemo, useState } from "react";
 import suggestions from "@/app/data/suggestions.json";
-import { categoryLabel } from "@/app/DeckPicker";
 import { Card } from "@/app/Report";
 import { baseWords } from "@/lib/practice";
-import { relevel } from "@/lib/levels";
+import { categoryLabel, deckLabel, relevel } from "@/lib/levels";
 import { searchWords } from "@/lib/wordtools";
 
 type Added = { id: number; deck: string; en: string; az: string };
@@ -15,7 +14,6 @@ const CATEGORIES = Object.keys(suggestions);
 const READY: Row[] = Object.entries(suggestions).flatMap(([category, rows]) => rows.map(([en, az]) => ({ category, en, az })));
 const key = (en: string) => en.trim().toLowerCase();
 const BASE = new Set(baseWords.map((w) => key(w.en)));
-const deckLabel = (deck: string) => deck.replace(/^(.*) (\d+-\d+)$/, (_, c, r) => `${categoryLabel(c)} ${r}`);
 const FAILED = "Söz bazası oxunmadı (supabase/words-admin.sql işə salınmalıdır).";
 
 export default function AdminWords() {

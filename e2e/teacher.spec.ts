@@ -1,7 +1,7 @@
 import { expect, overflow, test, words } from "./fixtures";
 
 // Seçim siyahısı ilk dəstədən açılır
-const [first, second] = words.filter((w) => w.deck === "A1 1-50");
+const [first, second] = words.filter((w) => w.deck === words[0].deck);
 const named = (en: string) => new RegExp(`^${en}\\b`);
 
 test("müəllim bazadan söz seçib dəstəyə əlavə edir", async ({ page, api }) => {

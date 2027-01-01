@@ -1,5 +1,6 @@
 // «Təkrar» cədvəli (Anki kimi): hər qrup və dəstə üçün Yeni / Təkrar / Vaxtı çatıb sözləri
 import { TEACHER_WORD_ID } from "@/app/questions";
+import { splitDeck, themeOf } from "@/lib/levels";
 import { dueIds, upgrade, type Deck } from "@/lib/spaced";
 
 export const NEW_PER_DAY = 20; // hər qrup üçün gündəlik yeni söz həddi
@@ -9,15 +10,26 @@ export const SYSTEM_TITLE = "Hazır dəstələr";
 export const TEACHER_TITLE = "Müəllim dəstələri";
 
 export type Row = { name: string; words: number; fresh: number[]; again: number[]; due: number[] };
-export type Group = Row & { children: Row[] };
+// parts: mövzunun hissələri (bir hissəlidirsə yoxdur)
+export type Child = Row & { parts?: Row[] };
+export type Group = Row & { children: Child[] };
 
 type Item = { id: number; deck: string };
 
 // "Verbs 51-100" -> qrup "Verbs", dəstə "51-100"; müəllimin dəstələri bir qrupdadır
 function split({ id, deck }: Item): [string, string] {
   if (id >= TEACHER_WORD_ID) return [TEACHER_GROUP, deck];
-  const match = /^(.*) (\d+-\d+)$/.exec(deck);
-  return match ? [match[1], match[2]] : [deck, deck];
+  return splitDeck(deck);
+}
+
+// Bir mövzunun hissələri («Yemək və içki 1», «... 2») bir sətirdə toplanır
+function byTheme(group: string, children: Map<string, number[]>): [string, [string, number[]][]][] {
+  const themes = new Map<string, [string, number[]][]>();
+  for (const entry of children) {
+    const theme = themeOf(`${group} ${entry[0]}`) ?? entry[0];
+    themes.set(theme, [...(themes.get(theme) ?? []), entry]);
+  }
+  return [...themes];
 }
 
 export function deckTable(words: Item[], deck: Deck, today: string): Group[] {
@@ -44,7 +56,10 @@ export function deckTable(words: Item[], deck: Deck, today: string): Group[] {
         due: waiting.filter((id) => deck[id].f !== 1),
       };
     };
-    return { ...row(name, all), children: Array.from(children, ([child, ids]) => row(child, ids)) };
+    return { ...row(name, all), children: byTheme(name, children).map(([child, parts]) => {
+      const own = row(child, parts.flatMap(([, ids]) => ids));
+      return parts.length > 1 ? { ...own, parts: parts.map(([part, ids]) => row(part, ids)) } : own;
+    }) };
   });
 }
 
@@ -60,7 +75,7 @@ export function queueFromQuery(groups: Group[], search: string): number[] | null
   if (query.has("all")) return pick(...groups);
   const group = groups.find((g) => g.name === query.get("group"));
   const name = query.get("deck");
-  const row = name === null ? group : group?.children.find((c) => c.name === name);
+  const row = name === null ? group : group?.children.flatMap((c): Row[] => [c, ...(c.parts ?? [])]).find((c) => c.name === name);
   const queue = row ? pick(row) : [];
   return queue.length ? queue : null;
 }

@@ -2,8 +2,8 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import wordsData from "@/app/data/words.json";
-import { relevel } from "@/lib/levels";
-import DeckPicker, { categoryLabel } from "@/app/DeckPicker";
+import { deckLabel, relevel, splitDeck } from "@/lib/levels";
+import DeckPicker from "@/app/DeckPicker";
 import Home from "@/app/Home";
 import Countdown from "@/app/Countdown";
 import Leaderboard from "@/app/Leaderboard";
@@ -183,9 +183,7 @@ export default function HomePage() {
     const names = Array.from(new Set(allWords.map((w) => w.deck)));
     return names.map((name) => {
       const words = allWords.filter((w) => w.deck === name);
-      const [, category = name, range = name] = name.startsWith("★ ")
-        ? [name, "Müəllim", name.slice(2)]
-        : (name.match(/^(.*) (\d+-\d+)$/) ?? []);
+      const [category, range] = name.startsWith("★ ") ? ["Müəllim", name.slice(2)] : splitDeck(name);
       return {
         name,
         category,
@@ -625,7 +623,7 @@ export default function HomePage() {
           admin={account.isAdmin}
           title={
             current
-              ? current.category === "Müəllim" ? current.name : `${categoryLabel(current.category)} ${current.range}`
+              ? current.category === "Müəllim" ? current.name : deckLabel(current.name)
               : activeDeck === MISTAKES_DECK ? "Səhv etdiklərim" : "Bütün sözlər"
           }
           position={currentIndex}

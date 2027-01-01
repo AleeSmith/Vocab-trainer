@@ -5,7 +5,7 @@ test("ana səhifədə dəstə cədvəli: seçim, rəqəmdən Təkrar sessiyası"
   await page.goto("/");
   await expect(page.getByRole("row", { name: /A2 səviyyəsi/ }).getByRole("cell").last()).toHaveText("0");
   await page.getByRole("button", { name: /A2 səviyyəsi/ }).click();
-  await page.getByRole("button", { name: "51-100", exact: true }).nth(1).click(); // 0: A1 (açıqdır)
+  await page.getByRole("button", { name: "51-100", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("A2 səviyyəsi 51-100");
   expect(await overflow(page)).toBeLessThanOrEqual(0);
   await page.getByRole("link", { name: "A2 səviyyəsi 51-100: Yeni 20, təkrar et" }).click();
@@ -26,14 +26,14 @@ test("telefonda cədvəl Başla düyməsinin altındadır, qeydiyyat düyməsi i
 
 test("rəqəm yalnız öz sütununun sözlərini açır", async ({ page, api }) => {
   signIn(api);
-  const ids = words.filter((w) => w.deck === "A1 1-50").slice(0, 3).map((w) => w.id);
+  const ids = words.filter((w) => w.deck === "A1 Gündəlik fellər 1").slice(0, 3).map((w) => w.id);
   await page.addInitScript(([a, b, c]) => {
     const today = new Date().toLocaleDateString("en-CA");
     const card = { box: 2, due: today, s: 3, d: 5, l: "2026-12-01" };
     localStorage.setItem("vocab_leitner", JSON.stringify({ [a]: card, [b]: { ...card, f: 1 }, [c]: card }));
   }, ids);
   await page.goto("/");
-  await page.getByRole("link", { name: "A1 səviyyəsi 1-50: Vaxtı çatıb 2, təkrar et" }).click();
+  await page.getByRole("link", { name: "A1 · Gündəlik fellər: Vaxtı çatıb 2, təkrar et" }).click();
   await expect(page.getByText("Qalıb: 2", { exact: true })).toBeVisible();
 });
 
@@ -55,5 +55,14 @@ test("admində hazır dəstələr bağlıdır, öz boş dəstəsi görünür", a
   await expect(page.getByRole("row", { name: /A1 səviyyəsi/ })).toHaveCount(0);
   await page.getByRole("button", { name: "Hazır dəstələr" }).click();
   await expect(page.getByRole("row", { name: /A1 səviyyəsi/ }).first()).toBeVisible();
+  expect(await overflow(page)).toBeLessThanOrEqual(0);
+});
+
+test("böyük mövzu hissələrə açılır və hissə test üçün seçilir", async ({ page, api }) => {
+  signIn(api);
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Gündəlik fellər/ }).click();
+  await page.getByRole("button", { name: "Gündəlik fellər 2", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("A1 · Gündəlik fellər 2");
   expect(await overflow(page)).toBeLessThanOrEqual(0);
 });

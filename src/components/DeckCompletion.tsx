@@ -2,15 +2,16 @@
 
 // Tələbə profilində: hansı dəstənin neçə faizi tamamlanıb (ana səhifədəki zolaqlar kimi)
 import React, { useEffect, useMemo, useState } from "react";
-import { categoryLabel } from "@/app/DeckPicker";
 import { completion, type Done } from "@/lib/completion";
+import { categoryLabel, splitDeck, themeOf } from "@/lib/levels";
 import { useBankWords } from "@/lib/practice";
 
-// Bölmə («A1») -> dəstə («1-50») -> söz ID-ləri
+// Bölmə («A1») -> mövzu və ya dəstə («Heyvanlar», «1-50») -> söz ID-ləri
 function group(words: { id: number; deck: string }[]) {
   const categories = new Map<string, Map<string, Set<number>>>();
   for (const word of words) {
-    const [, category = word.deck, range = word.deck] = word.deck.match(/^(.*) (\d+-\d+)$/) ?? [];
+    const [category, name] = splitDeck(word.deck);
+    const range = themeOf(word.deck) ?? name;
     if (!categories.has(category)) categories.set(category, new Map());
     const decks = categories.get(category)!;
     if (!decks.has(range)) decks.set(range, new Set());

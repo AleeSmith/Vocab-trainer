@@ -47,7 +47,8 @@ export function pickKind(word: Word, previous: Kind | null, format: Format, dire
   return rest[Math.floor(Math.random() * rest.length)];
 }
 
-const category = (w: Word) => w.deck.replace(/ \d+-\d+$/, "");
+// «A1 Yemək və içki 2» -> «A1 Yemək və içki»; «A2 51-100» -> «A2»
+const category = (w: Word) => w.deck.replace(/ \d+-\d+$/, "").replace(/^((?:A1|A2|B1|B2|C1|C2|Extra) \D+) \d+$/, "$1");
 const isVerb = (w: Word) => /(maq|mək)(?![a-zəğıöşüç])/i.test(w.az);
 const meanings = (w: Word) => w.az.toLocaleLowerCase("az").split(/[,;]/).map((m) => m.trim());
 

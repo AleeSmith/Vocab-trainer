@@ -5,8 +5,7 @@ import { Page } from "@/app/Report";
 import sentencesData from "@/app/data/sentences.json";
 import type { Word } from "@/app/questions";
 import { baseWords, speak, useLearnedIds } from "@/lib/practice";
-import { relevel } from "@/lib/levels";
-import { categoryLabel } from "@/app/DeckPicker";
+import { deckLabel, relevel } from "@/lib/levels";
 import { searchWords } from "@/lib/wordtools";
 
 const sentences: Record<string, string> = sentencesData;
@@ -55,7 +54,7 @@ export default function SearchPage() {
               </p>
             )}
             <p className="flex justify-between gap-3 text-sm text-neutral-500">
-              <span>{word.deck.replace(/^(.*) (\d+-\d+)$/, (_, c, r) => `${categoryLabel(c)} ${r}`)}</span>
+              <span>{deckLabel(word.deck)}</span>
               {learned?.includes(word.id) && <span className="font-semibold text-emerald-600">✓ Öyrənilib</span>}
             </p>
           </section>

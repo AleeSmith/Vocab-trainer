@@ -3,7 +3,7 @@
 // Məşq səhifələri üçün söz dəstəsi seçimi (baza sözləri + müəllimin dəstələri)
 import React, { useEffect, useMemo, useState } from "react";
 import { baseWords } from "@/lib/practice";
-import { relevel } from "@/lib/levels";
+import { deckLabel, relevel } from "@/lib/levels";
 import type { Word } from "@/app/questions";
 
 export const ALL = "All";
@@ -30,7 +30,7 @@ export function DeckSelect({ names, deck, onChange }: { names: string[]; deck: s
     <select className="input" value={deck} onChange={(e) => onChange(e.target.value)} aria-label="Söz dəstəsi">
       <option value={ALL}>Bütün sözlər</option>
       {names.map((n) => (
-        <option key={n} value={n}>{n}</option>
+        <option key={n} value={n}>{deckLabel(n)}</option>
       ))}
     </select>
   );

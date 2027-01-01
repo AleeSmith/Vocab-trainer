@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { categoryLabel, deckLabel } from "@/lib/levels";
 
 export type DeckInfo = {
   name: string;
@@ -9,26 +10,6 @@ export type DeckInfo = {
   total: number;
   learned: number;
 };
-
-const CATEGORY_LABELS: Record<string, string> = {
-  A1: "A1 səviyyəsi",
-  A2: "A2 səviyyəsi",
-  B1: "B1 səviyyəsi",
-  B2: "B2 səviyyəsi",
-  C1: "C1 səviyyəsi",
-  C2: "C2 səviyyəsi",
-  Extra: "Əlavə sözlər",
-  Adjectives: "Sifətlər",
-  Verbs: "Fellər",
-  "Essential Words": "Əsas sözlər",
-  Nouns: "İsimlər",
-  Adverbs: "Zərflər",
-  Phrases: "İfadələr",
-  "Müəllim": "Müəllim sözləri",
-};
-
-export const categoryLabel = (category: string) =>
-  CATEGORY_LABELS[category] ?? category;
 
 type Props = {
   decks: DeckInfo[];
@@ -55,7 +36,7 @@ export default function DeckPicker({
   const [tab, setTab] = useState<string>(categories[0]);
 
   const title = current
-    ? current.category === "Müəllim" ? current.name : `${categoryLabel(current.category)} ${current.range}`
+    ? current.category === "Müəllim" ? current.name : deckLabel(current.name)
     : selected === mistakesValue
       ? "Səhv etdiklərim"
       : "Bütün sözlər";

@@ -3,8 +3,9 @@
 // Əsas səhifə: davam et, dəstələr, test ayarları, statistika və reytinq
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { categoryLabel, type DeckInfo } from "@/app/DeckPicker";
-import { COLUMNS, deckTable, rowQueue, SYSTEM_TITLE, TEACHER_GROUP, TEACHER_TITLE, type Group, type Row as TableRow } from "@/lib/decktable";
+import { type DeckInfo } from "@/app/DeckPicker";
+import { COLUMNS, deckTable, rowQueue, SYSTEM_TITLE, TEACHER_GROUP, TEACHER_TITLE, type Child, type Group, type Row as TableRow } from "@/lib/decktable";
+import { categoryLabel, deckLabel, themeOf } from "@/lib/levels";
 import { dayString, seed, type Deck } from "@/lib/spaced";
 import ShineBorder from "@/components/magicui/ShineBorder";
 import { DAILY_GOAL } from "@/lib/daily";
@@ -180,15 +181,40 @@ function HomeDecks({ decks, words, review, learnedIds, selected, allValue, mista
       <th scope="colgroup" colSpan={5} className="pb-1 pt-4 text-left text-xs font-bold uppercase tracking-wide text-neutral-400">{title}</th>
     </tr>
   );
-  const child = (g: Group, c: TableRow) => {
+  // Böyük mövzu açılır, test üçün onun hissəsi seçilir
+  const theme = (g: Group, c: Child) => {
+    if (!c.parts) return child(g, c);
+    const inTheme = decks.filter((d) => d.category === g.name && c.parts!.some((p) => p.name === d.range));
+    const key = `${g.name} ${c.name}`;
+    const shown = toggled[key] ?? inTheme.some((d) => d.name === selected);
+    return (
+      <React.Fragment key={c.name}>
+        <tr className="anim-open border-b border-neutral-800">
+          <th scope="row" className="pl-5 text-left font-normal">
+            <button type="button" aria-expanded={shown} className="cursor-pointer py-3 text-left"
+              onClick={() => setToggled((t) => ({ ...t, [key]: !shown }))}>
+              {c.name} <span className="ml-1 whitespace-nowrap text-xs text-neutral-500">{c.words} söz · {c.parts.length} hissə {shown ? "▾" : "▸"}</span>
+            </button>
+          </th>
+          {directions(inTheme)}
+          <Numbers rows={[c]} query={{ group: g.name, deck: c.name }} label={`${g.name} · ${c.name}`} />
+        </tr>
+        {shown && c.parts.map((p) => child(g, p, true))}
+      </React.Fragment>
+    );
+  };
+  const child = (g: Group, c: TableRow, part = false) => {
     const info = decks.find((d) => d.category === g.name && (d.range === c.name || d.name === c.name));
     if (!info) return null;
     const childName = c.name.replace(/^★ /, "");
     return (
       <tr key={c.name} className={`anim-open ${tone(info.name)}`}>
-        <th scope="row" className="pl-5 text-left font-normal">{pick(info.name, childName)}</th>
+        <th scope="row" className={`text-left font-normal ${part ? "pl-9" : "pl-5"}`}>
+          {pick(info.name, childName)}
+          {themeOf(info.name) && <span className="ml-2 whitespace-nowrap text-xs text-neutral-500">{c.words} söz</span>}
+        </th>
         {directions([info])}
-        <Numbers rows={[c]} query={{ group: g.name, deck: c.name }} label={`${categoryLabel(g.name)} ${childName}`} />
+        <Numbers rows={[c]} query={{ group: g.name, deck: c.name }} label={g.name === TEACHER_GROUP ? `${categoryLabel(g.name)} ${childName}` : deckLabel(info.name)} />
       </tr>
     );
   };
@@ -230,7 +256,7 @@ function HomeDecks({ decks, words, review, learnedIds, selected, allValue, mista
                   {directions(inGroup)}
                   <Numbers rows={[g]} query={{ group: g.name }} label={label} />
                 </tr>
-                {shown && g.children.map((c) => child(g, c))}
+                {shown && g.children.map((c) => theme(g, c))}
               </React.Fragment>
             );
           })}

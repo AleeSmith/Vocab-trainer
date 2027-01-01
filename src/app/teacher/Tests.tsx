@@ -3,6 +3,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { useBankWords } from "@/lib/practice";
+import { deckLabel } from "@/lib/levels";
 import Button from "@/components/Button";
 import { Card, dateTime } from "@/app/Report";
 import type { Group } from "./Decks";
@@ -167,7 +168,7 @@ export default function Tests({ groups, students }: { groups: Group[]; students:
             <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Testin adı" aria-label="Testin adı" maxLength={80} required />
             <select className="input" value={source} onChange={(e) => { setSource(e.target.value); setPicked({}); }} aria-label="Söz dəstəsi" onFocus={loadDecks}>
               <option value="">Dəstə seçin…</option>
-              {[...sources.keys()].map((k) => <option key={k} value={k}>{k}</option>)}
+              {[...sources.keys()].map((k) => <option key={k} value={k}>{deckLabel(k)}</option>)}
             </select>
             {deckWords.length > 0 && (
               <div>

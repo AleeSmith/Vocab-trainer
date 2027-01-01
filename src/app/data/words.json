@@ -1,2935 +1,43 @@
 [
   {
-    "id": 1453,
-    "deck": "A1 1-50",
-    "en": "action",
-    "az": "hərəkət; fəaliyyət; rəftar",
-    "options": [
-      "etibarlı",
-      "işgəncə, əzab",
-      "hərəkət; fəaliyyət; rəftar",
-      "qorxusuz"
-    ]
-  },
-  {
-    "id": 553,
-    "deck": "A1 1-50",
-    "en": "add",
-    "az": "əlavə etmək",
-    "options": [
-      "işarə; nişan; imzalamaq",
-      "əlavə etmək",
-      "yığmaq, dərmək, toplamaq",
-      "dartmaq, çəkmək"
-    ]
-  },
-  {
-    "id": 554,
-    "deck": "A1 1-50",
-    "en": "address",
-    "az": "müraciət etmək",
-    "options": [
-      "yaxın, bağlamaq",
-      "müraciət etmək",
-      "təcrübəsiz",
-      "ciddi"
-    ]
-  },
-  {
-    "id": 267,
-    "deck": "A1 1-50",
-    "en": "afraid",
-    "az": "qorxmuş",
-    "options": [
-      "qorxmuş",
-      "hörmətli",
-      "yüklənə bilən",
-      "sadiq, vəfalı"
-    ]
-  },
-  {
-    "id": 163,
-    "deck": "A1 1-50",
-    "en": "angry",
-    "az": "hirsli",
-    "options": [
-      "hirsli",
-      "qonşuluqdakı",
-      "hiyləgər",
-      "əla"
-    ]
-  },
-  {
-    "id": 569,
-    "deck": "A1 1-50",
-    "en": "answer",
-    "az": "cavab vermək",
-    "options": [
-      "cavab vermək",
-      "maraqlı",
-      "gec",
-      "sülhsevər"
-    ]
-  },
-  {
-    "id": 582,
-    "deck": "A1 1-50",
-    "en": "arrive",
-    "az": "gəlib çatmaq",
-    "options": [
-      "zəng vurmaq",
-      "gözləmək",
-      "gəlib çatmaq",
-      "yarışmaq"
-    ]
-  },
-  {
-    "id": 583,
-    "deck": "A1 1-50",
-    "en": "ask",
-    "az": "soruşmaq, xahiş etmək",
-    "options": [
-      "soruşmaq, xahiş etmək",
-      "yayındırmaq; karıxdırmaq",
-      "xoşlamaq",
-      "izləmək"
-    ]
-  },
-  {
-    "id": 256,
-    "deck": "A1 1-50",
-    "en": "awake",
-    "az": "oyaq",
-    "options": [
-      "oyaq",
-      "qədim, köhnə, yaşlı",
-      "bərabər",
-      "təcavüzkar"
-    ]
-  },
-  {
-    "id": 594,
-    "deck": "A1 1-50",
-    "en": "bar",
-    "az": "çəpərləmək, sədd qoymaq",
-    "options": [
-      "çəpərləmək, sədd qoymaq",
-      "hədəf",
-      "bir başa",
-      "pul qabı; balaca qadın çantası"
-    ]
-  },
-  {
-    "id": 597,
-    "deck": "A1 1-50",
-    "en": "be",
-    "az": "olmaq",
-    "options": [
-      "tərifləmək",
-      "oyaq",
-      "olmaq",
-      "rahat"
-    ]
-  },
-  {
-    "id": 598,
-    "deck": "A1 1-50",
-    "en": "bear",
-    "az": "dözmək",
-    "options": [
-      "məğlub etmək",
-      "dözmək",
-      "zəkalı, yaxşı görünüşlü",
-      "olmaq"
-    ]
-  },
-  {
-    "id": 6,
-    "deck": "A1 1-50",
-    "en": "beautiful",
-    "az": "qəşəng, gözəl",
-    "options": [
-      "sərin",
-      "qəşəng, gözəl",
-      "yaralı",
-      "tənha, yalnız"
-    ]
-  },
-  {
-    "id": 600,
-    "deck": "A1 1-50",
-    "en": "become",
-    "az": "olmaq",
-    "options": [
-      "olmaq",
-      "becərmək",
-      "məşğul",
-      "lənətləmək"
-    ]
-  },
-  {
-    "id": 602,
-    "deck": "A1 1-50",
-    "en": "begin",
-    "az": "başlamaq",
-    "options": [
-      "tökmək, süzmək",
-      "tamamilə; bütövlükdə",
-      "başlamaq",
-      "narahatlıq"
-    ]
-  },
-  {
-    "id": 604,
-    "deck": "A1 1-50",
-    "en": "believe",
-    "az": "inanmaq",
-    "options": [
-      "buludsuz",
-      "paxıllıq etmək",
-      "bəsləmək, artırmaq",
-      "inanmaq"
-    ]
-  },
-  {
-    "id": 3,
-    "deck": "A1 1-50",
-    "en": "big",
-    "az": "böyük",
-    "options": [
-      "böyük",
-      "dəyərli",
-      "zorakı, amansız",
-      "dəyişkən"
-    ]
-  },
-  {
-    "id": 616,
-    "deck": "A1 1-50",
-    "en": "blow",
-    "az": "üfürmək",
-    "options": [
-      "iyrənmək",
-      "əzm; qətiyyət",
-      "yaraşmaq",
-      "üfürmək"
-    ]
-  },
-  {
-    "id": 187,
-    "deck": "A1 1-50",
-    "en": "boring",
-    "az": "maraqsız, cansıxıcı",
-    "options": [
-      "maraqsız, cansıxıcı",
-      "yun, yundan hazırlanmış",
-      "müxtəlif, fərqli",
-      "iri, böyük"
-    ]
-  },
-  {
-    "id": 620,
-    "deck": "A1 1-50",
-    "en": "borrow",
-    "az": "borc almaq",
-    "options": [
-      "ibtidai",
-      "zövqlü",
-      "yaxşı bişmiş",
-      "borc almaq"
-    ]
-  },
-  {
-    "id": 623,
-    "deck": "A1 1-50",
-    "en": "break",
-    "az": "sındırmaq",
-    "options": [
-      "sürmək",
-      "cahil",
-      "qulluqçu, xadimə",
-      "sındırmaq"
-    ]
-  },
-  {
-    "id": 624,
-    "deck": "A1 1-50",
-    "en": "breathe",
-    "az": "nəfəs almaq",
-    "options": [
-      "doğrucul",
-      "əhatə etmək",
-      "uzun",
-      "nəfəs almaq"
-    ]
-  },
-  {
-    "id": 102,
-    "deck": "A1 1-50",
-    "en": "bright",
-    "az": "parlaq",
-    "options": [
-      "cansız",
-      "parlaq",
-      "paslı",
-      "ənənəvi"
-    ]
-  },
-  {
-    "id": 626,
-    "deck": "A1 1-50",
-    "en": "bring",
-    "az": "gətirmək",
-    "options": [
-      "həddən artıq istifadə etmək",
-      "bəzəmək",
-      "aldatmaq; saxtakarlıq; saxtakar",
-      "gətirmək"
-    ]
-  },
-  {
-    "id": 414,
-    "deck": "A1 1-50",
-    "en": "broken",
-    "az": "sınıq, qırıq",
-    "options": [
-      "çirkli",
-      "əvvəlki",
-      "sınıq, qırıq",
-      "yeməli"
-    ]
-  },
-  {
-    "id": 627,
-    "deck": "A1 1-50",
-    "en": "brush",
-    "az": "fırçalamaq",
-    "options": [
-      "mərhəmət",
-      "fırçalamaq",
-      "yelləmək, dalğalanmaq",
-      "qəbul etmək, razılaşmaq"
-    ]
-  },
-  {
-    "id": 628,
-    "deck": "A1 1-50",
-    "en": "build",
-    "az": "tikmək",
-    "options": [
-      "danlamaq; məzəmmət etmək",
-      "gərgin, əsəbi",
-      "tikmək",
-      "mübarizə aparmaq"
-    ]
-  },
-  {
-    "id": 112,
-    "deck": "A1 1-50",
-    "en": "busy",
-    "az": "məşğul",
-    "options": [
-      "erkən",
-      "enlikürək",
-      "eybəcər, kifir",
-      "məşğul"
-    ]
-  },
-  {
-    "id": 633,
-    "deck": "A1 1-50",
-    "en": "buy",
-    "az": "almaq",
-    "options": [
-      "razılaşmaq",
-      "almaq",
-      "imtahan etmək, yoxlamaq",
-      "dayanmaq, durmaq"
-    ]
-  },
-  {
-    "id": 635,
-    "deck": "A1 1-50",
-    "en": "call",
-    "az": "çağırmaq, adlandırmaq",
-    "options": [
-      "yerli",
-      "çağırmaq, adlandırmaq",
-      "qışqırmaq",
-      "mühüm, əhəmiyyətli, önəmli"
-    ]
-  },
-  {
-    "id": 637,
-    "deck": "A1 1-50",
-    "en": "can",
-    "az": "bacarmaq",
-    "options": [
-      "partlamaq",
-      "sağ qalmaq; yaşamaq",
-      "ayırmaq, bölmək",
-      "bacarmaq"
-    ]
-  },
-  {
-    "id": 639,
-    "deck": "A1 1-50",
-    "en": "care",
-    "az": "maraqlanmaq",
-    "options": [
-      "yumaq",
-      "faiz; qiymət",
-      "maraqlanmaq",
-      "istisna etmək"
-    ]
-  },
-  {
-    "id": 39,
-    "deck": "A1 1-50",
-    "en": "careful",
-    "az": "ehtiyatlı, diqqətli",
-    "options": [
-      "maraqlı",
-      "ehtiyatlı, diqqətli",
-      "ədalətsiz",
-      "açıq-aydın, aşkar"
-    ]
-  },
-  {
-    "id": 640,
-    "deck": "A1 1-50",
-    "en": "carry",
-    "az": "aparmaq, daşımaq",
-    "options": [
-      "aparmaq, daşımaq",
-      "bölmək; ayırmaq",
-      "yoxlamaq",
-      "becərmək, böyütmək"
-    ]
-  },
-  {
-    "id": 642,
-    "deck": "A1 1-50",
-    "en": "catch",
-    "az": "tutmaq",
-    "options": [
-      "eşitmək",
-      "igidlik; cəsarət",
-      "etmək, düzəltmək",
-      "tutmaq"
-    ]
-  },
-  {
-    "id": 644,
-    "deck": "A1 1-50",
-    "en": "celebrate",
-    "az": "qeyd etmək, bayram etmək",
-    "options": [
-      "alicənab",
-      "qəddar, kobud",
-      "qeyd etmək, bayram etmək",
-      "dırmaşmaq"
-    ]
-  },
-  {
-    "id": 645,
-    "deck": "A1 1-50",
-    "en": "change",
-    "az": "dəyişmək",
-    "options": [
-      "dəyişmək",
-      "açmaq (düyünü)",
-      "çağırmaq, adlandırmaq",
-      "narahatlıq"
-    ]
-  },
-  {
-    "id": 647,
-    "deck": "A1 1-50",
-    "en": "check",
-    "az": "yoxlamaq",
-    "options": [
-      "kor",
-      "təcrübəli",
-      "təklif",
-      "yoxlamaq"
-    ]
-  },
-  {
-    "id": 649,
-    "deck": "A1 1-50",
-    "en": "choose",
-    "az": "seçmək",
-    "options": [
-      "seçmək",
-      "gizli-gizli baxmaq",
-      "müəyyən etmək",
-      "problem; məsələ; nəşr etmək"
-    ]
-  },
-  {
-    "id": 61,
-    "deck": "A1 1-50",
-    "en": "clean",
-    "az": "təmiz",
-    "options": [
-      "maraqsız",
-      "təmiz",
-      "turş",
-      "dondurucu"
-    ]
-  },
-  {
-    "id": 655,
-    "deck": "A1 1-50",
-    "en": "climb",
-    "az": "dırmaşmaq",
-    "options": [
-      "səbəb; səbəb olmaq",
-      "məşğul olmaq; hesablaşmaq; bəhs etmək",
-      "dırmaşmaq",
-      "buzlu"
-    ]
-  },
-  {
-    "id": 199,
-    "deck": "A1 1-50",
-    "en": "close",
-    "az": "yaxın",
-    "options": [
-      "yüngül, işıqlı",
-      "tənbəl",
-      "düz, birbaşa",
-      "yaxın"
-    ]
-  },
-  {
-    "id": 485,
-    "deck": "A1 1-50",
-    "en": "closed",
-    "az": "bağlı",
-    "options": [
-      "maraqlı",
-      "qorxaq",
-      "bağlı",
-      "küləkli"
-    ]
-  },
-  {
-    "id": 223,
-    "deck": "A1 1-50",
-    "en": "cold",
-    "az": "soyuq",
-    "options": [
-      "soyuq",
-      "fərdi",
-      "beynəlxalq",
-      "sərt, nahamar"
-    ]
-  },
-  {
-    "id": 659,
-    "deck": "A1 1-50",
-    "en": "collect",
-    "az": "toplamaq",
-    "options": [
-      "toplamaq",
-      "uzaqlaşmaq; geri çəkmək (hərbi)",
-      "tikmək, qurmaq",
-      "göstərmək"
-    ]
-  },
-  {
-    "id": 661,
-    "deck": "A1 1-50",
-    "en": "come",
-    "az": "gəlmək",
-    "options": [
-      "yandırmaq, işıqlandırmaq",
-      "maliyyəyə aid",
-      "gəlmək",
-      "sürünmək"
-    ]
-  },
-  {
-    "id": 1730,
-    "deck": "A1 1-50",
-    "en": "contest",
-    "az": "müsabiqə; rəqabət aparmaq",
-    "options": [
-      "əla",
-      "müsabiqə; rəqabət aparmaq",
-      "müəyyən etmək",
-      "məxsus olmaq, aid olmaq"
-    ]
-  },
-  {
-    "id": 689,
-    "deck": "A1 1-50",
-    "en": "cook",
-    "az": "bişirmək",
-    "options": [
-      "tikmək",
-      "gəlmək",
-      "bişirmək",
-      "qorxutmaq; vahiməyə salmaq"
-    ]
-  },
-  {
-    "id": 222,
-    "deck": "A1 1-50",
-    "en": "cool",
-    "az": "sərin",
-    "options": [
-      "qətiyyətli",
-      "sərin",
-      "eybəcər, kifir",
-      "buzlu"
-    ]
-  },
-  {
-    "id": 691,
-    "deck": "A1 1-50",
-    "en": "copy",
-    "az": "köçürmək, üzünü çıxarmaq",
-    "options": [
-      "asqırmaq",
-      "müttəhim, təqsirkar",
-      "köçürmək, üzünü çıxarmaq",
-      "tamamlamaq"
-    ]
-  },
-  {
-    "id": 135,
-    "deck": "A1 51-100",
-    "en": "correct",
-    "az": "doğru, düzgün",
-    "options": [
-      "doğru, düzgün",
-      "qızıl",
-      "ac",
-      "kənd təsərrüfatına aid olan"
-    ]
-  },
-  {
-    "id": 697,
-    "deck": "A1 51-100",
-    "en": "cover",
-    "az": "örtmək",
-    "options": [
-      "örtmək",
-      "vərdiş",
-      "işləmək",
-      "yelləmək, dalğalanmaq"
-    ]
-  },
-  {
-    "id": 705,
-    "deck": "A1 51-100",
-    "en": "cry",
-    "az": "ağlamaq, qışqırmaq",
-    "options": [
-      "uçmaq; yüksəkdə süzmək; artmaq (qiymət)",
-      "çəpərləmək, sədd qoymaq",
-      "biabır etmək",
-      "ağlamaq, qışqırmaq"
-    ]
-  },
-  {
-    "id": 708,
-    "deck": "A1 51-100",
-    "en": "cut",
-    "az": "kəsmək",
-    "options": [
-      "nahar etmək",
-      "mal, əmlak",
-      "qüvvətli",
-      "kəsmək"
-    ]
-  },
-  {
-    "id": 521,
-    "deck": "A1 51-100",
-    "en": "cute",
-    "az": "sevimli, şirin",
-    "options": [
-      "yaralı",
-      "ciddi",
-      "sevimli, şirin",
-      "tarixi"
-    ]
-  },
-  {
-    "id": 711,
-    "deck": "A1 51-100",
-    "en": "dance",
-    "az": "rəqs etmək",
-    "options": [
-      "rəqs etmək",
-      "səlis; axıcı; sərbəst",
-      "uğursuzluq",
-      "şərəfli"
-    ]
-  },
-  {
-    "id": 198,
-    "deck": "A1 51-100",
-    "en": "dark",
-    "az": "tünd, qara",
-    "options": [
-      "sarışın saçlı",
-      "tünd, qara",
-      "haqlı, sağ",
-      "olmayan, iştirak etməyən"
-    ]
-  },
-  {
-    "id": 213,
-    "deck": "A1 51-100",
-    "en": "dear",
-    "az": "baha, əziz",
-    "options": [
-      "isti",
-      "müəyyən",
-      "baha, əziz",
-      "enli"
-    ]
-  },
-  {
-    "id": 66,
-    "deck": "A1 51-100",
-    "en": "delicious",
-    "az": "dadlı",
-    "options": [
-      "dadlı",
-      "yanlış",
-      "boş, azad, bekar, subay, pulsuz",
-      "yuxusuz"
-    ]
-  },
-  {
-    "id": 730,
-    "deck": "A1 51-100",
-    "en": "describe",
-    "az": "təsvir etmək",
-    "options": [
-      "təsvir etmək",
-      "sürmək",
-      "incitmək, yaralamaq",
-      "sürünmək"
-    ]
-  },
-  {
-    "id": 731,
-    "deck": "A1 51-100",
-    "en": "design",
-    "az": "planlaşdırmaq",
-    "options": [
-      "planlaşdırmaq",
-      "üstün gəlmək, qalib olmaq",
-      "müasir",
-      "yaşamaq"
-    ]
-  },
-  {
-    "id": 68,
-    "deck": "A1 51-100",
-    "en": "different",
-    "az": "müxtəlif",
-    "options": [
-      "təmiz, səliqəli",
-      "çətin, ağır",
-      "müxtəlif",
-      "ağır"
-    ]
-  },
-  {
-    "id": 218,
-    "deck": "A1 51-100",
-    "en": "difficult",
-    "az": "çətin",
-    "options": [
-      "subay, tək",
-      "tənha, yalnız",
-      "möhtəşəm",
-      "çətin"
-    ]
-  },
-  {
-    "id": 739,
-    "deck": "A1 51-100",
-    "en": "dig",
-    "az": "qazmaq",
-    "options": [
-      "qazmaq",
-      "məmnun",
-      "zəng vurmaq",
-      "keçmək"
-    ]
-  },
-  {
-    "id": 58,
-    "deck": "A1 51-100",
-    "en": "dirty",
-    "az": "çirkli",
-    "options": [
-      "çirkli",
-      "təhlükəli",
-      "cavan, gənc",
-      "iyrənc"
-    ]
-  },
-  {
-    "id": 745,
-    "deck": "A1 51-100",
-    "en": "discuss",
-    "az": "müzakirə etmək",
-    "options": [
-      "özünə güvənən",
-      "kirayə vermək",
-      "müzakirə etmək",
-      "silkələmək, sarsıtmaq"
-    ]
-  },
-  {
-    "id": 758,
-    "deck": "A1 51-100",
-    "en": "do",
-    "az": "etmək",
-    "options": [
-      "lovğalanmaq",
-      "əhatəyə almaq",
-      "etmək",
-      "tutmaq"
-    ]
-  },
-  {
-    "id": 761,
-    "deck": "A1 51-100",
-    "en": "draw",
-    "az": "dartmaq, şəkil çəkmək",
-    "options": [
-      "qırış",
-      "dartmaq, şəkil çəkmək",
-      "tənzimləmək; uyğunlaşdırmaq",
-      "nömrələmək"
-    ]
-  },
-  {
-    "id": 762,
-    "deck": "A1 51-100",
-    "en": "dream",
-    "az": "arzulamaq, yuxu görmək",
-    "options": [
-      "məyus",
-      "arzulamaq, yuxu görmək",
-      "şüurlu, dərrakəli",
-      "məhsul yığmaq"
-    ]
-  },
-  {
-    "id": 763,
-    "deck": "A1 51-100",
-    "en": "dress",
-    "az": "geyinmək",
-    "options": [
-      "enli",
-      "çiy",
-      "geyinmək",
-      "tərcümə etmək"
-    ]
-  },
-  {
-    "id": 764,
-    "deck": "A1 51-100",
-    "en": "drink",
-    "az": "içmək",
-    "options": [
-      "aldatmaq; satmaq; xainlik etmək",
-      "içmək",
-      "güman etmək; ehtimal etmək",
-      "nadir"
-    ]
-  },
-  {
-    "id": 765,
-    "deck": "A1 51-100",
-    "en": "drive",
-    "az": "sürmək",
-    "options": [
-      "tələffüz etmək",
-      "sürmək",
-      "yun, yundan hazırlanmış",
-      "təcəssüm etmək"
-    ]
-  },
-  {
-    "id": 767,
-    "deck": "A1 51-100",
-    "en": "drop",
-    "az": "damcılamaq, düşmək",
-    "options": [
-      "şikayət etmək",
-      "qoruyub saxlamaq",
-      "münasib",
-      "damcılamaq, düşmək"
-    ]
-  },
-  {
-    "id": 53,
-    "deck": "A1 51-100",
-    "en": "dry",
-    "az": "quru",
-    "options": [
-      "quru",
-      "ikidilli",
-      "uca, ucaboy",
-      "müdrik, ağıllı"
-    ]
-  },
-  {
-    "id": 373,
-    "deck": "A1 51-100",
-    "en": "early",
-    "az": "erkən",
-    "options": [
-      "solğun",
-      "ümidsiz",
-      "tənbəl, avara",
-      "erkən"
-    ]
-  },
-  {
-    "id": 195,
-    "deck": "A1 51-100",
-    "en": "easy",
-    "az": "asan",
-    "options": [
-      "geniş",
-      "təcrübəli",
-      "asan",
-      "unudulmaz"
-    ]
-  },
-  {
-    "id": 773,
-    "deck": "A1 51-100",
-    "en": "eat",
-    "az": "yemək",
-    "options": [
-      "düzəliş etmək",
-      "dözmək",
-      "nəm, rütubətli",
-      "yemək"
-    ]
-  },
-  {
-    "id": 779,
-    "deck": "A1 51-100",
-    "en": "end",
-    "az": "bitmək, qurtarmaq",
-    "options": [
-      "batmaq",
-      "bitmək, qurtarmaq",
-      "seçmək, ayırmaq",
-      "şirəli"
-    ]
-  },
-  {
-    "id": 781,
-    "deck": "A1 51-100",
-    "en": "enjoy",
-    "az": "zövq almaq",
-    "options": [
-      "zövq almaq",
-      "dumanlı",
-      "təcrübəli",
-      "qablaşdırmaq"
-    ]
-  },
-  {
-    "id": 327,
-    "deck": "A1 51-100",
-    "en": "excellent",
-    "az": "əla",
-    "options": [
-      "acgöz",
-      "əla",
-      "tam",
-      "nəzakətsiz"
-    ]
-  },
-  {
-    "id": 192,
-    "deck": "A1 51-100",
-    "en": "excited",
-    "az": "həyəcanlı",
-    "options": [
-      "canı sıxılmış",
-      "həyəcanlı",
-      "dadsız",
-      "hiyləgər"
-    ]
-  },
-  {
-    "id": 794,
-    "deck": "A1 51-100",
-    "en": "excuse",
-    "az": "bağışlamaq",
-    "options": [
-      "qayalı",
-      "bağışlamaq",
-      "azaltmaq; yüngülləşdirmək",
-      "əcnəbi"
-    ]
-  },
-  {
-    "id": 212,
-    "deck": "A1 51-100",
-    "en": "expensive",
-    "az": "baha, bahalı",
-    "options": [
-      "daimi",
-      "baha, bahalı",
-      "yaraşıqlı (kişi)",
-      "nəm, yaş"
-    ]
-  },
-  {
-    "id": 807,
-    "deck": "A1 51-100",
-    "en": "face",
-    "az": "üzləşmək",
-    "options": [
-      "sevmək",
-      "qəbul etmək, razılaşmaq",
-      "üzləşmək",
-      "cahillik; savadsızlıq"
-    ]
-  },
-  {
-    "id": 33,
-    "deck": "A1 51-100",
-    "en": "fair",
-    "az": "sarışın, vicdanlı",
-    "options": [
-      "taxta, taxtadan",
-      "görünən",
-      "sarışın, vicdanlı",
-      "əsas, başlıca"
-    ]
-  },
-  {
-    "id": 457,
-    "deck": "A1 51-100",
-    "en": "fairy",
-    "az": "sehirli",
-    "options": [
-      "tanınmış",
-      "etibarlı",
-      "sərt, bərk",
-      "sehirli"
-    ]
-  },
-  {
-    "id": 249,
-    "deck": "A1 51-100",
-    "en": "false",
-    "az": "yanlış",
-    "options": [
-      "haqlı, sağ",
-      "təhlükəli",
-      "yanlış",
-      "qəfil, ani"
-    ]
-  },
-  {
-    "id": 48,
-    "deck": "A1 51-100",
-    "en": "famous",
-    "az": "məşhur",
-    "options": [
-      "məşhur",
-      "həftəlik",
-      "sadiq",
-      "münasib"
-    ]
-  },
-  {
-    "id": 164,
-    "deck": "A1 51-100",
-    "en": "fast",
-    "az": "sürətli, cəld",
-    "options": [
-      "paxıl",
-      "duzlu",
-      "qadağan olunmuş",
-      "sürətli, cəld"
-    ]
-  },
-  {
-    "id": 25,
-    "deck": "A1 51-100",
-    "en": "fat",
-    "az": "kök, şişman",
-    "options": [
-      "mavi gözlü",
-      "qədim, köhnə, yaşlı",
-      "kök, şişman",
-      "davamedici"
-    ]
-  },
-  {
-    "id": 353,
-    "deck": "A1 51-100",
-    "en": "favourite",
-    "az": "sevimli",
-    "options": [
-      "utancaq",
-      "nadir",
-      "qarşılıqlı",
-      "sevimli"
-    ]
-  },
-  {
-    "id": 810,
-    "deck": "A1 51-100",
-    "en": "feed",
-    "az": "yedirtmək, yedizdirmək",
-    "options": [
-      "üzmək",
-      "nəzərdən keçirmək",
-      "bir başa",
-      "yedirtmək, yedizdirmək"
-    ]
-  },
-  {
-    "id": 811,
-    "deck": "A1 51-100",
-    "en": "feel",
-    "az": "hiss etmək",
-    "options": [
-      "getmək",
-      "vərdiş",
-      "hiss etmək",
-      "pul kəsmək"
-    ]
-  },
-  {
-    "id": 813,
-    "deck": "A1 51-100",
-    "en": "fever",
-    "az": "qızdırmaq, hərarəti olmaq",
-    "options": [
-      "qızdırmaq, hərarəti olmaq",
-      "inamsız; qeyri-müəyyən",
-      "israf etmək; israf",
-      "aqressiya; basqın; təcavüz; istila"
-    ]
-  },
-  {
-    "id": 814,
-    "deck": "A1 51-100",
-    "en": "fight",
-    "az": "döyüşmək, savaşmaq",
-    "options": [
-      "həll etmək",
-      "diqqətsiz",
-      "döyüşmək, savaşmaq",
-      "fürsət; imkan; şans"
-    ]
-  },
-  {
-    "id": 815,
-    "deck": "A1 51-100",
-    "en": "fill",
-    "az": "doldurmaq",
-    "options": [
-      "yağlı",
-      "yığmaq, toplaşmaq",
-      "doldurmaq",
-      "bağışlanmaz"
-    ]
-  },
-  {
-    "id": 816,
-    "deck": "A1 51-100",
-    "en": "find",
-    "az": "tapmaq",
-    "options": [
-      "çox",
-      "tapmaq",
-      "unudulmaz",
-      "ruh; can; mənəviyyat"
-    ]
-  },
-  {
-    "id": 129,
-    "deck": "A1 51-100",
-    "en": "fine",
-    "az": "qəşəng, gözəl",
-    "options": [
-      "qəşəng, gözəl",
-      "boş, vakant",
-      "müdrik, ağıllı",
-      "ağır"
-    ]
-  },
-  {
-    "id": 818,
-    "deck": "A1 51-100",
-    "en": "finish",
-    "az": "qurtarmaq, bitmək",
-    "options": [
-      "cəsarət etmək",
-      "qonaqpərvər",
-      "qurtarmaq, bitmək",
-      "qəsdən"
-    ]
-  },
-  {
-    "id": 819,
-    "deck": "A1 51-100",
-    "en": "fire",
-    "az": "atəş açmaq, yandırmaq",
-    "options": [
-      "çəpərləmək, sədd qoymaq",
-      "bildirmək",
-      "sərfəli; qazanclı",
-      "atəş açmaq, yandırmaq"
-    ]
-  },
-  {
-    "id": 501,
-    "deck": "A1 101-150",
-    "en": "flat",
-    "az": "yastı",
-    "options": [
-      "təvazökar",
-      "zövqlü",
-      "yastı",
-      "söhbətcil"
-    ]
-  },
-  {
-    "id": 823,
-    "deck": "A1 101-150",
-    "en": "fly",
-    "az": "uçmaq",
-    "options": [
-      "hazırlanmış, hazır",
-      "uçmaq",
-      "qaynadılmış",
-      "sərt"
-    ]
-  },
-  {
-    "id": 98,
-    "deck": "A1 101-150",
-    "en": "foggy",
-    "az": "dumanlı",
-    "options": [
-      "qədim, antik",
-      "dumanlı",
-      "müvəffəqiyyətli",
-      "dinc, sülh şəraitində"
-    ]
-  },
-  {
-    "id": 240,
-    "deck": "A1 101-150",
-    "en": "foreign",
-    "az": "xarici",
-    "options": [
-      "nəhəng, böyük",
-      "xarici",
-      "pis, bərbad",
-      "xoş"
-    ]
-  },
-  {
-    "id": 830,
-    "deck": "A1 101-150",
-    "en": "forget",
-    "az": "unutmaq",
-    "options": [
-      "sərt, nahamar",
-      "şöhrətpərəstlik; can atma, meyl",
-      "kar",
-      "unutmaq"
-    ]
-  },
-  {
-    "id": 832,
-    "deck": "A1 101-150",
-    "en": "form",
-    "az": "düzəltmək, formalaşdırmaq",
-    "options": [
-      "ifadə etmək, bildirmək",
-      "düzəltmək, formalaşdırmaq",
-      "doğrucul",
-      "ac"
-    ]
-  },
-  {
-    "id": 208,
-    "deck": "A1 101-150",
-    "en": "free",
-    "az": "boş, azad, bekar, subay, pulsuz",
-    "options": [
-      "ürəksiz",
-      "boş, azad, bekar, subay, pulsuz",
-      "sadə",
-      "küt"
-    ]
-  },
-  {
-    "id": 325,
-    "deck": "A1 101-150",
-    "en": "full",
-    "az": "dolu, tox",
-    "options": [
-      "qayğısız",
-      "tərk edilmiş",
-      "dolu, tox",
-      "buzlu"
-    ]
-  },
-  {
-    "id": 12,
-    "deck": "A1 101-150",
-    "en": "funny",
-    "az": "gülməli, məzəli",
-    "options": [
-      "alçaq, aşağı",
-      "boşanmış",
-      "lovğa",
-      "gülməli, məzəli"
-    ]
-  },
-  {
-    "id": 1347,
-    "deck": "A1 101-150",
-    "en": "garbage",
-    "az": "tullantı, zibil",
-    "options": [
-      "yaşamaq",
-      "tullantı, zibil",
-      "qürurlu",
-      "kimyəvi"
-    ]
-  },
-  {
-    "id": 842,
-    "deck": "A1 101-150",
-    "en": "get",
-    "az": "əldə etmək, qazanmaq",
-    "options": [
-      "əldə etmək, qazanmaq",
-      "müvəffəqiyyətli",
-      "əldə etmək",
-      "qısa, alçaq"
-    ]
-  },
-  {
-    "id": 843,
-    "deck": "A1 101-150",
-    "en": "give",
-    "az": "vermək",
-    "options": [
-      "vermək",
-      "qablaşdırmaq",
-      "qorxusuz",
-      "şirin"
-    ]
-  },
-  {
-    "id": 847,
-    "deck": "A1 101-150",
-    "en": "go",
-    "az": "getmək",
-    "options": [
-      "getmək",
-      "hasil etmək, çıxarmaq",
-      "keçəl",
-      "təqdim etmək; təmsil etmək"
-    ]
-  },
-  {
-    "id": 1701,
-    "deck": "A1 101-150",
-    "en": "goal",
-    "az": "məqsəd; nişan almaq",
-    "options": [
-      "məqsəd; nişan almaq",
-      "paxıllıq etmək",
-      "çirkli",
-      "yığmaq, toplaşmaq"
-    ]
-  },
-  {
-    "id": 189,
-    "deck": "A1 101-150",
-    "en": "great",
-    "az": "böyük, əla",
-    "options": [
-      "böyük, əla",
-      "yeni",
-      "sarışın, vicdanlı",
-      "əsas, başlıca"
-    ]
-  },
-  {
-    "id": 852,
-    "deck": "A1 101-150",
-    "en": "greet",
-    "az": "salamlaşmaq",
-    "options": [
-      "qabaqcadan; ön görmə",
-      "qəribə",
-      "salamlaşmaq",
-      "zənn etmək"
-    ]
-  },
-  {
-    "id": 853,
-    "deck": "A1 101-150",
-    "en": "grow",
-    "az": "becərmək, böyütmək",
-    "options": [
-      "cavab vermək",
-      "becərmək, böyütmək",
-      "elektrik xətləri",
-      "qaynamaq"
-    ]
-  },
-  {
-    "id": 855,
-    "deck": "A1 101-150",
-    "en": "guess",
-    "az": "anlamaq",
-    "options": [
-      "mənfəət; qazanmaq",
-      "qənimət; talan; qarət etmək",
-      "açmaq (bağlamanı)",
-      "anlamaq"
-    ]
-  },
-  {
-    "id": 1750,
-    "deck": "A1 101-150",
-    "en": "habit",
-    "az": "vərdiş",
-    "options": [
-      "səfər etmək",
-      "sındırmaq",
-      "vərdiş",
-      "müqayisəli"
-    ]
-  },
-  {
-    "id": 856,
-    "deck": "A1 101-150",
-    "en": "hand",
-    "az": "vermək, ötürmək",
-    "options": [
-      "təəccüb etmək; görəsən; möcüzə",
-      "ixtira etmək",
-      "çatdırmaq",
-      "vermək, ötürmək"
-    ]
-  },
-  {
-    "id": 35,
-    "deck": "A1 101-150",
-    "en": "handsome",
-    "az": "yaraşıqlı (kişi)",
-    "options": [
-      "sərin",
-      "yaraşıqlı (kişi)",
-      "məşhur",
-      "unudulmaz"
-    ]
-  },
-  {
-    "id": 859,
-    "deck": "A1 101-150",
-    "en": "happen",
-    "az": "baş vermək",
-    "options": [
-      "məhsul yığmaq",
-      "köpükləmək",
-      "oxşamaq, bənzəmək",
-      "baş vermək"
-    ]
-  },
-  {
-    "id": 105,
-    "deck": "A1 101-150",
-    "en": "happy",
-    "az": "xoşbəxt",
-    "options": [
-      "maraqsız, cansıxıcı",
-      "xoşbəxt",
-      "sürüşkən",
-      "daşına bilən"
-    ]
-  },
-  {
-    "id": 171,
-    "deck": "A1 101-150",
-    "en": "hard",
-    "az": "çətin, ağır",
-    "options": [
-      "sayıla bilməyən",
-      "tənbəl",
-      "çətin, ağır",
-      "rahat, uyğun"
-    ]
-  },
-  {
-    "id": 862,
-    "deck": "A1 101-150",
-    "en": "have",
-    "az": "malik olmaq",
-    "options": [
-      "təmizləmək",
-      "daxili",
-      "soyuq",
-      "malik olmaq"
-    ]
-  },
-  {
-    "id": 863,
-    "deck": "A1 101-150",
-    "en": "head",
-    "az": "başçılıq etmək",
-    "options": [
-      "ölü",
-      "oynamaq, ifa etmək",
-      "açmaq (qıfılı)",
-      "başçılıq etmək"
-    ]
-  },
-  {
-    "id": 123,
-    "deck": "A1 101-150",
-    "en": "healthy",
-    "az": "sağlam",
-    "options": [
-      "sürətli, cəld",
-      "arıq, nazik",
-      "həftəlik",
-      "sağlam"
-    ]
-  },
-  {
-    "id": 864,
-    "deck": "A1 101-150",
-    "en": "hear",
-    "az": "eşitmək",
-    "options": [
-      "saymaq",
-      "eşitmək",
-      "qumlu",
-      "fırıldaqçı; kələk; hiyləgər; aldatmaq"
-    ]
-  },
-  {
-    "id": 196,
-    "deck": "A1 101-150",
-    "en": "heavy",
-    "az": "ağır",
-    "options": [
-      "çox",
-      "ağır",
-      "köməkcit",
-      "müxtəlif, fərqli"
-    ]
-  },
-  {
-    "id": 866,
-    "deck": "A1 101-150",
-    "en": "help",
-    "az": "kömək etmək",
-    "options": [
-      "dəcəl",
-      "kömək etmək",
-      "şərt; bron",
-      "fərdi"
-    ]
-  },
-  {
-    "id": 867,
-    "deck": "A1 101-150",
-    "en": "hide",
-    "az": "gizlənmək, gizlətmək",
-    "options": [
-      "şüurunda olmaq; agah olmaq",
-      "dağlıq",
-      "gizlənmək, gizlətmək",
-      "görmək, sezmək"
-    ]
-  },
-  {
-    "id": 870,
-    "deck": "A1 101-150",
-    "en": "hold",
-    "az": "tutmaq, saxlamaq",
-    "options": [
-      "alaqdan təmizləmək",
-      "qiyməti olmaq",
-      "salamlamaq, qarşılamaq",
-      "tutmaq, saxlamaq"
-    ]
-  },
-  {
-    "id": 872,
-    "deck": "A1 101-150",
-    "en": "hope",
-    "az": "ümid etmək",
-    "options": [
-      "qanamaq",
-      "dayandırmaq",
-      "ümid etmək",
-      "yumaq"
-    ]
-  },
-  {
-    "id": 225,
-    "deck": "A1 101-150",
-    "en": "hot",
-    "az": "isti",
-    "options": [
-      "inkişaf etmiş",
-      "maliyyəyə aid",
-      "uzun",
-      "isti"
-    ]
-  },
-  {
-    "id": 463,
-    "deck": "A1 101-150",
-    "en": "hungry",
-    "az": "ac",
-    "options": [
-      "böyük",
-      "ac",
-      "rahat",
-      "müxtəlif, fərqli"
-    ]
-  },
-  {
-    "id": 874,
-    "deck": "A1 101-150",
-    "en": "hurry",
-    "az": "tələsmək",
-    "options": [
-      "təkmilləşdirmək; yaxşılaşdırmaq",
-      "ünsiyyətdə olmaq",
-      "tələsmək",
-      "mümkün; mümkün olan"
-    ]
-  },
-  {
-    "id": 875,
-    "deck": "A1 101-150",
-    "en": "hurt",
-    "az": "incitmək, yaralamaq",
-    "options": [
-      "qumlu",
-      "gəlir; qazanc; gəlir əldə etmək",
-      "incitmək, yaralamaq",
-      "bədbəxtlikdən; təəssüf ki"
-    ]
-  },
-  {
-    "id": 878,
-    "deck": "A1 101-150",
-    "en": "imagine",
-    "az": "təsəvvür etmək",
-    "options": [
-      "dəyişdirmək",
-      "bağışlanmaz",
-      "təsəvvür etmək",
-      "təvazökar; sadə; həyalı"
-    ]
-  },
-  {
-    "id": 92,
-    "deck": "A1 101-150",
-    "en": "important",
-    "az": "önəmli, vacib",
-    "options": [
-      "ümumi",
-      "önəmli, vacib",
-      "həftəlik",
-      "yerli"
-    ]
-  },
-  {
-    "id": 190,
-    "deck": "A1 101-150",
-    "en": "interesting",
-    "az": "maraqlı",
-    "options": [
-      "yerli",
-      "maraqlı",
-      "arıq, nazik",
-      "hər şeylə maraqlanan"
-    ]
-  },
-  {
-    "id": 895,
-    "deck": "A1 101-150",
-    "en": "introduce",
-    "az": "təqdim etmək",
-    "options": [
-      "hərəkət etmək",
-      "təqdim etmək",
-      "heyran etmək",
-      "əhəmiyyət kəsb etmək"
-    ]
-  },
-  {
-    "id": 903,
-    "deck": "A1 101-150",
-    "en": "join",
-    "az": "birləşmək, qoşulmaq",
-    "options": [
-      "əzm; qətiyyət",
-      "səxavət; alicənablıq",
-      "birləşmək, qoşulmaq",
-      "münasibət; nəzər"
-    ]
-  },
-  {
-    "id": 905,
-    "deck": "A1 101-150",
-    "en": "judge",
-    "az": "mühakimə etmək",
-    "options": [
-      "borc vermək",
-      "damcılamaq, düşmək",
-      "mühakimə etmək",
-      "isti"
-    ]
-  },
-  {
-    "id": 906,
-    "deck": "A1 101-150",
-    "en": "jump",
-    "az": "tullanmaq",
-    "options": [
-      "yükləmək",
-      "danlamaq; tənbeh etmək",
-      "cəsarət etmək",
-      "tullanmaq"
-    ]
-  },
-  {
-    "id": 908,
-    "deck": "A1 101-150",
-    "en": "keep",
-    "az": "saxlamaq",
-    "options": [
-      "işarə; nişan; imzalamaq",
-      "qeyb olmaq",
-      "saxlamaq",
-      "çevirmək, dəyişmək"
-    ]
-  },
-  {
-    "id": 909,
-    "deck": "A1 101-150",
-    "en": "kick",
-    "az": "təpik vurmaq",
-    "options": [
-      "üzmək",
-      "sevindirmək",
-      "əcnəbi",
-      "təpik vurmaq"
-    ]
-  },
-  {
-    "id": 911,
-    "deck": "A1 101-150",
-    "en": "kill",
-    "az": "öldürmək",
-    "options": [
-      "öldürmək",
-      "küləkli",
-      "qəbul edilən",
-      "kasıb, yoxsul"
-    ]
-  },
-  {
-    "id": 912,
-    "deck": "A1 101-150",
-    "en": "kiss",
-    "az": "öpmək",
-    "options": [
-      "öpmək",
-      "tamamlamaq",
-      "pul qabı; balaca qadın çantası",
-      "bağlamaq (kəndirlə)"
-    ]
-  },
-  {
-    "id": 916,
-    "deck": "A1 101-150",
-    "en": "know",
-    "az": "bilmək, tanımaq",
-    "options": [
-      "ənənəvi",
-      "pis",
-      "müraciət etmək",
-      "bilmək, tanımaq"
-    ]
-  },
-  {
-    "id": 251,
-    "deck": "A1 101-150",
-    "en": "large",
-    "az": "geniş",
-    "options": [
-      "geniş",
-      "mədəni",
-      "ümumi",
-      "böyük, əla"
-    ]
-  },
-  {
-    "id": 204,
-    "deck": "A1 151-200",
-    "en": "late",
-    "az": "gec",
-    "options": [
-      "hirsli",
-      "layiqli, dəyərli",
-      "çətin, ağır",
-      "gec"
-    ]
-  },
-  {
-    "id": 920,
-    "deck": "A1 151-200",
-    "en": "laugh",
-    "az": "gülmək",
-    "options": [
-      "quraq",
-      "sifariş; əmr",
-      "gülmək",
-      "tərtib etmək"
-    ]
-  },
-  {
-    "id": 15,
-    "deck": "A1 151-200",
-    "en": "lazy",
-    "az": "tənbəl",
-    "options": [
-      "boş, azad, bekar, subay, pulsuz",
-      "təcrübəsiz",
-      "isti, ilıq",
-      "tənbəl"
-    ]
-  },
-  {
-    "id": 923,
-    "deck": "A1 151-200",
-    "en": "learn",
-    "az": "öyrənmək",
-    "options": [
-      "demək",
-      "qaynamaq",
-      "köçürmək, üzünü çıxarmaq",
-      "öyrənmək"
-    ]
-  },
-  {
-    "id": 924,
-    "deck": "A1 151-200",
-    "en": "leave",
-    "az": "tərk etmək, çıxıb getmək",
-    "options": [
-      "özəl",
-      "sağlam",
-      "tərk etmək, çıxıb getmək",
-      "mədəni"
-    ]
-  },
-  {
-    "id": 926,
-    "deck": "A1 151-200",
-    "en": "let",
-    "az": "icazə vermək",
-    "options": [
-      "inanmaq",
-      "qorxutmaq, hədələmək",
-      "icazə vermək",
-      "düzəltmək, formalaşdırmaq"
-    ]
-  },
-  {
-    "id": 197,
-    "deck": "A1 151-200",
-    "en": "light",
-    "az": "yüngül, işıqlı",
-    "options": [
-      "gündəlik",
-      "yüngül, işıqlı",
-      "canlı, diri",
-      "yerli"
-    ]
-  },
-  {
-    "id": 931,
-    "deck": "A1 151-200",
-    "en": "like",
-    "az": "xoşlamaq",
-    "options": [
-      "xatırlatmaq",
-      "xoşlamaq",
-      "hoppanmaq, tullanmaq",
-      "qabaqcadan; ön görmə"
-    ]
-  },
-  {
-    "id": 932,
-    "deck": "A1 151-200",
-    "en": "line",
-    "az": "sıraya düzülmək",
-    "options": [
-      "sıraya düzülmək",
-      "rəftar etmək, müalicə etmək",
-      "taxıl",
-      "qədim, köhnə, yaşlı"
-    ]
-  },
-  {
-    "id": 934,
-    "deck": "A1 151-200",
-    "en": "listen",
-    "az": "qulaq asmaq",
-    "options": [
-      "tənha, yalnız",
-      "qulaq asmaq",
-      "əhatə etmək; daxil etmək",
-      "parlaq; zirək; zəkalı"
-    ]
-  },
-  {
-    "id": 935,
-    "deck": "A1 151-200",
-    "en": "live",
-    "az": "yaşamaq",
-    "options": [
-      "tanımaq",
-      "kəşf etmək",
-      "qurtarmaq, bitmək",
-      "yaşamaq"
-    ]
-  },
-  {
-    "id": 150,
-    "deck": "A1 151-200",
-    "en": "lonely",
-    "az": "tənha, yalnız",
-    "options": [
-      "yumşaq",
-      "tənha, yalnız",
-      "qalın, yoğun, kök",
-      "pis, bərbad"
-    ]
-  },
-  {
-    "id": 1,
-    "deck": "A1 151-200",
-    "en": "long",
-    "az": "uzun",
-    "options": [
-      "bəzəkli",
-      "uzun",
-      "dəbdən düşmüş",
-      "boş, vakant"
-    ]
-  },
-  {
-    "id": 939,
-    "deck": "A1 151-200",
-    "en": "look",
-    "az": "baxmaq, görünmək",
-    "options": [
-      "çimmək",
-      "baxmaq, görünmək",
-      "zəng etmək",
-      "gündəlik"
-    ]
-  },
-  {
-    "id": 941,
-    "deck": "A1 151-200",
-    "en": "love",
-    "az": "sevmək",
-    "options": [
-      "tufanlı",
-      "canlı, diri",
-      "becərmək, böyütmək",
-      "sevmək"
-    ]
-  },
-  {
-    "id": 28,
-    "deck": "A1 151-200",
-    "en": "lovely",
-    "az": "sevimli",
-    "options": [
-      "sevimli",
-      "lovğa",
-      "nəhəng, div",
-      "bağlı"
-    ]
-  },
-  {
-    "id": 210,
-    "deck": "A1 151-200",
-    "en": "lucky",
-    "az": "uğurlu, şanslı",
-    "options": [
-      "realistik",
-      "ədalətsiz",
-      "uğurlu, şanslı",
-      "güclü"
-    ]
-  },
-  {
-    "id": 944,
-    "deck": "A1 151-200",
-    "en": "make",
-    "az": "etmək, düzəltmək",
-    "options": [
-      "yüngül; yüngülcə",
-      "işə götürmək, iş vermək",
-      "etmək, düzəltmək",
-      "cəhd"
-    ]
-  },
-  {
-    "id": 947,
-    "deck": "A1 151-200",
-    "en": "march",
-    "az": "addımlamaq",
-    "options": [
-      "addımlamaq",
-      "qarşılıqlı",
-      "üçün, ondan ötrü",
-      "əhəmiyyət; önəmlilik"
-    ]
-  },
-  {
-    "id": 949,
-    "deck": "A1 151-200",
-    "en": "match",
-    "az": "uyğun gəlmək, yaraşmaq",
-    "options": [
-      "uyğun gəlmək, yaraşmaq",
-      "fit çalmaq",
-      "yuxusuz",
-      "izdihamlı, basabas"
-    ]
-  },
-  {
-    "id": 950,
-    "deck": "A1 151-200",
-    "en": "matter",
-    "az": "əhəmiyyət kəsb etmək",
-    "options": [
-      "bitmək, qurtarmaq",
-      "pulsuz",
-      "sayıla bilən",
-      "əhəmiyyət kəsb etmək"
-    ]
-  },
-  {
-    "id": 951,
-    "deck": "A1 151-200",
-    "en": "mean",
-    "az": "nəzərdə tutmaq, məna vermək",
-    "options": [
-      "nəzərdə tutmaq, məna vermək",
-      "cəld",
-      "qonşuluqdakı",
-      "əsas; lazımi"
-    ]
-  },
-  {
-    "id": 954,
-    "deck": "A1 151-200",
-    "en": "meet",
-    "az": "görüşmək, qarşılamaq",
-    "options": [
-      "görüşmək, qarşılamaq",
-      "kəsmək, dayandırmaq",
-      "hər şeylə maraqlanan",
-      "incitmək, yaralamaq"
-    ]
-  },
-  {
-    "id": 104,
-    "deck": "A1 151-200",
-    "en": "merry",
-    "az": "şad, şən",
-    "options": [
-      "turş",
-      "tam",
-      "şad, şən",
-      "yastı"
-    ]
-  },
-  {
-    "id": 959,
-    "deck": "A1 151-200",
-    "en": "mind",
-    "az": "etiraz etmək",
-    "options": [
-      "gözləmək",
-      "etiraz etmək",
-      "həsr etmək",
-      "tikmək, qurmaq"
-    ]
-  },
-  {
-    "id": 960,
-    "deck": "A1 151-200",
-    "en": "mine",
-    "az": "hasil etmək, çıxarmaq",
-    "options": [
-      "hasil etmək, çıxarmaq",
-      "mükafat; təltif etmək",
-      "məşğul",
-      "əhatə etmək"
-    ]
-  },
-  {
-    "id": 962,
-    "deck": "A1 151-200",
-    "en": "miss",
-    "az": "darıxmaq, əldən buraxmaq",
-    "options": [
-      "darıxmaq, əldən buraxmaq",
-      "sağ qalmaq; yaşamaq",
-      "mübahisə; münaqişə",
-      "yuxulu"
-    ]
-  },
-  {
-    "id": 966,
-    "deck": "A1 151-200",
-    "en": "move",
-    "az": "köçmək, hərəkət etmək",
-    "options": [
-      "köçmək, hərəkət etmək",
-      "oğurlamaq",
-      "zəif",
-      "boş; məskunlaşmamış"
-    ]
-  },
-  {
-    "id": 969,
-    "deck": "A1 151-200",
-    "en": "name",
-    "az": "adlandırmaq",
-    "options": [
-      "rəftar; davranış; müalicə",
-      "adlandırmaq",
-      "azaltmaq; kiçiltmək",
-      "paxıl"
-    ]
-  },
-  {
-    "id": 227,
-    "deck": "A1 151-200",
-    "en": "near",
-    "az": "yaxın",
-    "options": [
-      "yorucu",
-      "tənbəl",
-      "yaxın",
-      "düz, birbaşa"
-    ]
-  },
-  {
-    "id": 971,
-    "deck": "A1 151-200",
-    "en": "need",
-    "az": "ehtiyacı olmaq, lazım olmaq",
-    "options": [
-      "dəyişmək, fərqləndirmək",
-      "anlamaq, başa düşmək",
-      "bolluq, bərəkət",
-      "ehtiyacı olmaq, lazım olmaq"
-    ]
-  },
-  {
-    "id": 181,
-    "deck": "A1 151-200",
-    "en": "new",
-    "az": "yeni",
-    "options": [
-      "daşına bilən",
-      "eleqant",
-      "yeni",
-      "maraqsız"
-    ]
-  },
-  {
-    "id": 7,
-    "deck": "A1 151-200",
-    "en": "nice",
-    "az": "gözəl",
-    "options": [
-      "eleqant",
-      "parlaq",
-      "gözəl",
-      "dinc, sülh şəraitində"
-    ]
-  },
-  {
-    "id": 972,
-    "deck": "A1 151-200",
-    "en": "note",
-    "az": "qeyd etmək, qeydə almaq",
-    "options": [
-      "sevincli",
-      "safeh, ağılsız",
-      "nailiyyət, uğur",
-      "qeyd etmək, qeydə almaq"
-    ]
-  },
-  {
-    "id": 974,
-    "deck": "A1 151-200",
-    "en": "number",
-    "az": "nömrələmək",
-    "options": [
-      "etiraz etmək",
-      "kasıb, yoxsul",
-      "nömrələmək",
-      "sərin"
-    ]
-  },
-  {
-    "id": 167,
-    "deck": "A1 151-200",
-    "en": "old",
-    "az": "qədim, köhnə, yaşlı",
-    "options": [
-      "qədim, köhnə, yaşlı",
-      "çiskinli",
-      "iyrənc",
-      "ciddi"
-    ]
-  },
-  {
-    "id": 982,
-    "deck": "A1 151-200",
-    "en": "open",
-    "az": "açmaq",
-    "options": [
-      "bəhanə; üzr",
-      "ticarət etmək",
-      "irs",
-      "açmaq"
-    ]
-  },
-  {
-    "id": 984,
-    "deck": "A1 151-200",
-    "en": "order",
-    "az": "sifariş vermək, əmr etmək",
-    "options": [
-      "sifariş vermək, əmr etmək",
-      "götürmək, aparmaq",
-      "gicəlləndirici; başgicəlləndirici",
-      "rüşvətxorluq; satqınlıq"
-    ]
-  },
-  {
-    "id": 991,
-    "deck": "A1 151-200",
-    "en": "own",
-    "az": "malik olmaq",
-    "options": [
-      "gözləmək, ümid etmək",
-      "malik olmaq",
-      "bölmək; ayırmaq",
-      "qaynadılmış"
-    ]
-  },
-  {
-    "id": 993,
-    "deck": "A1 151-200",
-    "en": "paint",
-    "az": "rəngləmək, boyamaq",
-    "options": [
-      "unutmaq",
-      "qazanmaq",
-      "sürmək",
-      "rəngləmək, boyamaq"
-    ]
-  },
-  {
-    "id": 999,
-    "deck": "A1 151-200",
-    "en": "pay",
-    "az": "ödəmək",
-    "options": [
-      "sərt",
-      "ödəmək",
-      "nailiyyət, uğur",
-      "boş iş yeri"
-    ]
-  },
-  {
-    "id": 178,
-    "deck": "A1 151-200",
-    "en": "personal",
-    "az": "şəxsi, özəl",
-    "options": [
-      "cəsur",
-      "şəxsi, özəl",
-      "inkişaf edən",
-      "acgöz"
-    ]
-  },
-  {
-    "id": 1004,
-    "deck": "A1 151-200",
-    "en": "phone",
-    "az": "zəng vurmaq",
-    "options": [
-      "arıq, nazik",
-      "büzüşmək, toplanmaq",
-      "zəng vurmaq",
-      "yerə enmək"
-    ]
-  },
-  {
-    "id": 1005,
-    "deck": "A1 151-200",
-    "en": "pick",
-    "az": "yığmaq, dərmək, toplamaq",
-    "options": [
-      "enli",
-      "yığmaq, dərmək, toplamaq",
-      "mərhələ; səfhə",
-      "məsuliyyətsiz"
-    ]
-  },
-  {
-    "id": 1006,
-    "deck": "A1 151-200",
-    "en": "place",
-    "az": "yerləşdirmək",
-    "options": [
-      "müqayisə etmək",
-      "yerləşdirmək",
-      "işarə; nişan; imzalamaq",
-      "dadlı"
-    ]
-  },
-  {
-    "id": 1007,
-    "deck": "A1 151-200",
-    "en": "plan",
-    "az": "planlaşdırmaq",
-    "options": [
-      "yastı",
-      "sərhəd; hüdud",
-      "ibarət olmaq, saxlamaq",
-      "planlaşdırmaq"
-    ]
-  },
-  {
-    "id": 1008,
-    "deck": "A1 151-200",
-    "en": "play",
-    "az": "oynamaq, ifa etmək",
-    "options": [
-      "kobud",
-      "oynamaq, ifa etmək",
-      "birləşdirmək",
-      "daxil olmaq"
+    "id": 1267,
+    "deck": "A1 Salamlaşma və ifadələr",
+    "en": "welcome",
+    "az": "xoş gəlmisiniz, salamlamaq",
+    "options": [
+      "kənd təsərrüfatına aid olan",
+      "təlatümlü",
+      "xoş gəlmisiniz, salamlamaq",
+      "ziyan; çatışmazlıq"
     ]
   },
   {
     "id": 1009,
-    "deck": "A1 151-200",
+    "deck": "A1 Salamlaşma və ifadələr",
     "en": "please",
-    "az": "razı salmaq",
+    "az": "zəhmət olmasa, razı salmaq",
     "options": [
       "savadsız",
       "təcrübədən keçirmək",
-      "razı salmaq",
+      "zəhmət olmasa, razı salmaq",
       "qəfil, ani"
     ]
   },
   {
-    "id": 1012,
-    "deck": "A1 151-200",
-    "en": "point",
-    "az": "göstərmək, işarə etmək",
+    "id": 1219,
+    "deck": "A1 Salamlaşma və ifadələr",
+    "en": "thank",
+    "az": "təşəkkür etmək",
     "options": [
-      "məhsul yığmaq",
-      "qatlamaq, bükmək",
-      "haqq qazandırmaq; doğrultmaq",
-      "göstərmək, işarə etmək"
-    ]
-  },
-  {
-    "id": 182,
-    "deck": "A1 151-200",
-    "en": "poor",
-    "az": "kasıb, yoxsul",
-    "options": [
-      "kasıb, yoxsul",
-      "dinc, sülh şəraitində",
-      "qarşılıqlı",
-      "məyus olmuş"
-    ]
-  },
-  {
-    "id": 1016,
-    "deck": "A1 201-250",
-    "en": "post",
-    "az": "göndərmək",
-    "options": [
+      "tərk etmək, çıxıb getmək",
       "yaymaq, yayılmaq",
-      "qorxutmaq",
-      "göndərmək",
-      "azaltmaq"
-    ]
-  },
-  {
-    "id": 1018,
-    "deck": "A1 201-250",
-    "en": "practise",
-    "az": "təcrübədən keçirmək",
-    "options": [
-      "təcrübədən keçirmək",
-      "dəstəkləmək",
-      "doğrucul",
-      "taxıl"
-    ]
-  },
-  {
-    "id": 1020,
-    "deck": "A1 201-250",
-    "en": "pray",
-    "az": "dua etmək",
-    "options": [
-      "yenidən düzəltmək",
-      "dua etmək",
-      "aparmaq, daşımaq",
-      "diqqətsizlik; laqeydlik"
-    ]
-  },
-  {
-    "id": 1024,
-    "deck": "A1 201-250",
-    "en": "present",
-    "az": "hədiyyə etmək",
-    "options": [
-      "tələsik",
-      "almaq",
-      "hədiyyə etmək",
-      "düzənlik; aşkar; sadə; çirkin"
-    ]
-  },
-  {
-    "id": 8,
-    "deck": "A1 201-250",
-    "en": "pretty",
-    "az": "qəşəng",
-    "options": [
-      "gərgin, əsəbi",
-      "qəşəng",
-      "çirklənmiş",
-      "zərif, yaxşı, yumşaq bişmiş"
-    ]
-  },
-  {
-    "id": 1046,
-    "deck": "A1 201-250",
-    "en": "push",
-    "az": "itələmək",
-    "options": [
-      "itələmək",
-      "mal, əmlak",
-      "sərhəd; hüdud",
-      "təqaüdə çıxmaq"
-    ]
-  },
-  {
-    "id": 1047,
-    "deck": "A1 201-250",
-    "en": "put",
-    "az": "qoymaq",
-    "options": [
-      "bacarıqsız",
-      "tam",
-      "qoymaq",
-      "sıxmaq"
-    ]
-  },
-  {
-    "id": 1050,
-    "deck": "A1 201-250",
-    "en": "question",
-    "az": "sorğu-sual etmək",
-    "options": [
-      "şəxsi, öz; sahib olmaq",
-      "sorğu-sual etmək",
-      "model; naxış; nümunə; şablon",
-      "sayrışmaq"
-    ]
-  },
-  {
-    "id": 146,
-    "deck": "A1 201-250",
-    "en": "quiet",
-    "az": "sakit",
-    "options": [
-      "çalışqan",
-      "sakit",
-      "sərt, bərk",
-      "qəmgin"
-    ]
-  },
-  {
-    "id": 1052,
-    "deck": "A1 201-250",
-    "en": "rain",
-    "az": "yağış yağmaq",
-    "options": [
-      "düzəltmək",
-      "qulluqçu, xadimə",
-      "yaraşıqlı (kişi)",
-      "yağış yağmaq"
-    ]
-  },
-  {
-    "id": 95,
-    "deck": "A1 201-250",
-    "en": "rainy",
-    "az": "yağışlı",
-    "options": [
-      "dayaz",
-      "xoşbəxt",
-      "yağışlı",
-      "şifahi"
-    ]
-  },
-  {
-    "id": 1056,
-    "deck": "A1 201-250",
-    "en": "read",
-    "az": "oxumaq",
-    "options": [
-      "cavan, gənc",
-      "qeyd etmək, qeydə almaq",
-      "oxumaq",
-      "yerini dəyişmək"
-    ]
-  },
-  {
-    "id": 421,
-    "deck": "A1 201-250",
-    "en": "ready",
-    "az": "hazırlanmış, hazır",
-    "options": [
-      "izdihamlı, basabas",
-      "uyğun aidiyyatı olan",
-      "qarlı",
-      "hazırlanmış, hazır"
-    ]
-  },
-  {
-    "id": 1081,
-    "deck": "A1 201-250",
-    "en": "remember",
-    "az": "yadda saxlamaq",
-    "options": [
-      "tələb; tələb etmək",
-      "alçaq, aşağı",
-      "yadda saxlamaq",
-      "iri, böyük"
-    ]
-  },
-  {
-    "id": 1086,
-    "deck": "A1 201-250",
-    "en": "repeat",
-    "az": "təkrarlamaq",
-    "options": [
-      "təkrarlamaq",
-      "yığışmaq, toplaşmaq",
-      "zorakılıq",
-      "istəmək; can atmaq"
-    ]
-  },
-  {
-    "id": 1100,
-    "deck": "A1 201-250",
-    "en": "review",
-    "az": "nəzərdən keçirmək",
-    "options": [
-      "gərgin, əsəbi",
-      "nəzərdən keçirmək",
-      "mənfi",
-      "açıq-aydın, aşkar"
-    ]
-  },
-  {
-    "id": 183,
-    "deck": "A1 201-250",
-    "en": "rich",
-    "az": "varlı, zəngin",
-    "options": [
-      "varlı, zəngin",
-      "daxili",
-      "güclü",
-      "qızardılmış"
-    ]
-  },
-  {
-    "id": 1102,
-    "deck": "A1 201-250",
-    "en": "ride",
-    "az": "minmək",
-    "options": [
-      "aparmaq, rəhbərlik etmək",
-      "minmək",
-      "məmnun olmaq",
-      "diz çökmək"
-    ]
-  },
-  {
-    "id": 134,
-    "deck": "A1 201-250",
-    "en": "right",
-    "az": "haqlı, sağ",
-    "options": [
-      "utancaq",
-      "haqlı, sağ",
-      "yaraşıqlı",
-      "tənbəl"
-    ]
-  },
-  {
-    "id": 1103,
-    "deck": "A1 201-250",
-    "en": "ring",
-    "az": "zəng etmək",
-    "options": [
-      "adi",
-      "etibarlı",
-      "boş, sıx olmayan",
-      "zəng etmək"
-    ]
-  },
-  {
-    "id": 13,
-    "deck": "A1 201-250",
-    "en": "rude",
-    "az": "kobud",
-    "options": [
-      "qüvvətli",
-      "kobud",
-      "pis, bərbad",
-      "realistik"
-    ]
-  },
-  {
-    "id": 1105,
-    "deck": "A1 201-250",
-    "en": "rule",
-    "az": "hökmranlıq etmək, qayda qoymaq",
-    "options": [
-      "təqdim etmək; təmsil etmək",
-      "hökmranlıq etmək, qayda qoymaq",
-      "mərhələ; səfhə",
-      "bükmək, bağlamaq"
-    ]
-  },
-  {
-    "id": 172,
-    "deck": "A1 201-250",
-    "en": "sad",
-    "az": "qəmgin",
-    "options": [
-      "qürurlu",
-      "qəmgin",
-      "zərif, incə",
-      "inkişaf etmiş"
-    ]
-  },
-  {
-    "id": 217,
-    "deck": "A1 201-250",
-    "en": "same",
-    "az": "eyni",
-    "options": [
-      "məsuliyyətsiz",
-      "pis",
-      "hiyləgər",
-      "eyni"
-    ]
-  },
-  {
-    "id": 1108,
-    "deck": "A1 201-250",
-    "en": "save",
-    "az": "xilas etmək, qənaət etmək",
-    "options": [
-      "səs vermək",
-      "xilas etmək, qənaət etmək",
-      "mübahisə etmək, dalaşmaq",
-      "tənzimləmək; uyğunlaşdırmaq"
-    ]
-  },
-  {
-    "id": 1109,
-    "deck": "A1 201-250",
-    "en": "say",
-    "az": "demək",
-    "options": [
-      "qısa, alçaq",
-      "ilkin",
-      "genişləndirmək; uzanmaq",
-      "demək"
-    ]
-  },
-  {
-    "id": 1116,
-    "deck": "A1 201-250",
-    "en": "set",
-    "az": "qurmaq, təyin etmək",
-    "options": [
-      "ütüləmək",
-      "qurmaq, təyin etmək",
-      "məsləhət görmək",
-      "razı"
-    ]
-  },
-  {
-    "id": 1117,
-    "deck": "A1 201-250",
-    "en": "shake",
-    "az": "silkələmək, sarsıtmaq",
-    "options": [
-      "silkələmək, sarsıtmaq",
-      "təcili",
-      "çatdırmaq",
-      "iy-ləmək, qoxusu gəlmək"
-    ]
-  },
-  {
-    "id": 24,
-    "deck": "A1 201-250",
-    "en": "short",
-    "az": "qısa, alçaq",
-    "options": [
-      "qısa, alçaq",
-      "nəhəng, böyük",
-      "şifahi",
-      "nəzakətli"
-    ]
-  },
-  {
-    "id": 1147,
-    "deck": "A1 201-250",
-    "en": "show",
-    "az": "göstərmək",
-    "options": [
-      "göstərmək",
-      "gözləmək, ümid etmək",
-      "siyasi",
-      "cəhd"
-    ]
-  },
-  {
-    "id": 119,
-    "deck": "A1 201-250",
-    "en": "shy",
-    "az": "utancaq",
-    "options": [
-      "utancaq",
-      "gərgin, əsəbi",
-      "cahil",
-      "passiv"
-    ]
-  },
-  {
-    "id": 379,
-    "deck": "A1 201-250",
-    "en": "sick",
-    "az": "xəstə",
-    "options": [
-      "xəstə",
-      "iqtisadi",
-      "parlaq, möhtəşəm",
-      "tam"
-    ]
-  },
-  {
-    "id": 1120,
-    "deck": "A1 201-250",
-    "en": "sign",
-    "az": "imzalamaq",
-    "options": [
-      "imzalamaq",
-      "çirklənmiş",
-      "məşq etmək",
-      "ibtidai"
-    ]
-  },
-  {
-    "id": 1151,
-    "deck": "A1 201-250",
-    "en": "sing",
-    "az": "şarkı söyləmək",
-    "options": [
-      "endirmək, aşağı salmaq",
-      "tıqqıltı",
-      "çatdırmaq",
-      "şarkı söyləmək"
-    ]
-  },
-  {
-    "id": 1153,
-    "deck": "A1 201-250",
-    "en": "sit",
-    "az": "oturmaq",
-    "options": [
-      "qıfıllamaq",
-      "oturmaq",
-      "əziyyət çəkmək",
-      "boş"
-    ]
-  },
-  {
-    "id": 1123,
-    "deck": "A1 201-250",
-    "en": "sleep",
-    "az": "yatmaq",
-    "options": [
-      "müəyyənləşdirmək; təyin etmək",
-      "yatmaq",
-      "oxumaq",
-      "pul kəsmək"
-    ]
-  },
-  {
-    "id": 262,
-    "deck": "A1 201-250",
-    "en": "small",
-    "az": "balaca",
-    "options": [
-      "gündəlik",
-      "tənbəl, avara",
-      "daşına bilən",
-      "balaca"
-    ]
-  },
-  {
-    "id": 493,
-    "deck": "A1 201-250",
-    "en": "smart",
-    "az": "ağıllı",
-    "options": [
-      "qidalı",
-      "ağıllı",
-      "rəngarəng",
-      "bərabər"
-    ]
-  },
-  {
-    "id": 1158,
-    "deck": "A1 201-250",
-    "en": "smell",
-    "az": "iy-ləmək, qoxusu gəlmək",
-    "options": [
-      "dahi",
-      "iy-ləmək, qoxusu gəlmək",
-      "qorxutmaq",
-      "nail olmaq"
-    ]
-  },
-  {
-    "id": 1159,
-    "deck": "A1 201-250",
-    "en": "smile",
-    "az": "gülümsəmək",
-    "options": [
-      "tıqqıltı",
-      "müsbət",
-      "2 həftə",
-      "gülümsəmək"
-    ]
-  },
-  {
-    "id": 1160,
-    "deck": "A1 201-250",
-    "en": "smoke",
-    "az": "tüstüləmək, siqaret çəkmək",
-    "options": [
-      "yaymaq",
-      "hərəkət etmək",
-      "tüstüləmək, siqaret çəkmək",
-      "rahat, uyğun"
-    ]
-  },
-  {
-    "id": 1164,
-    "deck": "A1 201-250",
-    "en": "snow",
-    "az": "qar yağmaq",
-    "options": [
-      "narazı salmaq",
-      "müttəhim, təqsirkar",
-      "qar yağmaq",
-      "alqışlamaq"
-    ]
-  },
-  {
-    "id": 93,
-    "deck": "A1 201-250",
-    "en": "snowy",
-    "az": "qarlı",
-    "options": [
-      "ağrısız",
-      "depresiyaya düşmüş",
-      "müsbət",
-      "qarlı"
-    ]
-  },
-  {
-    "id": 1125,
-    "deck": "A1 201-250",
-    "en": "solve",
-    "az": "həll etmək",
-    "options": [
-      "həll etmək",
-      "əsasən",
-      "yerli",
-      "nifaq; ixtilaf; inciklik"
+      "təşəkkür etmək",
+      "yığmaq; yığışmaq"
     ]
   },
   {
     "id": 203,
-    "deck": "A1 201-250",
+    "deck": "A1 Salamlaşma və ifadələr",
     "en": "sorry",
     "az": "üzgün",
     "options": [
@@ -2940,44 +48,1484 @@
     ]
   },
   {
-    "id": 1168,
-    "deck": "A1 201-250",
-    "en": "speak",
-    "az": "danışmaq",
+    "id": 794,
+    "deck": "A1 Salamlaşma və ifadələr",
+    "en": "excuse",
+    "az": "bağışlamaq",
     "options": [
-      "danışmaq",
-      "təzim etmək",
-      "iddia etmək; tələb; iddia",
-      "yadda saxlamaq"
+      "qayalı",
+      "bağışlamaq",
+      "azaltmaq; yüngülləşdirmək",
+      "əcnəbi"
     ]
   },
   {
-    "id": 470,
-    "deck": "A1 201-250",
-    "en": "special",
-    "az": "xüsusi",
+    "id": 960,
+    "deck": "A1 Əvəzliklər və suallar 1",
+    "en": "mine",
+    "az": "mənimki",
     "options": [
-      "sabit, dəyişməz",
+      "mənimki",
+      "mükafat; təltif etmək",
+      "məşğul",
+      "əhatə etmək"
+    ]
+  },
+  {
+    "id": 227,
+    "deck": "A1 Köməkçi sözlər və yer 2",
+    "en": "near",
+    "az": "yaxın",
+    "options": [
+      "yorucu",
+      "tənbəl",
+      "yaxın",
+      "düz, birbaşa"
+    ]
+  },
+  {
+    "id": 637,
+    "deck": "A1 Köməkçi sözlər və yer 2",
+    "en": "can",
+    "az": "bacarmaq",
+    "options": [
+      "partlamaq",
+      "sağ qalmaq; yaşamaq",
+      "ayırmaq, bölmək",
+      "bacarmaq"
+    ]
+  },
+  {
+    "id": 1012,
+    "deck": "A1 Köməkçi sözlər və yer 2",
+    "en": "point",
+    "az": "nöqtə, xal",
+    "options": [
+      "məhsul yığmaq",
+      "qatlamaq, bükmək",
+      "haqq qazandırmaq; doğrultmaq",
+      "nöqtə, xal"
+    ]
+  },
+  {
+    "id": 974,
+    "deck": "A1 Rəqəmlər və miqdar 2",
+    "en": "number",
+    "az": "nömrə, rəqəm",
+    "options": [
+      "etiraz etmək",
+      "kasıb, yoxsul",
+      "nömrə, rəqəm",
+      "sərin"
+    ]
+  },
+  {
+    "id": 947,
+    "deck": "A1 Vaxt və təqvim 1",
+    "en": "march",
+    "az": "mart, addımlamaq",
+    "options": [
+      "mart, addımlamaq",
+      "qarşılıqlı",
+      "üçün, ondan ötrü",
+      "əhəmiyyət; önəmlilik"
+    ]
+  },
+  {
+    "id": 373,
+    "deck": "A1 Vaxt və təqvim 2",
+    "en": "early",
+    "az": "erkən",
+    "options": [
+      "solğun",
+      "ümidsiz",
+      "tənbəl, avara",
+      "erkən"
+    ]
+  },
+  {
+    "id": 204,
+    "deck": "A1 Vaxt və təqvim 2",
+    "en": "late",
+    "az": "gec",
+    "options": [
+      "hirsli",
+      "layiqli, dəyərli",
+      "çətin, ağır",
+      "gec"
+    ]
+  },
+  {
+    "id": 346,
+    "deck": "A1 Vaxt və təqvim 3",
+    "en": "still",
+    "az": "hələ də, sakit",
+    "options": [
+      "hələ də, sakit",
+      "qalın, yoğun, kök",
+      "məsuliyyətsiz",
+      "eybəcər, kifir"
+    ]
+  },
+  {
+    "id": 969,
+    "deck": "A1 Ailə və insanlar 2",
+    "en": "name",
+    "az": "ad, adlandırmaq",
+    "options": [
+      "rəftar; davranış; müalicə",
+      "ad, adlandırmaq",
+      "azaltmaq; kiçiltmək",
+      "paxıl"
+    ]
+  },
+  {
+    "id": 344,
+    "deck": "A1 Ailə və insanlar 2",
+    "en": "young",
+    "az": "cavan, gənc",
+    "options": [
+      "acgöz",
+      "əlverişli",
+      "cavan, gənc",
+      "yüklənə bilən"
+    ]
+  },
+  {
+    "id": 167,
+    "deck": "A1 Ailə və insanlar 2",
+    "en": "old",
+    "az": "qədim, köhnə, yaşlı",
+    "options": [
+      "qədim, köhnə, yaşlı",
+      "çiskinli",
+      "iyrənc",
+      "ciddi"
+    ]
+  },
+  {
+    "id": 863,
+    "deck": "A1 Bədən və sağlamlıq 1",
+    "en": "head",
+    "az": "baş, başçılıq etmək",
+    "options": [
+      "ölü",
+      "oynamaq, ifa etmək",
+      "açmaq (qıfılı)",
+      "baş, başçılıq etmək"
+    ]
+  },
+  {
+    "id": 807,
+    "deck": "A1 Bədən və sağlamlıq 1",
+    "en": "face",
+    "az": "üz, üzləşmək",
+    "options": [
+      "sevmək",
+      "qəbul etmək, razılaşmaq",
+      "üz, üzləşmək",
+      "cahillik; savadsızlıq"
+    ]
+  },
+  {
+    "id": 856,
+    "deck": "A1 Bədən və sağlamlıq 1",
+    "en": "hand",
+    "az": "əl, ötürmək",
+    "options": [
+      "təəccüb etmək; görəsən; möcüzə",
+      "ixtira etmək",
+      "çatdırmaq",
+      "əl, ötürmək"
+    ]
+  },
+  {
+    "id": 123,
+    "deck": "A1 Bədən və sağlamlıq 2",
+    "en": "healthy",
+    "az": "sağlam",
+    "options": [
+      "sürətli, cəld",
+      "arıq, nazik",
+      "həftəlik",
+      "sağlam"
+    ]
+  },
+  {
+    "id": 379,
+    "deck": "A1 Bədən və sağlamlıq 2",
+    "en": "sick",
+    "az": "xəstə",
+    "options": [
+      "xəstə",
+      "iqtisadi",
+      "parlaq, möhtəşəm",
+      "tam"
+    ]
+  },
+  {
+    "id": 813,
+    "deck": "A1 Bədən və sağlamlıq 2",
+    "en": "fever",
+    "az": "qızdırma, hərarət",
+    "options": [
+      "qızdırma, hərarət",
+      "inamsız; qeyri-müəyyən",
+      "israf etmək; israf",
+      "aqressiya; basqın; təcavüz; istila"
+    ]
+  },
+  {
+    "id": 875,
+    "deck": "A1 Bədən və sağlamlıq 2",
+    "en": "hurt",
+    "az": "incitmək, yaralamaq",
+    "options": [
+      "qumlu",
+      "gəlir; qazanc; gəlir əldə etmək",
+      "incitmək, yaralamaq",
+      "bədbəxtlikdən; təəssüf ki"
+    ]
+  },
+  {
+    "id": 624,
+    "deck": "A1 Bədən və sağlamlıq 2",
+    "en": "breathe",
+    "az": "nəfəs almaq",
+    "options": [
+      "doğrucul",
+      "əhatə etmək",
+      "uzun",
+      "nəfəs almaq"
+    ]
+  },
+  {
+    "id": 1160,
+    "deck": "A1 Bədən və sağlamlıq 2",
+    "en": "smoke",
+    "az": "tüstü, siqaret çəkmək",
+    "options": [
+      "yaymaq",
+      "hərəkət etmək",
+      "tüstü, siqaret çəkmək",
+      "rahat, uyğun"
+    ]
+  },
+  {
+    "id": 233,
+    "deck": "A1 Bədən və sağlamlıq 2",
+    "en": "tired",
+    "az": "yorğun",
+    "options": [
+      "yorğun",
+      "qarşılıqlı",
+      "rahat, uyğun",
+      "daxili"
+    ]
+  },
+  {
+    "id": 256,
+    "deck": "A1 Bədən və sağlamlıq 2",
+    "en": "awake",
+    "az": "oyaq",
+    "options": [
+      "oyaq",
+      "qədim, köhnə, yaşlı",
+      "bərabər",
+      "təcavüzkar"
+    ]
+  },
+  {
+    "id": 1123,
+    "deck": "A1 Bədən və sağlamlıq 2",
+    "en": "sleep",
+    "az": "yatmaq",
+    "options": [
+      "müəyyənləşdirmək; təyin etmək",
+      "yatmaq",
+      "oxumaq",
+      "pul kəsmək"
+    ]
+  },
+  {
+    "id": 935,
+    "deck": "A1 Bədən və sağlamlıq 2",
+    "en": "live",
+    "az": "yaşamaq",
+    "options": [
+      "tanımaq",
+      "kəşf etmək",
+      "qurtarmaq, bitmək",
+      "yaşamaq"
+    ]
+  },
+  {
+    "id": 25,
+    "deck": "A1 Bədən və sağlamlıq 2",
+    "en": "fat",
+    "az": "kök, şişman",
+    "options": [
+      "mavi gözlü",
+      "qədim, köhnə, yaşlı",
+      "kök, şişman",
+      "davamedici"
+    ]
+  },
+  {
+    "id": 10,
+    "deck": "A1 Bədən və sağlamlıq 2",
+    "en": "thin",
+    "az": "arıq, nazik",
+    "options": [
+      "arıq, nazik",
+      "həmişəyaşıl",
+      "quraq",
+      "yumoristik"
+    ]
+  },
+  {
+    "id": 811,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "feel",
+    "az": "hiss etmək",
+    "options": [
+      "getmək",
+      "vərdiş",
+      "hiss etmək",
+      "pul kəsmək"
+    ]
+  },
+  {
+    "id": 105,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "happy",
+    "az": "xoşbəxt",
+    "options": [
+      "maraqsız, cansıxıcı",
+      "xoşbəxt",
+      "sürüşkən",
+      "daşına bilən"
+    ]
+  },
+  {
+    "id": 172,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "sad",
+    "az": "qəmgin",
+    "options": [
+      "qürurlu",
+      "qəmgin",
+      "zərif, incə",
+      "inkişaf etmiş"
+    ]
+  },
+  {
+    "id": 163,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "angry",
+    "az": "hirsli",
+    "options": [
+      "hirsli",
+      "qonşuluqdakı",
+      "hiyləgər",
+      "əla"
+    ]
+  },
+  {
+    "id": 267,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "afraid",
+    "az": "qorxmuş",
+    "options": [
+      "qorxmuş",
+      "hörmətli",
+      "yüklənə bilən",
+      "sadiq, vəfalı"
+    ]
+  },
+  {
+    "id": 192,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "excited",
+    "az": "həyəcanlı",
+    "options": [
+      "canı sıxılmış",
+      "həyəcanlı",
+      "dadsız",
+      "hiyləgər"
+    ]
+  },
+  {
+    "id": 190,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "interesting",
+    "az": "maraqlı",
+    "options": [
+      "yerli",
+      "maraqlı",
+      "arıq, nazik",
+      "hər şeylə maraqlanan"
+    ]
+  },
+  {
+    "id": 187,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "boring",
+    "az": "maraqsız, cansıxıcı",
+    "options": [
+      "maraqsız, cansıxıcı",
+      "yun, yundan hazırlanmış",
+      "müxtəlif, fərqli",
+      "iri, böyük"
+    ]
+  },
+  {
+    "id": 150,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "lonely",
+    "az": "tənha, yalnız",
+    "options": [
+      "yumşaq",
+      "tənha, yalnız",
+      "qalın, yoğun, kök",
+      "pis, bərbad"
+    ]
+  },
+  {
+    "id": 1201,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "surprise",
+    "az": "sürpriz, təəccübləndirmək",
+    "options": [
+      "eqoist",
+      "sürpriz, təəccübləndirmək",
+      "sərt, nahamar",
+      "təsəvvür etmək"
+    ]
+  },
+  {
+    "id": 12,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "funny",
+    "az": "gülməli, məzəli",
+    "options": [
+      "alçaq, aşağı",
+      "boşanmış",
+      "lovğa",
+      "gülməli, məzəli"
+    ]
+  },
+  {
+    "id": 493,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "smart",
+    "az": "ağıllı",
+    "options": [
+      "qidalı",
+      "ağıllı",
+      "rəngarəng",
+      "bərabər"
+    ]
+  },
+  {
+    "id": 15,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "lazy",
+    "az": "tənbəl",
+    "options": [
+      "boş, azad, bekar, subay, pulsuz",
+      "təcrübəsiz",
+      "isti, ilıq",
+      "tənbəl"
+    ]
+  },
+  {
+    "id": 119,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "shy",
+    "az": "utancaq",
+    "options": [
+      "utancaq",
+      "gərgin, əsəbi",
+      "cahil",
+      "passiv"
+    ]
+  },
+  {
+    "id": 13,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "rude",
+    "az": "kobud",
+    "options": [
+      "qüvvətli",
+      "kobud",
+      "pis, bərbad",
+      "realistik"
+    ]
+  },
+  {
+    "id": 118,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "strict",
+    "az": "ciddi",
+    "options": [
+      "subay, tək",
+      "istedadlı",
+      "ciddi",
+      "yaraşıqlı (kişi)"
+    ]
+  },
+  {
+    "id": 39,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "careful",
+    "az": "ehtiyatlı, diqqətli",
+    "options": [
+      "maraqlı",
+      "ehtiyatlı, diqqətli",
+      "ədalətsiz",
+      "açıq-aydın, aşkar"
+    ]
+  },
+  {
+    "id": 941,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "love",
+    "az": "sevmək",
+    "options": [
+      "tufanlı",
+      "canlı, diri",
+      "becərmək, böyütmək",
+      "sevmək"
+    ]
+  },
+  {
+    "id": 931,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "like",
+    "az": "xoşlamaq",
+    "options": [
+      "xatırlatmaq",
+      "xoşlamaq",
+      "hoppanmaq, tullanmaq",
+      "qabaqcadan; ön görmə"
+    ]
+  },
+  {
+    "id": 872,
+    "deck": "A1 Hisslər və xasiyyət 1",
+    "en": "hope",
+    "az": "ümid etmək",
+    "options": [
+      "qanamaq",
+      "dayandırmaq",
+      "ümid etmək",
+      "yumaq"
+    ]
+  },
+  {
+    "id": 1272,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "wish",
+    "az": "arzulamaq",
+    "options": [
+      "qeyri-adi",
+      "şarkı söyləmək",
+      "sadiq",
+      "arzulamaq"
+    ]
+  },
+  {
+    "id": 1256,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "want",
+    "az": "istəmək",
+    "options": [
+      "istəmək",
+      "mükafat; təltif etmək",
+      "pulsuz",
+      "lovğalanmaq"
+    ]
+  },
+  {
+    "id": 1276,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "worry",
+    "az": "narahat etmək, olmaq",
+    "options": [
+      "səliqəli; təmizkar; səliqəyə salmaq",
       "gözlənilməz",
-      "kor",
-      "xüsusi"
+      "narahat etmək, olmaq",
+      "çətinləşdirmək"
     ]
   },
   {
-    "id": 1169,
-    "deck": "A1 201-250",
-    "en": "spell",
-    "az": "hərfbəhərf demək",
+    "id": 705,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "cry",
+    "az": "ağlamaq, qışqırmaq",
     "options": [
-      "hərfbəhərf demək",
-      "eleqant",
-      "güman etmək; ehtimal etmək",
+      "uçmaq; yüksəkdə süzmək; artmaq (qiymət)",
+      "çəpərləmək, sədd qoymaq",
+      "biabır etmək",
+      "ağlamaq, qışqırmaq"
+    ]
+  },
+  {
+    "id": 920,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "laugh",
+    "az": "gülmək",
+    "options": [
+      "quraq",
+      "sifariş; əmr",
+      "gülmək",
+      "tərtib etmək"
+    ]
+  },
+  {
+    "id": 1159,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "smile",
+    "az": "gülümsəmək",
+    "options": [
+      "tıqqıltı",
+      "müsbət",
+      "2 həftə",
+      "gülümsəmək"
+    ]
+  },
+  {
+    "id": 912,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "kiss",
+    "az": "öpmək",
+    "options": [
+      "öpmək",
+      "tamamlamaq",
+      "pul qabı; balaca qadın çantası",
+      "bağlamaq (kəndirlə)"
+    ]
+  },
+  {
+    "id": 762,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "dream",
+    "az": "yuxu, yuxu görmək",
+    "options": [
+      "məyus",
+      "yuxu, yuxu görmək",
+      "şüurlu, dərrakəli",
+      "məhsul yığmaq"
+    ]
+  },
+  {
+    "id": 104,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "merry",
+    "az": "şad, şən",
+    "options": [
+      "turş",
+      "tam",
+      "şad, şən",
+      "yastı"
+    ]
+  },
+  {
+    "id": 639,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "care",
+    "az": "qayğı, qayğı göstərmək",
+    "options": [
+      "yumaq",
+      "faiz; qiymət",
+      "qayğı, qayğı göstərmək",
+      "istisna etmək"
+    ]
+  },
+  {
+    "id": 210,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "lucky",
+    "az": "uğurlu, şanslı",
+    "options": [
+      "realistik",
+      "ədalətsiz",
+      "uğurlu, şanslı",
+      "güclü"
+    ]
+  },
+  {
+    "id": 213,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "dear",
+    "az": "əziz",
+    "options": [
+      "isti",
+      "müəyyən",
+      "əziz",
+      "enli"
+    ]
+  },
+  {
+    "id": 959,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "mind",
+    "az": "ağıl, etiraz etmək",
+    "options": [
+      "gözləmək",
+      "ağıl, etiraz etmək",
+      "həsr etmək",
+      "tikmək, qurmaq"
+    ]
+  },
+  {
+    "id": 604,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "believe",
+    "az": "inanmaq",
+    "options": [
+      "buludsuz",
+      "paxıllıq etmək",
+      "bəsləmək, artırmaq",
+      "inanmaq"
+    ]
+  },
+  {
+    "id": 1081,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "remember",
+    "az": "yadda saxlamaq",
+    "options": [
+      "tələb; tələb etmək",
+      "alçaq, aşağı",
+      "yadda saxlamaq",
+      "iri, böyük"
+    ]
+  },
+  {
+    "id": 830,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "forget",
+    "az": "unutmaq",
+    "options": [
+      "sərt, nahamar",
+      "şöhrətpərəstlik; can atma, meyl",
+      "kar",
+      "unutmaq"
+    ]
+  },
+  {
+    "id": 1220,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "think",
+    "az": "fikirləşmək",
+    "options": [
+      "yardım; kömək; kömək etmək",
+      "fikirləşmək",
+      "bişirmək",
+      "asmaq"
+    ]
+  },
+  {
+    "id": 916,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "know",
+    "az": "bilmək, tanımaq",
+    "options": [
+      "ənənəvi",
+      "pis",
+      "müraciət etmək",
+      "bilmək, tanımaq"
+    ]
+  },
+  {
+    "id": 878,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "imagine",
+    "az": "təsəvvür etmək",
+    "options": [
+      "dəyişdirmək",
+      "bağışlanmaz",
+      "təsəvvür etmək",
+      "təvazökar; sadə; həyalı"
+    ]
+  },
+  {
+    "id": 855,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "guess",
+    "az": "təxmin etmək",
+    "options": [
+      "mənfəət; qazanmaq",
+      "qənimət; talan; qarət etmək",
+      "açmaq (bağlamanı)",
+      "təxmin etmək"
+    ]
+  },
+  {
+    "id": 160,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "sure",
+    "az": "əmin",
+    "options": [
+      "tənbəl, avara",
+      "vicdansız",
+      "əmin",
+      "qonşuluqdakı"
+    ]
+  },
+  {
+    "id": 1750,
+    "deck": "A1 Hisslər və xasiyyət 2",
+    "en": "habit",
+    "az": "vərdiş",
+    "options": [
+      "səfər etmək",
+      "sındırmaq",
+      "vərdiş",
+      "müqayisəli"
+    ]
+  },
+  {
+    "id": 597,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "be",
+    "az": "olmaq",
+    "options": [
+      "tərifləmək",
+      "oyaq",
+      "olmaq",
+      "rahat"
+    ]
+  },
+  {
+    "id": 862,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "have",
+    "az": "malik olmaq",
+    "options": [
+      "təmizləmək",
+      "daxili",
+      "soyuq",
+      "malik olmaq"
+    ]
+  },
+  {
+    "id": 758,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "do",
+    "az": "etmək",
+    "options": [
+      "lovğalanmaq",
+      "əhatəyə almaq",
+      "etmək",
+      "tutmaq"
+    ]
+  },
+  {
+    "id": 944,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "make",
+    "az": "etmək, düzəltmək",
+    "options": [
+      "yüngül; yüngülcə",
+      "işə götürmək, iş vermək",
+      "etmək, düzəltmək",
+      "cəhd"
+    ]
+  },
+  {
+    "id": 842,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "get",
+    "az": "əldə etmək, qazanmaq",
+    "options": [
+      "əldə etmək, qazanmaq",
+      "müvəffəqiyyətli",
+      "əldə etmək",
+      "qısa, alçaq"
+    ]
+  },
+  {
+    "id": 1210,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "take",
+    "az": "götürmək, aparmaq",
+    "options": [
+      "düşüncəli, fikirli",
+      "xarab etmək",
+      "rəftar; davranış; müalicə",
+      "götürmək, aparmaq"
+    ]
+  },
+  {
+    "id": 843,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "give",
+    "az": "vermək",
+    "options": [
+      "vermək",
+      "qablaşdırmaq",
+      "qorxusuz",
+      "şirin"
+    ]
+  },
+  {
+    "id": 1047,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "put",
+    "az": "qoymaq",
+    "options": [
+      "bacarıqsız",
+      "tam",
+      "qoymaq",
+      "sıxmaq"
+    ]
+  },
+  {
+    "id": 626,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "bring",
+    "az": "gətirmək",
+    "options": [
+      "həddən artıq istifadə etmək",
+      "bəzəmək",
+      "aldatmaq; saxtakarlıq; saxtakar",
+      "gətirmək"
+    ]
+  },
+  {
+    "id": 640,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "carry",
+    "az": "aparmaq, daşımaq",
+    "options": [
+      "aparmaq, daşımaq",
+      "bölmək; ayırmaq",
+      "yoxlamaq",
+      "becərmək, böyütmək"
+    ]
+  },
+  {
+    "id": 870,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "hold",
+    "az": "tutmaq, saxlamaq",
+    "options": [
+      "alaqdan təmizləmək",
+      "qiyməti olmaq",
+      "salamlamaq, qarşılamaq",
       "tutmaq, saxlamaq"
     ]
   },
   {
+    "id": 908,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "keep",
+    "az": "saxlamaq",
+    "options": [
+      "işarə; nişan; imzalamaq",
+      "qeyb olmaq",
+      "saxlamaq",
+      "çevirmək, dəyişmək"
+    ]
+  },
+  {
+    "id": 926,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "let",
+    "az": "icazə vermək",
+    "options": [
+      "inanmaq",
+      "qorxutmaq, hədələmək",
+      "icazə vermək",
+      "düzəltmək, formalaşdırmaq"
+    ]
+  },
+  {
+    "id": 971,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "need",
+    "az": "ehtiyacı olmaq, lazım olmaq",
+    "options": [
+      "dəyişmək, fərqləndirmək",
+      "anlamaq, başa düşmək",
+      "bolluq, bərəkət",
+      "ehtiyacı olmaq, lazım olmaq"
+    ]
+  },
+  {
+    "id": 1248,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "use",
+    "az": "işlətmək",
+    "options": [
+      "işlətmək",
+      "dayaz",
+      "zərərli",
+      "bütöv; tam"
+    ]
+  },
+  {
+    "id": 1237,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "try",
+    "az": "sınamaq, çalışmaq",
+    "options": [
+      "cəld",
+      "model; naxış; nümunə; şablon",
+      "sınamaq, çalışmaq",
+      "adlandırmaq"
+    ]
+  },
+  {
+    "id": 1129,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "start",
+    "az": "başlamaq",
+    "options": [
+      "lal",
+      "pis",
+      "başlamaq",
+      "qorxutmaq; vahiməyə salmaq"
+    ]
+  },
+  {
+    "id": 602,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "begin",
+    "az": "başlamaq",
+    "options": [
+      "tökmək, süzmək",
+      "tamamilə; bütövlükdə",
+      "başlamaq",
+      "narahatlıq"
+    ]
+  },
+  {
+    "id": 1134,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "stop",
+    "az": "dayandırmaq",
+    "options": [
+      "ümidini itirmək",
+      "dayandırmaq",
+      "məsləhətləşmək",
+      "geri çağırmaq"
+    ]
+  },
+  {
+    "id": 818,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "finish",
+    "az": "qurtarmaq, bitmək",
+    "options": [
+      "cəsarət etmək",
+      "qonaqpərvər",
+      "qurtarmaq, bitmək",
+      "qəsdən"
+    ]
+  },
+  {
+    "id": 779,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "end",
+    "az": "bitmək, qurtarmaq",
+    "options": [
+      "batmaq",
+      "bitmək, qurtarmaq",
+      "seçmək, ayırmaq",
+      "şirəli"
+    ]
+  },
+  {
+    "id": 866,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "help",
+    "az": "kömək etmək, kömək",
+    "options": [
+      "dəcəl",
+      "kömək etmək, kömək",
+      "şərt; bron",
+      "fərdi"
+    ]
+  },
+  {
+    "id": 816,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "find",
+    "az": "tapmaq",
+    "options": [
+      "çox",
+      "tapmaq",
+      "unudulmaz",
+      "ruh; can; mənəviyyat"
+    ]
+  },
+  {
+    "id": 939,
+    "deck": "A1 Gündəlik fellər 1",
+    "en": "look",
+    "az": "baxmaq, görünmək",
+    "options": [
+      "çimmək",
+      "baxmaq, görünmək",
+      "zəng etmək",
+      "gündəlik"
+    ]
+  },
+  {
+    "id": 864,
+    "deck": "A1 Gündəlik fellər 2",
+    "en": "hear",
+    "az": "eşitmək",
+    "options": [
+      "saymaq",
+      "eşitmək",
+      "qumlu",
+      "fırıldaqçı; kələk; hiyləgər; aldatmaq"
+    ]
+  },
+  {
+    "id": 1109,
+    "deck": "A1 Gündəlik fellər 2",
+    "en": "say",
+    "az": "demək",
+    "options": [
+      "qısa, alçaq",
+      "ilkin",
+      "genişləndirmək; uzanmaq",
+      "demək"
+    ]
+  },
+  {
+    "id": 1216,
+    "deck": "A1 Gündəlik fellər 2",
+    "en": "tell",
+    "az": "demək",
+    "options": [
+      "nəticədə; buna görə də",
+      "demək",
+      "mavi gözlü",
+      "məhv etmək"
+    ]
+  },
+  {
+    "id": 1211,
+    "deck": "A1 Gündəlik fellər 2",
+    "en": "talk",
+    "az": "söhbət etmək",
+    "options": [
+      "söhbət etmək",
+      "iştirak etmək",
+      "dönmək, çevrilmək",
+      "azaltmaq, kiçiltmək"
+    ]
+  },
+  {
+    "id": 583,
+    "deck": "A1 Gündəlik fellər 2",
+    "en": "ask",
+    "az": "soruşmaq, xahiş etmək",
+    "options": [
+      "soruşmaq, xahiş etmək",
+      "yayındırmaq; karıxdırmaq",
+      "xoşlamaq",
+      "izləmək"
+    ]
+  },
+  {
+    "id": 954,
+    "deck": "A1 Gündəlik fellər 2",
+    "en": "meet",
+    "az": "görüşmək, qarşılamaq",
+    "options": [
+      "görüşmək, qarşılamaq",
+      "kəsmək, dayandırmaq",
+      "hər şeylə maraqlanan",
+      "incitmək, yaralamaq"
+    ]
+  },
+  {
+    "id": 903,
+    "deck": "A1 Gündəlik fellər 2",
+    "en": "join",
+    "az": "birləşmək, qoşulmaq",
+    "options": [
+      "əzm; qətiyyət",
+      "səxavət; alicənablıq",
+      "birləşmək, qoşulmaq",
+      "münasibət; nəzər"
+    ]
+  },
+  {
+    "id": 1253,
+    "deck": "A1 Gündəlik fellər 2",
+    "en": "wait",
+    "az": "gözləmək",
+    "options": [
+      "çatmaq",
+      "gözləmək",
+      "incitmək; yaralamaq",
+      "köçürmək, üzünü çıxarmaq"
+    ]
+  },
+  {
+    "id": 1131,
+    "deck": "A1 Gündəlik fellər 2",
+    "en": "stay",
+    "az": "qalmaq",
+    "options": [
+      "tikmək, ucaltmaq",
+      "etiraz etmək",
+      "qalmaq",
+      "mənfi"
+    ]
+  },
+  {
+    "id": 1128,
+    "deck": "A1 Gündəlik fellər 2",
+    "en": "stand",
+    "az": "dayanmaq",
+    "options": [
+      "dayanmaq",
+      "müasir",
+      "genişləndirmək",
+      "yenidən açmaq"
+    ]
+  },
+  {
+    "id": 1153,
+    "deck": "A1 Gündəlik fellər 2",
+    "en": "sit",
+    "az": "oturmaq",
+    "options": [
+      "qıfıllamaq",
+      "oturmaq",
+      "əziyyət çəkmək",
+      "boş"
+    ]
+  },
+  {
+    "id": 1254,
+    "deck": "A1 Gündəlik fellər 2",
+    "en": "wake",
+    "az": "oyanmaq, oyatmaq",
+    "options": [
+      "mühasirəyə almaq",
+      "tüstüləmək, siqaret çəkmək",
+      "ifadə etmək, bildirmək",
+      "oyanmaq, oyatmaq"
+    ]
+  },
+  {
+    "id": 1238,
+    "deck": "A1 Gündəlik fellər 2",
+    "en": "turn",
+    "az": "dönmək, çevrilmək",
+    "options": [
+      "cəhd",
+      "iri, böyük",
+      "dəyərli",
+      "dönmək, çevrilmək"
+    ]
+  },
+  {
+    "id": 966,
+    "deck": "A1 Gündəlik fellər 2",
+    "en": "move",
+    "az": "köçmək, hərəkət etmək",
+    "options": [
+      "köçmək, hərəkət etmək",
+      "oğurlamaq",
+      "zəif",
+      "boş; məskunlaşmamış"
+    ]
+  },
+  {
+    "id": 708,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "cut",
+    "az": "kəsmək",
+    "options": [
+      "nahar etmək",
+      "mal, əmlak",
+      "qüvvətli",
+      "kəsmək"
+    ]
+  },
+  {
+    "id": 623,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "break",
+    "az": "sındırmaq",
+    "options": [
+      "sürmək",
+      "cahil",
+      "qulluqçu, xadimə",
+      "sındırmaq"
+    ]
+  },
+  {
+    "id": 767,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "drop",
+    "az": "damcılamaq, düşmək",
+    "options": [
+      "şikayət etmək",
+      "qoruyub saxlamaq",
+      "münasib",
+      "damcılamaq, düşmək"
+    ]
+  },
+  {
+    "id": 1221,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "throw",
+    "az": "atmaq, tullamaq",
+    "options": [
+      "üstünlük təşkil etmək",
+      "dəvət etmək",
+      "baxmayaraq ki",
+      "atmaq, tullamaq"
+    ]
+  },
+  {
+    "id": 642,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "catch",
+    "az": "tutmaq",
+    "options": [
+      "eşitmək",
+      "igidlik; cəsarət",
+      "etmək, düzəltmək",
+      "tutmaq"
+    ]
+  },
+  {
+    "id": 1046,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "push",
+    "az": "itələmək",
+    "options": [
+      "itələmək",
+      "mal, əmlak",
+      "sərhəd; hüdud",
+      "təqaüdə çıxmaq"
+    ]
+  },
+  {
+    "id": 1005,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "pick",
+    "az": "yığmaq, dərmək, toplamaq",
+    "options": [
+      "enli",
+      "yığmaq, dərmək, toplamaq",
+      "mərhələ; səfhə",
+      "məsuliyyətsiz"
+    ]
+  },
+  {
+    "id": 1117,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "shake",
+    "az": "silkələmək, sarsıtmaq",
+    "options": [
+      "silkələmək, sarsıtmaq",
+      "təcili",
+      "çatdırmaq",
+      "iy-ləmək, qoxusu gəlmək"
+    ]
+  },
+  {
+    "id": 867,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "hide",
+    "az": "gizlənmək, gizlətmək",
+    "options": [
+      "şüurunda olmaq; agah olmaq",
+      "dağlıq",
+      "gizlənmək, gizlətmək",
+      "görmək, sezmək"
+    ]
+  },
+  {
+    "id": 739,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "dig",
+    "az": "qazmaq",
+    "options": [
+      "qazmaq",
+      "məmnun",
+      "zəng vurmaq",
+      "keçmək"
+    ]
+  },
+  {
+    "id": 628,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "build",
+    "az": "tikmək",
+    "options": [
+      "danlamaq; məzəmmət etmək",
+      "gərgin, əsəbi",
+      "tikmək",
+      "mübarizə aparmaq"
+    ]
+  },
+  {
+    "id": 815,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "fill",
+    "az": "doldurmaq",
+    "options": [
+      "yağlı",
+      "yığmaq, toplaşmaq",
+      "doldurmaq",
+      "bağışlanmaz"
+    ]
+  },
+  {
+    "id": 697,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "cover",
+    "az": "örtmək",
+    "options": [
+      "örtmək",
+      "vərdiş",
+      "işləmək",
+      "yelləmək, dalğalanmaq"
+    ]
+  },
+  {
+    "id": 1116,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "set",
+    "az": "qurmaq, təyin etmək",
+    "options": [
+      "ütüləmək",
+      "qurmaq, təyin etmək",
+      "məsləhət görmək",
+      "razı"
+    ]
+  },
+  {
+    "id": 1108,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "save",
+    "az": "xilas etmək, qənaət etmək",
+    "options": [
+      "səs vermək",
+      "xilas etmək, qənaət etmək",
+      "mübahisə etmək, dalaşmaq",
+      "tənzimləmək; uyğunlaşdırmaq"
+    ]
+  },
+  {
     "id": 1170,
-    "deck": "A1 201-250",
+    "deck": "A1 Gündəlik fellər 3",
     "en": "spend",
     "az": "keçirmək, xərcləmək",
     "options": [
@@ -2989,7 +1537,7 @@
   },
   {
     "id": 1498,
-    "deck": "A1 201-250",
+    "deck": "A1 Gündəlik fellər 3",
     "en": "spend (on)",
     "az": "xərcləmək",
     "options": [
@@ -3000,464 +1548,164 @@
     ]
   },
   {
-    "id": 1617,
-    "deck": "A1 251-300",
-    "en": "stage",
-    "az": "səhnə; mərhələ",
+    "id": 620,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "borrow",
+    "az": "borc almaq",
     "options": [
-      "qurtarmaq, bitmək",
-      "dondurmaq, donmaq",
-      "əksiklik",
-      "səhnə; mərhələ"
+      "ibtidai",
+      "zövqlü",
+      "yaxşı bişmiş",
+      "borc almaq"
     ]
   },
   {
-    "id": 1128,
-    "deck": "A1 251-300",
-    "en": "stand",
-    "az": "dayanmaq",
+    "id": 649,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "choose",
+    "az": "seçmək",
     "options": [
-      "dayanmaq",
-      "müasir",
-      "genişləndirmək",
-      "yenidən açmaq"
+      "seçmək",
+      "gizli-gizli baxmaq",
+      "müəyyən etmək",
+      "problem; məsələ; nəşr etmək"
     ]
   },
   {
-    "id": 1129,
-    "deck": "A1 251-300",
-    "en": "start",
-    "az": "başlamaq",
+    "id": 645,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "change",
+    "az": "dəyişmək, xırda pul",
     "options": [
-      "lal",
-      "pis",
-      "başlamaq",
-      "qorxutmaq; vahiməyə salmaq"
+      "dəyişmək, xırda pul",
+      "açmaq (düyünü)",
+      "çağırmaq, adlandırmaq",
+      "narahatlıq"
     ]
   },
   {
-    "id": 1131,
-    "deck": "A1 251-300",
-    "en": "stay",
-    "az": "qalmaq",
+    "id": 553,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "add",
+    "az": "əlavə etmək",
     "options": [
-      "tikmək, ucaltmaq",
-      "etiraz etmək",
-      "qalmaq",
-      "mənfi"
+      "işarə; nişan; imzalamaq",
+      "əlavə etmək",
+      "yığmaq, dərmək, toplamaq",
+      "dartmaq, çəkmək"
     ]
   },
   {
-    "id": 1133,
-    "deck": "A1 251-300",
-    "en": "step",
-    "az": "addım atmaq",
+    "id": 600,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "become",
+    "az": "olmaq",
     "options": [
-      "addım atmaq",
-      "şarkı söyləmək",
-      "tutmaq, yapışmaq",
-      "iyrənc"
+      "olmaq",
+      "becərmək",
+      "məşğul",
+      "lənətləmək"
     ]
   },
   {
-    "id": 346,
-    "deck": "A1 251-300",
-    "en": "still",
-    "az": "sakit",
+    "id": 859,
+    "deck": "A1 Gündəlik fellər 3",
+    "en": "happen",
+    "az": "baş vermək",
     "options": [
-      "sakit",
-      "qalın, yoğun, kök",
-      "məsuliyyətsiz",
-      "eybəcər, kifir"
+      "məhsul yığmaq",
+      "köpükləmək",
+      "oxşamaq, bənzəmək",
+      "baş vermək"
     ]
   },
   {
-    "id": 1134,
-    "deck": "A1 251-300",
-    "en": "stop",
-    "az": "dayandırmaq",
+    "id": 853,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "grow",
+    "az": "becərmək, böyütmək",
     "options": [
-      "ümidini itirmək",
-      "dayandırmaq",
-      "məsləhətləşmək",
-      "geri çağırmaq"
+      "cavab vermək",
+      "becərmək, böyütmək",
+      "elektrik xətləri",
+      "qaynamaq"
     ]
   },
   {
-    "id": 1135,
-    "deck": "A1 251-300",
-    "en": "store",
-    "az": "saxlamaq",
+    "id": 911,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "kill",
+    "az": "öldürmək",
     "options": [
-      "narazı salmaq",
-      "saxlamaq",
-      "salxım; dəstə; komalaşmaq",
-      "daxili"
-    ]
-  },
-  {
-    "id": 147,
-    "deck": "A1 251-300",
-    "en": "straight",
-    "az": "düz, birbaşa",
-    "options": [
-      "cıırıq, cırılmış",
-      "düz, birbaşa",
-      "sabit, dəyişməz",
-      "boş, azad, bekar, subay, pulsuz"
-    ]
-  },
-  {
-    "id": 158,
-    "deck": "A1 251-300",
-    "en": "strange",
-    "az": "qəribə",
-    "options": [
-      "qəfil, ani",
-      "qayalı",
-      "bişməmiş",
-      "qəribə"
-    ]
-  },
-  {
-    "id": 118,
-    "deck": "A1 251-300",
-    "en": "strict",
-    "az": "ciddi",
-    "options": [
-      "subay, tək",
-      "istedadlı",
-      "ciddi",
-      "yaraşıqlı (kişi)"
-    ]
-  },
-  {
-    "id": 108,
-    "deck": "A1 251-300",
-    "en": "strong",
-    "az": "güclü",
-    "options": [
-      "güclü",
-      "yaraşıqlı",
-      "gəlirli, mənfəətli",
-      "cahil"
-    ]
-  },
-  {
-    "id": 1136,
-    "deck": "A1 251-300",
-    "en": "study",
-    "az": "öyrənmək",
-    "options": [
-      "qumlu",
-      "öyrənmək",
       "öldürmək",
-      "tufanlı"
+      "küləkli",
+      "qəbul edilən",
+      "kasıb, yoxsul"
     ]
   },
   {
-    "id": 20,
-    "deck": "A1 251-300",
-    "en": "successful",
-    "az": "müvəffəqiyyətli",
+    "id": 1100,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "review",
+    "az": "nəzərdən keçirmək",
     "options": [
-      "kar",
-      "zərif, yaxşı, yumşaq bişmiş",
-      "müvəffəqiyyətli",
-      "görkəmli"
+      "gərgin, əsəbi",
+      "nəzərdən keçirmək",
+      "mənfi",
+      "açıq-aydın, aşkar"
     ]
   },
   {
-    "id": 94,
-    "deck": "A1 251-300",
-    "en": "sunny",
-    "az": "günəşli",
+    "id": 895,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "introduce",
+    "az": "təqdim etmək",
     "options": [
-      "günəşli",
-      "dəbli",
-      "ağrısız",
-      "bəhrəli"
+      "hərəkət etmək",
+      "təqdim etmək",
+      "heyran etmək",
+      "əhəmiyyət kəsb etmək"
     ]
   },
   {
-    "id": 160,
-    "deck": "A1 251-300",
-    "en": "sure",
-    "az": "əmin",
+    "id": 852,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "greet",
+    "az": "salamlaşmaq",
     "options": [
-      "tənbəl, avara",
-      "vicdansız",
-      "əmin",
-      "qonşuluqdakı"
+      "qabaqcadan; ön görmə",
+      "qəribə",
+      "salamlaşmaq",
+      "zənn etmək"
     ]
   },
   {
-    "id": 1201,
-    "deck": "A1 251-300",
-    "en": "surprise",
-    "az": "təəccübləndirmək",
+    "id": 1020,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "pray",
+    "az": "dua etmək",
     "options": [
-      "eqoist",
-      "təəccübləndirmək",
-      "sərt, nahamar",
-      "təsəvvür etmək"
+      "yenidən düzəltmək",
+      "dua etmək",
+      "aparmaq, daşımaq",
+      "diqqətsizlik; laqeydlik"
     ]
   },
   {
-    "id": 250,
-    "deck": "A1 251-300",
-    "en": "sweet",
-    "az": "şirin",
+    "id": 616,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "blow",
+    "az": "üfürmək",
     "options": [
-      "sülhsevər",
-      "böyük",
-      "şirin",
-      "parlaq, möhtəşəm"
-    ]
-  },
-  {
-    "id": 1208,
-    "deck": "A1 251-300",
-    "en": "swim",
-    "az": "üzmək",
-    "options": [
-      "qiyməti olmaq",
-      "səliqəsiz",
-      "vəfasız; kafir; əqidəsiz",
-      "üzmək"
-    ]
-  },
-  {
-    "id": 1210,
-    "deck": "A1 251-300",
-    "en": "take",
-    "az": "götürmək, aparmaq",
-    "options": [
-      "düşüncəli, fikirli",
-      "xarab etmək",
-      "rəftar; davranış; müalicə",
-      "götürmək, aparmaq"
-    ]
-  },
-  {
-    "id": 1211,
-    "deck": "A1 251-300",
-    "en": "talk",
-    "az": "söhbət etmək",
-    "options": [
-      "söhbət etmək",
-      "iştirak etmək",
-      "dönmək, çevrilmək",
-      "azaltmaq, kiçiltmək"
-    ]
-  },
-  {
-    "id": 2,
-    "deck": "A1 251-300",
-    "en": "tall",
-    "az": "uca, ucaboy",
-    "options": [
-      "həqiqi",
-      "görkəmli",
-      "əla",
-      "uca, ucaboy"
-    ]
-  },
-  {
-    "id": 1214,
-    "deck": "A1 251-300",
-    "en": "teach",
-    "az": "öyrətmək",
-    "options": [
-      "nailiyyət, uğur",
-      "qəlyanaltı etmək",
-      "öyrətmək",
-      "ümumi; ortaq"
-    ]
-  },
-  {
-    "id": 1216,
-    "deck": "A1 251-300",
-    "en": "tell",
-    "az": "demək",
-    "options": [
-      "nəticədə; buna görə də",
-      "demək",
-      "mavi gözlü",
-      "məhv etmək"
-    ]
-  },
-  {
-    "id": 131,
-    "deck": "A1 251-300",
-    "en": "terrible",
-    "az": "dəhşətli",
-    "options": [
-      "dəhşətli",
-      "işsiz",
-      "dadlı",
-      "geniş"
-    ]
-  },
-  {
-    "id": 1218,
-    "deck": "A1 251-300",
-    "en": "test",
-    "az": "yoxlamaq",
-    "options": [
-      "ehtiyatlı, diqqətli",
-      "sərf etmək, israf etmək",
-      "yoxlamaq",
-      "uğursuzluğa düçar olmaq"
-    ]
-  },
-  {
-    "id": 1219,
-    "deck": "A1 251-300",
-    "en": "thank",
-    "az": "təşəkkür etmək",
-    "options": [
-      "tərk etmək, çıxıb getmək",
-      "yaymaq, yayılmaq",
-      "təşəkkür etmək",
-      "yığmaq; yığışmaq"
-    ]
-  },
-  {
-    "id": 11,
-    "deck": "A1 251-300",
-    "en": "thick",
-    "az": "qalın, yoğun, kök",
-    "options": [
-      "yumşaq",
-      "zərif, yaxşı, yumşaq bişmiş",
-      "çox",
-      "qalın, yoğun, kök"
-    ]
-  },
-  {
-    "id": 10,
-    "deck": "A1 251-300",
-    "en": "thin",
-    "az": "arıq, nazik",
-    "options": [
-      "arıq, nazik",
-      "həmişəyaşıl",
-      "quraq",
-      "yumoristik"
-    ]
-  },
-  {
-    "id": 1220,
-    "deck": "A1 251-300",
-    "en": "think",
-    "az": "fikirləşmək",
-    "options": [
-      "yardım; kömək; kömək etmək",
-      "fikirləşmək",
-      "bişirmək",
-      "asmaq"
-    ]
-  },
-  {
-    "id": 1221,
-    "deck": "A1 251-300",
-    "en": "throw",
-    "az": "atmaq, tullamaq",
-    "options": [
-      "üstünlük təşkil etmək",
-      "dəvət etmək",
-      "baxmayaraq ki",
-      "atmaq, tullamaq"
-    ]
-  },
-  {
-    "id": 276,
-    "deck": "A1 251-300",
-    "en": "tight",
-    "az": "sıx, bərk",
-    "options": [
-      "doğrucul",
-      "yumşaq",
-      "sıx, bərk",
-      "zərif, yaxşı, yumşaq bişmiş"
-    ]
-  },
-  {
-    "id": 233,
-    "deck": "A1 251-300",
-    "en": "tired",
-    "az": "yorğun",
-    "options": [
-      "yorğun",
-      "qarşılıqlı",
-      "rahat, uyğun",
-      "daxili"
-    ]
-  },
-  {
-    "id": 1227,
-    "deck": "A1 251-300",
-    "en": "train",
-    "az": "məşq etmək",
-    "options": [
-      "yaxınlaşmaq",
-      "təmir etmək",
-      "məşq etmək",
-      "ünsiyyətdə olmaq"
-    ]
-  },
-  {
-    "id": 1231,
-    "deck": "A1 251-300",
-    "en": "travel",
-    "az": "səyahət etmək",
-    "options": [
-      "baxmaq, nəzər yetirmək",
-      "müalicə etmək, sağaltmaq",
-      "səyahət etmək",
-      "bildirmək"
-    ]
-  },
-  {
-    "id": 248,
-    "deck": "A1 251-300",
-    "en": "true",
-    "az": "həqiqi",
-    "options": [
-      "qorxudulmuş",
-      "həftəlik",
-      "məmnun",
-      "həqiqi"
-    ]
-  },
-  {
-    "id": 1237,
-    "deck": "A1 251-300",
-    "en": "try",
-    "az": "sınamaq, çalışmaq",
-    "options": [
-      "cəld",
-      "model; naxış; nümunə; şablon",
-      "sınamaq, çalışmaq",
-      "adlandırmaq"
-    ]
-  },
-  {
-    "id": 1238,
-    "deck": "A1 251-300",
-    "en": "turn",
-    "az": "dönmək, çevrilmək",
-    "options": [
-      "cəhd",
-      "iri, böyük",
-      "dəyərli",
-      "dönmək, çevrilmək"
+      "iyrənmək",
+      "əzm; qətiyyət",
+      "yaraşmaq",
+      "üfürmək"
     ]
   },
   {
     "id": 1240,
-    "deck": "A1 251-300",
+    "deck": "A1 Gündəlik fellər 4",
     "en": "type",
     "az": "çap etmək",
     "options": [
@@ -3468,128 +1716,272 @@
     ]
   },
   {
-    "id": 332,
-    "deck": "A1 251-300",
-    "en": "ugly",
-    "az": "eybəcər, kifir",
+    "id": 962,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "miss",
+    "az": "darıxmaq, əldən buraxmaq",
     "options": [
-      "paslı",
+      "darıxmaq, əldən buraxmaq",
+      "sağ qalmaq; yaşamaq",
+      "mübahisə; münaqişə",
+      "yuxulu"
+    ]
+  },
+  {
+    "id": 951,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "mean",
+    "az": "nəzərdə tutmaq, məna vermək",
+    "options": [
+      "nəzərdə tutmaq, məna vermək",
+      "cəld",
+      "qonşuluqdakı",
+      "əsas; lazımi"
+    ]
+  },
+  {
+    "id": 731,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "design",
+    "az": "dizayn, layihələndirmək",
+    "options": [
+      "dizayn, layihələndirmək",
+      "üstün gəlmək, qalib olmaq",
+      "müasir",
+      "yaşamaq"
+    ]
+  },
+  {
+    "id": 691,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "copy",
+    "az": "köçürmək, üzünü çıxarmaq",
+    "options": [
+      "asqırmaq",
+      "müttəhim, təqsirkar",
+      "köçürmək, üzünü çıxarmaq",
+      "tamamlamaq"
+    ]
+  },
+  {
+    "id": 874,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "hurry",
+    "az": "tələsmək",
+    "options": [
+      "təkmilləşdirmək; yaxşılaşdırmaq",
+      "ünsiyyətdə olmaq",
+      "tələsmək",
+      "mümkün; mümkün olan"
+    ]
+  },
+  {
+    "id": 1133,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "step",
+    "az": "addım, addım atmaq",
+    "options": [
+      "addım, addım atmaq",
+      "şarkı söyləmək",
+      "tutmaq, yapışmaq",
+      "iyrənc"
+    ]
+  },
+  {
+    "id": 1453,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "action",
+    "az": "hərəkət; fəaliyyət; rəftar",
+    "options": [
+      "etibarlı",
+      "işgəncə, əzab",
+      "hərəkət; fəaliyyət; rəftar",
+      "qorxusuz"
+    ]
+  },
+  {
+    "id": 814,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "fight",
+    "az": "döyüşmək, savaşmaq",
+    "options": [
+      "həll etmək",
+      "diqqətsiz",
+      "döyüşmək, savaşmaq",
+      "fürsət; imkan; şans"
+    ]
+  },
+  {
+    "id": 950,
+    "deck": "A1 Gündəlik fellər 4",
+    "en": "matter",
+    "az": "əhəmiyyət kəsb etmək",
+    "options": [
+      "bitmək, qurtarmaq",
+      "pulsuz",
+      "sayıla bilən",
+      "əhəmiyyət kəsb etmək"
+    ]
+  },
+  {
+    "id": 773,
+    "deck": "A1 Yemək və içki 1",
+    "en": "eat",
+    "az": "yemək",
+    "options": [
+      "düzəliş etmək",
+      "dözmək",
+      "nəm, rütubətli",
+      "yemək"
+    ]
+  },
+  {
+    "id": 764,
+    "deck": "A1 Yemək və içki 1",
+    "en": "drink",
+    "az": "içmək, içki",
+    "options": [
+      "aldatmaq; satmaq; xainlik etmək",
+      "içmək, içki",
+      "güman etmək; ehtimal etmək",
+      "nadir"
+    ]
+  },
+  {
+    "id": 689,
+    "deck": "A1 Yemək və içki 1",
+    "en": "cook",
+    "az": "bişirmək",
+    "options": [
+      "tikmək",
+      "gəlmək",
+      "bişirmək",
+      "qorxutmaq; vahiməyə salmaq"
+    ]
+  },
+  {
+    "id": 463,
+    "deck": "A1 Yemək və içki 1",
+    "en": "hungry",
+    "az": "ac",
+    "options": [
+      "böyük",
+      "ac",
+      "rahat",
+      "müxtəlif, fərqli"
+    ]
+  },
+  {
+    "id": 66,
+    "deck": "A1 Yemək və içki 1",
+    "en": "delicious",
+    "az": "dadlı",
+    "options": [
+      "dadlı",
+      "yanlış",
       "boş, azad, bekar, subay, pulsuz",
-      "əla",
-      "eybəcər, kifir"
+      "yuxusuz"
     ]
   },
   {
-    "id": 1241,
-    "deck": "A1 251-300",
-    "en": "underline",
-    "az": "altından xətt çəkmək",
+    "id": 250,
+    "deck": "A1 Yemək və içki 3",
+    "en": "sweet",
+    "az": "şirin",
     "options": [
-      "altından xətt çəkmək",
-      "örtmək",
-      "silmək",
-      "öyrəşdirmək; alışdırmaq"
+      "sülhsevər",
+      "böyük",
+      "şirin",
+      "parlaq, möhtəşəm"
     ]
   },
   {
-    "id": 1248,
-    "deck": "A1 251-300",
-    "en": "use",
-    "az": "işlətmək",
+    "id": 1261,
+    "deck": "A1 Yemək və içki 3",
+    "en": "water",
+    "az": "su, sulamaq",
     "options": [
-      "işlətmək",
-      "dayaz",
-      "zərərli",
-      "bütöv; tam"
-    ]
-  },
-  {
-    "id": 1250,
-    "deck": "A1 251-300",
-    "en": "visit",
-    "az": "səfər etmək",
-    "options": [
-      "qiymətləndirmək; qədrini bilmək",
-      "xasiyyət; yüngülləşdirmək",
-      "udmaq",
-      "səfər etmək"
-    ]
-  },
-  {
-    "id": 1251,
-    "deck": "A1 251-300",
-    "en": "vote",
-    "az": "səs vermək",
-    "options": [
-      "möhtac; ehtiyacı olan; kasıb",
-      "səs vermək",
-      "sayrışmaq",
-      "sehirli"
-    ]
-  },
-  {
-    "id": 1253,
-    "deck": "A1 251-300",
-    "en": "wait",
-    "az": "gözləmək",
-    "options": [
-      "çatmaq",
+      "xoş",
       "gözləmək",
-      "incitmək; yaralamaq",
-      "köçürmək, üzünü çıxarmaq"
+      "su, sulamaq",
+      "çətin"
     ]
   },
   {
-    "id": 1254,
-    "deck": "A1 251-300",
-    "en": "wake",
-    "az": "oyanmaq, oyatmaq",
+    "id": 810,
+    "deck": "A1 Yemək və içki 3",
+    "en": "feed",
+    "az": "yedirtmək, yedizdirmək",
     "options": [
-      "mühasirəyə almaq",
-      "tüstüləmək, siqaret çəkmək",
-      "ifadə etmək, bildirmək",
-      "oyanmaq, oyatmaq"
+      "üzmək",
+      "nəzərdən keçirmək",
+      "bir başa",
+      "yedirtmək, yedizdirmək"
     ]
   },
   {
-    "id": 1255,
-    "deck": "A1 251-300",
-    "en": "walk",
-    "az": "gəzmək",
+    "id": 1158,
+    "deck": "A1 Yemək və içki 3",
+    "en": "smell",
+    "az": "iy, iyləmək",
     "options": [
-      "kənd; kəndli",
-      "gəzmək",
-      "qadir, bacarıqlı, qabiliyyətli",
+      "dahi",
+      "iy, iyləmək",
+      "qorxutmaq",
+      "nail olmaq"
+    ]
+  },
+  {
+    "id": 984,
+    "deck": "A1 Yemək və içki 3",
+    "en": "order",
+    "az": "sifariş, sifariş vermək",
+    "options": [
+      "sifariş, sifariş vermək",
+      "götürmək, aparmaq",
+      "gicəlləndirici; başgicəlləndirici",
       "rüşvətxorluq; satqınlıq"
     ]
   },
   {
-    "id": 1256,
-    "deck": "A1 251-300",
-    "en": "want",
-    "az": "istəmək",
+    "id": 1347,
+    "deck": "A1 Ev və əşyalar 1",
+    "en": "garbage",
+    "az": "tullantı, zibil",
     "options": [
-      "istəmək",
-      "mükafat; təltif etmək",
-      "pulsuz",
-      "lovğalanmaq"
+      "yaşamaq",
+      "tullantı, zibil",
+      "qürurlu",
+      "kimyəvi"
     ]
   },
   {
-    "id": 224,
-    "deck": "A1 251-300",
-    "en": "warm",
-    "az": "isti, ilıq",
+    "id": 627,
+    "deck": "A1 Ev və əşyalar 2",
+    "en": "brush",
+    "az": "fırça, fırçalamaq",
     "options": [
-      "dərrakəli",
-      "isti, ilıq",
-      "bərabər",
-      "iri, enli"
+      "mərhəmət",
+      "fırça, fırçalamaq",
+      "yelləmək, dalğalanmaq",
+      "qəbul etmək, razılaşmaq"
+    ]
+  },
+  {
+    "id": 61,
+    "deck": "A1 Ev və əşyalar 2",
+    "en": "clean",
+    "az": "təmiz",
+    "options": [
+      "maraqsız",
+      "təmiz",
+      "turş",
+      "dondurucu"
     ]
   },
   {
     "id": 1258,
-    "deck": "A1 251-300",
+    "deck": "A1 Ev və əşyalar 2",
     "en": "wash",
     "az": "yumaq",
     "options": [
@@ -3600,32 +1992,104 @@
     ]
   },
   {
-    "id": 1260,
-    "deck": "A1 301-350",
-    "en": "watch",
-    "az": "baxmaq, izləmək",
+    "id": 58,
+    "deck": "A1 Ev və əşyalar 2",
+    "en": "dirty",
+    "az": "çirkli",
     "options": [
-      "uğur qazanmaq",
-      "baxmaq, izləmək",
-      "bəyanat; təsdiq etmək",
-      "gülümsəmək"
+      "çirkli",
+      "təhlükəli",
+      "cavan, gənc",
+      "iyrənc"
     ]
   },
   {
-    "id": 1261,
-    "deck": "A1 301-350",
-    "en": "water",
-    "az": "sulamaq",
+    "id": 982,
+    "deck": "A1 Ev və əşyalar 2",
+    "en": "open",
+    "az": "açmaq",
     "options": [
-      "xoş",
-      "gözləmək",
-      "sulamaq",
-      "çətin"
+      "bəhanə; üzr",
+      "ticarət etmək",
+      "irs",
+      "açmaq"
+    ]
+  },
+  {
+    "id": 199,
+    "deck": "A1 Ev və əşyalar 2",
+    "en": "close",
+    "az": "bağlamaq, yaxın",
+    "options": [
+      "yüngül, işıqlı",
+      "tənbəl",
+      "düz, birbaşa",
+      "bağlamaq, yaxın"
+    ]
+  },
+  {
+    "id": 485,
+    "deck": "A1 Ev və əşyalar 2",
+    "en": "closed",
+    "az": "bağlı",
+    "options": [
+      "maraqlı",
+      "qorxaq",
+      "bağlı",
+      "küləkli"
+    ]
+  },
+  {
+    "id": 197,
+    "deck": "A1 Ev və əşyalar 2",
+    "en": "light",
+    "az": "işıq, yüngül",
+    "options": [
+      "gündəlik",
+      "işıq, yüngül",
+      "canlı, diri",
+      "yerli"
+    ]
+  },
+  {
+    "id": 819,
+    "deck": "A1 Ev və əşyalar 2",
+    "en": "fire",
+    "az": "od, yanğın",
+    "options": [
+      "çəpərləmək, sədd qoymaq",
+      "bildirmək",
+      "sərfəli; qazanclı",
+      "od, yanğın"
+    ]
+  },
+  {
+    "id": 763,
+    "deck": "A1 Geyim və alış-veriş 1",
+    "en": "dress",
+    "az": "paltar (qadın), geyinmək",
+    "options": [
+      "enli",
+      "çiy",
+      "paltar (qadın), geyinmək",
+      "tərcümə etmək"
+    ]
+  },
+  {
+    "id": 1103,
+    "deck": "A1 Geyim və alış-veriş 1",
+    "en": "ring",
+    "az": "üzük, zəng etmək",
+    "options": [
+      "adi",
+      "etibarlı",
+      "boş, sıx olmayan",
+      "üzük, zəng etmək"
     ]
   },
   {
     "id": 1263,
-    "deck": "A1 301-350",
+    "deck": "A1 Geyim və alış-veriş 2",
     "en": "wear",
     "az": "geyinmək",
     "options": [
@@ -3636,80 +2100,152 @@
     ]
   },
   {
-    "id": 1267,
-    "deck": "A1 301-350",
-    "en": "welcome",
-    "az": "salamlamaq",
+    "id": 276,
+    "deck": "A1 Geyim və alış-veriş 2",
+    "en": "tight",
+    "az": "sıx, bərk",
     "options": [
-      "kənd təsərrüfatına aid olan",
-      "təlatümlü",
-      "salamlamaq",
-      "ziyan; çatışmazlıq"
+      "doğrucul",
+      "yumşaq",
+      "sıx, bərk",
+      "zərif, yaxşı, yumşaq bişmiş"
     ]
   },
   {
-    "id": 1270,
-    "deck": "A1 301-350",
-    "en": "win",
-    "az": "qalib gəlmək, udmaq",
+    "id": 1135,
+    "deck": "A1 Geyim və alış-veriş 2",
+    "en": "store",
+    "az": "mağaza, saxlamaq",
     "options": [
-      "həssas; kövrək",
-      "effektiv",
-      "qalib gəlmək, udmaq",
-      "vəd vermək"
+      "narazı salmaq",
+      "mağaza, saxlamaq",
+      "salxım; dəstə; komalaşmaq",
+      "daxili"
     ]
   },
   {
-    "id": 1272,
-    "deck": "A1 301-350",
-    "en": "wish",
-    "az": "arzulamaq",
+    "id": 633,
+    "deck": "A1 Geyim və alış-veriş 2",
+    "en": "buy",
+    "az": "almaq",
     "options": [
-      "qeyri-adi",
-      "şarkı söyləmək",
-      "sadiq",
-      "arzulamaq"
+      "razılaşmaq",
+      "almaq",
+      "imtahan etmək, yoxlamaq",
+      "dayanmaq, durmaq"
     ]
   },
   {
-    "id": 128,
-    "deck": "A1 301-350",
-    "en": "wonderful",
-    "az": "əla, gözəl",
+    "id": 999,
+    "deck": "A1 Geyim və alış-veriş 2",
+    "en": "pay",
+    "az": "ödəmək",
     "options": [
-      "əla, gözəl",
-      "əvvəlki",
-      "qorxudulmuş",
-      "diqqətli"
+      "sərt",
+      "ödəmək",
+      "nailiyyət, uğur",
+      "boş iş yeri"
     ]
   },
   {
-    "id": 1275,
-    "deck": "A1 301-350",
-    "en": "work",
-    "az": "işləmək",
+    "id": 212,
+    "deck": "A1 Geyim və alış-veriş 2",
+    "en": "expensive",
+    "az": "baha, bahalı",
     "options": [
-      "işləmək",
-      "nəm, rütubətli",
-      "tərifləmək",
-      "rüşvətxorluq; satqınlıq"
+      "daimi",
+      "baha, bahalı",
+      "yaraşıqlı (kişi)",
+      "nəm, yaş"
     ]
   },
   {
-    "id": 1276,
-    "deck": "A1 301-350",
-    "en": "worry",
-    "az": "narahat etmək, olmaq",
+    "id": 1214,
+    "deck": "A1 Məktəb və dil 1",
+    "en": "teach",
+    "az": "öyrətmək",
     "options": [
-      "səliqəli; təmizkar; səliqəyə salmaq",
-      "gözlənilməz",
-      "narahat etmək, olmaq",
-      "çətinləşdirmək"
+      "nailiyyət, uğur",
+      "qəlyanaltı etmək",
+      "öyrətmək",
+      "ümumi; ortaq"
+    ]
+  },
+  {
+    "id": 923,
+    "deck": "A1 Məktəb və dil 1",
+    "en": "learn",
+    "az": "öyrənmək",
+    "options": [
+      "demək",
+      "qaynamaq",
+      "köçürmək, üzünü çıxarmaq",
+      "öyrənmək"
+    ]
+  },
+  {
+    "id": 1136,
+    "deck": "A1 Məktəb və dil 1",
+    "en": "study",
+    "az": "öyrənmək",
+    "options": [
+      "qumlu",
+      "öyrənmək",
+      "öldürmək",
+      "tufanlı"
+    ]
+  },
+  {
+    "id": 1218,
+    "deck": "A1 Məktəb və dil 1",
+    "en": "test",
+    "az": "test, yoxlamaq",
+    "options": [
+      "ehtiyatlı, diqqətli",
+      "sərf etmək, israf etmək",
+      "test, yoxlamaq",
+      "uğursuzluğa düçar olmaq"
+    ]
+  },
+  {
+    "id": 1050,
+    "deck": "A1 Məktəb və dil 1",
+    "en": "question",
+    "az": "sual",
+    "options": [
+      "şəxsi, öz; sahib olmaq",
+      "sual",
+      "model; naxış; nümunə; şablon",
+      "sayrışmaq"
+    ]
+  },
+  {
+    "id": 569,
+    "deck": "A1 Məktəb və dil 1",
+    "en": "answer",
+    "az": "cavab, cavab vermək",
+    "options": [
+      "cavab, cavab vermək",
+      "maraqlı",
+      "gec",
+      "sülhsevər"
+    ]
+  },
+  {
+    "id": 1056,
+    "deck": "A1 Məktəb və dil 2",
+    "en": "read",
+    "az": "oxumaq",
+    "options": [
+      "cavan, gənc",
+      "qeyd etmək, qeydə almaq",
+      "oxumaq",
+      "yerini dəyişmək"
     ]
   },
   {
     "id": 1279,
-    "deck": "A1 301-350",
+    "deck": "A1 Məktəb və dil 2",
     "en": "write",
     "az": "yazmaq",
     "options": [
@@ -3720,8 +2256,80 @@
     ]
   },
   {
+    "id": 1169,
+    "deck": "A1 Məktəb və dil 2",
+    "en": "spell",
+    "az": "hərfbəhərf demək",
+    "options": [
+      "hərfbəhərf demək",
+      "eleqant",
+      "güman etmək; ehtimal etmək",
+      "tutmaq, saxlamaq"
+    ]
+  },
+  {
+    "id": 1168,
+    "deck": "A1 Məktəb və dil 2",
+    "en": "speak",
+    "az": "danışmaq",
+    "options": [
+      "danışmaq",
+      "təzim etmək",
+      "iddia etmək; tələb; iddia",
+      "yadda saxlamaq"
+    ]
+  },
+  {
+    "id": 1241,
+    "deck": "A1 Məktəb və dil 2",
+    "en": "underline",
+    "az": "altından xətt çəkmək",
+    "options": [
+      "altından xətt çəkmək",
+      "örtmək",
+      "silmək",
+      "öyrəşdirmək; alışdırmaq"
+    ]
+  },
+  {
+    "id": 1018,
+    "deck": "A1 Məktəb və dil 2",
+    "en": "practise",
+    "az": "məşq etmək",
+    "options": [
+      "məşq etmək",
+      "dəstəkləmək",
+      "doğrucul",
+      "taxıl"
+    ]
+  },
+  {
+    "id": 1086,
+    "deck": "A1 Məktəb və dil 2",
+    "en": "repeat",
+    "az": "təkrarlamaq",
+    "options": [
+      "təkrarlamaq",
+      "yığışmaq, toplaşmaq",
+      "zorakılıq",
+      "istəmək; can atmaq"
+    ]
+  },
+  {
+    "id": 135,
+    "deck": "A1 Məktəb və dil 2",
+    "en": "correct",
+    "az": "doğru, düzgün",
+    "options": [
+      "doğru, düzgün",
+      "qızıl",
+      "ac",
+      "kənd təsərrüfatına aid olan"
+    ]
+  },
+  {
     "id": 136,
-    "deck": "A1 301-350",
+    "deck": "A1 Məktəb və dil 2",
     "en": "wrong",
     "az": "yanlış",
     "options": [
@@ -3732,15 +2340,1407 @@
     ]
   },
   {
-    "id": 344,
-    "deck": "A1 301-350",
-    "en": "young",
-    "az": "cavan, gənc",
+    "id": 134,
+    "deck": "A1 Məktəb və dil 2",
+    "en": "right",
+    "az": "haqlı, sağ",
+    "options": [
+      "utancaq",
+      "haqlı, sağ",
+      "yaraşıqlı",
+      "tənbəl"
+    ]
+  },
+  {
+    "id": 249,
+    "deck": "A1 Məktəb və dil 2",
+    "en": "false",
+    "az": "yanlış",
+    "options": [
+      "haqlı, sağ",
+      "təhlükəli",
+      "yanlış",
+      "qəfil, ani"
+    ]
+  },
+  {
+    "id": 248,
+    "deck": "A1 Məktəb və dil 3",
+    "en": "true",
+    "az": "həqiqi",
+    "options": [
+      "qorxudulmuş",
+      "həftəlik",
+      "məmnun",
+      "həqiqi"
+    ]
+  },
+  {
+    "id": 1105,
+    "deck": "A1 Məktəb və dil 3",
+    "en": "rule",
+    "az": "qayda",
+    "options": [
+      "təqdim etmək; təmsil etmək",
+      "qayda",
+      "mərhələ; səfhə",
+      "bükmək, bağlamaq"
+    ]
+  },
+  {
+    "id": 932,
+    "deck": "A1 Məktəb və dil 3",
+    "en": "line",
+    "az": "xətt, sıra",
+    "options": [
+      "xətt, sıra",
+      "rəftar etmək, müalicə etmək",
+      "taxıl",
+      "qədim, köhnə, yaşlı"
+    ]
+  },
+  {
+    "id": 972,
+    "deck": "A1 Məktəb və dil 3",
+    "en": "note",
+    "az": "qeyd, qeyd etmək",
+    "options": [
+      "sevincli",
+      "safeh, ağılsız",
+      "nailiyyət, uğur",
+      "qeyd, qeyd etmək"
+    ]
+  },
+  {
+    "id": 745,
+    "deck": "A1 Məktəb və dil 3",
+    "en": "discuss",
+    "az": "müzakirə etmək",
+    "options": [
+      "özünə güvənən",
+      "kirayə vermək",
+      "müzakirə etmək",
+      "silkələmək, sarsıtmaq"
+    ]
+  },
+  {
+    "id": 730,
+    "deck": "A1 Məktəb və dil 3",
+    "en": "describe",
+    "az": "təsvir etmək",
+    "options": [
+      "təsvir etmək",
+      "sürmək",
+      "incitmək, yaralamaq",
+      "sürünmək"
+    ]
+  },
+  {
+    "id": 1125,
+    "deck": "A1 Məktəb və dil 3",
+    "en": "solve",
+    "az": "həll etmək",
+    "options": [
+      "həll etmək",
+      "əsasən",
+      "yerli",
+      "nifaq; ixtilaf; inciklik"
+    ]
+  },
+  {
+    "id": 647,
+    "deck": "A1 Məktəb və dil 3",
+    "en": "check",
+    "az": "yoxlamaq",
+    "options": [
+      "kor",
+      "təcrübəli",
+      "təklif",
+      "yoxlamaq"
+    ]
+  },
+  {
+    "id": 832,
+    "deck": "A1 Məktəb və dil 3",
+    "en": "form",
+    "az": "forma, blank",
+    "options": [
+      "ifadə etmək, bildirmək",
+      "forma, blank",
+      "doğrucul",
+      "ac"
+    ]
+  },
+  {
+    "id": 1275,
+    "deck": "A1 İş və peşələr 1",
+    "en": "work",
+    "az": "iş, işləmək",
+    "options": [
+      "iş, işləmək",
+      "nəm, rütubətli",
+      "tərifləmək",
+      "rüşvətxorluq; satqınlıq"
+    ]
+  },
+  {
+    "id": 905,
+    "deck": "A1 İş və peşələr 2",
+    "en": "judge",
+    "az": "hakim, mühakimə etmək",
+    "options": [
+      "borc vermək",
+      "damcılamaq, düşmək",
+      "hakim, mühakimə etmək",
+      "isti"
+    ]
+  },
+  {
+    "id": 112,
+    "deck": "A1 İş və peşələr 2",
+    "en": "busy",
+    "az": "məşğul",
+    "options": [
+      "erkən",
+      "enlikürək",
+      "eybəcər, kifir",
+      "məşğul"
+    ]
+  },
+  {
+    "id": 1007,
+    "deck": "A1 İş və peşələr 2",
+    "en": "plan",
+    "az": "plan, planlaşdırmaq",
+    "options": [
+      "yastı",
+      "sərhəd; hüdud",
+      "ibarət olmaq, saxlamaq",
+      "plan, planlaşdırmaq"
+    ]
+  },
+  {
+    "id": 20,
+    "deck": "A1 İş və peşələr 2",
+    "en": "successful",
+    "az": "müvəffəqiyyətli",
+    "options": [
+      "kar",
+      "zərif, yaxşı, yumşaq bişmiş",
+      "müvəffəqiyyətli",
+      "görkəmli"
+    ]
+  },
+  {
+    "id": 594,
+    "deck": "A1 Şəhər və səyahət 2",
+    "en": "bar",
+    "az": "bar, çubuq",
+    "options": [
+      "bar, çubuq",
+      "hədəf",
+      "bir başa",
+      "pul qabı; balaca qadın çantası"
+    ]
+  },
+  {
+    "id": 1016,
+    "deck": "A1 Şəhər və səyahət 2",
+    "en": "post",
+    "az": "poçt, göndərmək",
+    "options": [
+      "yaymaq, yayılmaq",
+      "qorxutmaq",
+      "poçt, göndərmək",
+      "azaltmaq"
+    ]
+  },
+  {
+    "id": 1006,
+    "deck": "A1 Şəhər və səyahət 2",
+    "en": "place",
+    "az": "yer, yerləşdirmək",
+    "options": [
+      "müqayisə etmək",
+      "yer, yerləşdirmək",
+      "işarə; nişan; imzalamaq",
+      "dadlı"
+    ]
+  },
+  {
+    "id": 1120,
+    "deck": "A1 Şəhər və səyahət 2",
+    "en": "sign",
+    "az": "imzalamaq",
+    "options": [
+      "imzalamaq",
+      "çirklənmiş",
+      "məşq etmək",
+      "ibtidai"
+    ]
+  },
+  {
+    "id": 1227,
+    "deck": "A1 Şəhər və səyahət 2",
+    "en": "train",
+    "az": "qatar, məşq etmək",
+    "options": [
+      "yaxınlaşmaq",
+      "təmir etmək",
+      "qatar, məşq etmək",
+      "ünsiyyətdə olmaq"
+    ]
+  },
+  {
+    "id": 1231,
+    "deck": "A1 Şəhər və səyahət 3",
+    "en": "travel",
+    "az": "səyahət etmək",
+    "options": [
+      "baxmaq, nəzər yetirmək",
+      "müalicə etmək, sağaltmaq",
+      "səyahət etmək",
+      "bildirmək"
+    ]
+  },
+  {
+    "id": 1250,
+    "deck": "A1 Şəhər və səyahət 3",
+    "en": "visit",
+    "az": "ziyarət etmək, səfər",
+    "options": [
+      "qiymətləndirmək; qədrini bilmək",
+      "xasiyyət; yüngülləşdirmək",
+      "udmaq",
+      "ziyarət etmək, səfər"
+    ]
+  },
+  {
+    "id": 765,
+    "deck": "A1 Şəhər və səyahət 3",
+    "en": "drive",
+    "az": "sürmək",
+    "options": [
+      "tələffüz etmək",
+      "sürmək",
+      "yun, yundan hazırlanmış",
+      "təcəssüm etmək"
+    ]
+  },
+  {
+    "id": 1102,
+    "deck": "A1 Şəhər və səyahət 3",
+    "en": "ride",
+    "az": "minmək",
+    "options": [
+      "aparmaq, rəhbərlik etmək",
+      "minmək",
+      "məmnun olmaq",
+      "diz çökmək"
+    ]
+  },
+  {
+    "id": 582,
+    "deck": "A1 Şəhər və səyahət 3",
+    "en": "arrive",
+    "az": "gəlib çatmaq",
+    "options": [
+      "zəng vurmaq",
+      "gözləmək",
+      "gəlib çatmaq",
+      "yarışmaq"
+    ]
+  },
+  {
+    "id": 924,
+    "deck": "A1 Şəhər və səyahət 3",
+    "en": "leave",
+    "az": "tərk etmək, çıxıb getmək",
+    "options": [
+      "özəl",
+      "sağlam",
+      "tərk etmək, çıxıb getmək",
+      "mədəni"
+    ]
+  },
+  {
+    "id": 847,
+    "deck": "A1 Şəhər və səyahət 3",
+    "en": "go",
+    "az": "getmək",
+    "options": [
+      "getmək",
+      "hasil etmək, çıxarmaq",
+      "keçəl",
+      "təqdim etmək; təmsil etmək"
+    ]
+  },
+  {
+    "id": 661,
+    "deck": "A1 Şəhər və səyahət 3",
+    "en": "come",
+    "az": "gəlmək",
+    "options": [
+      "yandırmaq, işıqlandırmaq",
+      "maliyyəyə aid",
+      "gəlmək",
+      "sürünmək"
+    ]
+  },
+  {
+    "id": 1255,
+    "deck": "A1 Şəhər və səyahət 3",
+    "en": "walk",
+    "az": "gəzmək",
+    "options": [
+      "kənd; kəndli",
+      "gəzmək",
+      "qadir, bacarıqlı, qabiliyyətli",
+      "rüşvətxorluq; satqınlıq"
+    ]
+  },
+  {
+    "id": 240,
+    "deck": "A1 Şəhər və səyahət 3",
+    "en": "foreign",
+    "az": "xarici",
+    "options": [
+      "nəhəng, böyük",
+      "xarici",
+      "pis, bərbad",
+      "xoş"
+    ]
+  },
+  {
+    "id": 554,
+    "deck": "A1 Şəhər və səyahət 3",
+    "en": "address",
+    "az": "ünvan, müraciət etmək",
+    "options": [
+      "yaxın, bağlamaq",
+      "ünvan, müraciət etmək",
+      "təcrübəsiz",
+      "ciddi"
+    ]
+  },
+  {
+    "id": 1251,
+    "deck": "A1 Ölkə və millət",
+    "en": "vote",
+    "az": "səs vermək",
+    "options": [
+      "möhtac; ehtiyacı olan; kasıb",
+      "səs vermək",
+      "sayrışmaq",
+      "sehirli"
+    ]
+  },
+  {
+    "id": 598,
+    "deck": "A1 Heyvanlar",
+    "en": "bear",
+    "az": "ayı, dözmək",
+    "options": [
+      "məğlub etmək",
+      "ayı, dözmək",
+      "zəkalı, yaxşı görünüşlü",
+      "olmaq"
+    ]
+  },
+  {
+    "id": 823,
+    "deck": "A1 Heyvanlar",
+    "en": "fly",
+    "az": "uçmaq",
+    "options": [
+      "hazırlanmış, hazır",
+      "uçmaq",
+      "qaynadılmış",
+      "sərt"
+    ]
+  },
+  {
+    "id": 94,
+    "deck": "A1 Təbiət və hava 1",
+    "en": "sunny",
+    "az": "günəşli",
+    "options": [
+      "günəşli",
+      "dəbli",
+      "ağrısız",
+      "bəhrəli"
+    ]
+  },
+  {
+    "id": 1052,
+    "deck": "A1 Təbiət və hava 1",
+    "en": "rain",
+    "az": "yağış, yağış yağmaq",
+    "options": [
+      "düzəltmək",
+      "qulluqçu, xadimə",
+      "yaraşıqlı (kişi)",
+      "yağış, yağış yağmaq"
+    ]
+  },
+  {
+    "id": 95,
+    "deck": "A1 Təbiət və hava 1",
+    "en": "rainy",
+    "az": "yağışlı",
+    "options": [
+      "dayaz",
+      "xoşbəxt",
+      "yağışlı",
+      "şifahi"
+    ]
+  },
+  {
+    "id": 1164,
+    "deck": "A1 Təbiət və hava 1",
+    "en": "snow",
+    "az": "qar, qar yağmaq",
+    "options": [
+      "narazı salmaq",
+      "müttəhim, təqsirkar",
+      "qar, qar yağmaq",
+      "alqışlamaq"
+    ]
+  },
+  {
+    "id": 93,
+    "deck": "A1 Təbiət və hava 1",
+    "en": "snowy",
+    "az": "qarlı",
+    "options": [
+      "ağrısız",
+      "depresiyaya düşmüş",
+      "müsbət",
+      "qarlı"
+    ]
+  },
+  {
+    "id": 98,
+    "deck": "A1 Təbiət və hava 1",
+    "en": "foggy",
+    "az": "dumanlı",
+    "options": [
+      "qədim, antik",
+      "dumanlı",
+      "müvəffəqiyyətli",
+      "dinc, sülh şəraitində"
+    ]
+  },
+  {
+    "id": 225,
+    "deck": "A1 Təbiət və hava 1",
+    "en": "hot",
+    "az": "isti",
+    "options": [
+      "inkişaf etmiş",
+      "maliyyəyə aid",
+      "uzun",
+      "isti"
+    ]
+  },
+  {
+    "id": 223,
+    "deck": "A1 Təbiət və hava 1",
+    "en": "cold",
+    "az": "soyuq",
+    "options": [
+      "soyuq",
+      "fərdi",
+      "beynəlxalq",
+      "sərt, nahamar"
+    ]
+  },
+  {
+    "id": 224,
+    "deck": "A1 Təbiət və hava 1",
+    "en": "warm",
+    "az": "isti, ilıq",
+    "options": [
+      "dərrakəli",
+      "isti, ilıq",
+      "bərabər",
+      "iri, enli"
+    ]
+  },
+  {
+    "id": 222,
+    "deck": "A1 Təbiət və hava 1",
+    "en": "cool",
+    "az": "sərin",
+    "options": [
+      "qətiyyətli",
+      "sərin",
+      "eybəcər, kifir",
+      "buzlu"
+    ]
+  },
+  {
+    "id": 53,
+    "deck": "A1 Təbiət və hava 1",
+    "en": "dry",
+    "az": "quru",
+    "options": [
+      "quru",
+      "ikidilli",
+      "uca, ucaboy",
+      "müdrik, ağıllı"
+    ]
+  },
+  {
+    "id": 1008,
+    "deck": "A1 Asudə vaxt və bayram 1",
+    "en": "play",
+    "az": "oynamaq, ifa etmək",
+    "options": [
+      "kobud",
+      "oynamaq, ifa etmək",
+      "birləşdirmək",
+      "daxil olmaq"
+    ]
+  },
+  {
+    "id": 949,
+    "deck": "A1 Asudə vaxt və bayram 1",
+    "en": "match",
+    "az": "oyun (idman), uyğun gəlmək",
+    "options": [
+      "oyun (idman), uyğun gəlmək",
+      "fit çalmaq",
+      "yuxusuz",
+      "izdihamlı, basabas"
+    ]
+  },
+  {
+    "id": 1270,
+    "deck": "A1 Asudə vaxt və bayram 1",
+    "en": "win",
+    "az": "qalib gəlmək, udmaq",
+    "options": [
+      "həssas; kövrək",
+      "effektiv",
+      "qalib gəlmək, udmaq",
+      "vəd vermək"
+    ]
+  },
+  {
+    "id": 1701,
+    "deck": "A1 Asudə vaxt və bayram 1",
+    "en": "goal",
+    "az": "qol, məqsəd",
+    "options": [
+      "qol, məqsəd",
+      "paxıllıq etmək",
+      "çirkli",
+      "yığmaq, toplaşmaq"
+    ]
+  },
+  {
+    "id": 1208,
+    "deck": "A1 Asudə vaxt və bayram 1",
+    "en": "swim",
+    "az": "üzmək",
+    "options": [
+      "qiyməti olmaq",
+      "səliqəsiz",
+      "vəfasız; kafir; əqidəsiz",
+      "üzmək"
+    ]
+  },
+  {
+    "id": 906,
+    "deck": "A1 Asudə vaxt və bayram 2",
+    "en": "jump",
+    "az": "tullanmaq",
+    "options": [
+      "yükləmək",
+      "danlamaq; tənbeh etmək",
+      "cəsarət etmək",
+      "tullanmaq"
+    ]
+  },
+  {
+    "id": 655,
+    "deck": "A1 Asudə vaxt və bayram 2",
+    "en": "climb",
+    "az": "dırmaşmaq",
+    "options": [
+      "səbəb; səbəb olmaq",
+      "məşğul olmaq; hesablaşmaq; bəhs etmək",
+      "dırmaşmaq",
+      "buzlu"
+    ]
+  },
+  {
+    "id": 1730,
+    "deck": "A1 Asudə vaxt və bayram 2",
+    "en": "contest",
+    "az": "müsabiqə",
+    "options": [
+      "əla",
+      "müsabiqə",
+      "müəyyən etmək",
+      "məxsus olmaq, aid olmaq"
+    ]
+  },
+  {
+    "id": 1151,
+    "deck": "A1 Asudə vaxt və bayram 2",
+    "en": "sing",
+    "az": "mahnı oxumaq",
+    "options": [
+      "endirmək, aşağı salmaq",
+      "tıqqıltı",
+      "çatdırmaq",
+      "mahnı oxumaq"
+    ]
+  },
+  {
+    "id": 711,
+    "deck": "A1 Asudə vaxt və bayram 2",
+    "en": "dance",
+    "az": "rəqs etmək",
+    "options": [
+      "rəqs etmək",
+      "səlis; axıcı; sərbəst",
+      "uğursuzluq",
+      "şərəfli"
+    ]
+  },
+  {
+    "id": 644,
+    "deck": "A1 Asudə vaxt və bayram 2",
+    "en": "celebrate",
+    "az": "qeyd etmək, bayram etmək",
+    "options": [
+      "alicənab",
+      "qəddar, kobud",
+      "qeyd etmək, bayram etmək",
+      "dırmaşmaq"
+    ]
+  },
+  {
+    "id": 1024,
+    "deck": "A1 Asudə vaxt və bayram 3",
+    "en": "present",
+    "az": "hədiyyə, indiki",
+    "options": [
+      "tələsik",
+      "almaq",
+      "hədiyyə, indiki",
+      "düzənlik; aşkar; sadə; çirkin"
+    ]
+  },
+  {
+    "id": 659,
+    "deck": "A1 Asudə vaxt və bayram 3",
+    "en": "collect",
+    "az": "toplamaq",
+    "options": [
+      "toplamaq",
+      "uzaqlaşmaq; geri çəkmək (hərbi)",
+      "tikmək, qurmaq",
+      "göstərmək"
+    ]
+  },
+  {
+    "id": 993,
+    "deck": "A1 Asudə vaxt və bayram 3",
+    "en": "paint",
+    "az": "rəngləmək, boyamaq",
+    "options": [
+      "unutmaq",
+      "qazanmaq",
+      "sürmək",
+      "rəngləmək, boyamaq"
+    ]
+  },
+  {
+    "id": 761,
+    "deck": "A1 Asudə vaxt və bayram 3",
+    "en": "draw",
+    "az": "dartmaq, şəkil çəkmək",
+    "options": [
+      "qırış",
+      "dartmaq, şəkil çəkmək",
+      "tənzimləmək; uyğunlaşdırmaq",
+      "nömrələmək"
+    ]
+  },
+  {
+    "id": 1617,
+    "deck": "A1 Asudə vaxt və bayram 3",
+    "en": "stage",
+    "az": "səhnə; mərhələ",
+    "options": [
+      "qurtarmaq, bitmək",
+      "dondurmaq, donmaq",
+      "əksiklik",
+      "səhnə; mərhələ"
+    ]
+  },
+  {
+    "id": 1147,
+    "deck": "A1 Asudə vaxt və bayram 3",
+    "en": "show",
+    "az": "göstərmək",
+    "options": [
+      "göstərmək",
+      "gözləmək, ümid etmək",
+      "siyasi",
+      "cəhd"
+    ]
+  },
+  {
+    "id": 781,
+    "deck": "A1 Asudə vaxt və bayram 3",
+    "en": "enjoy",
+    "az": "zövq almaq",
+    "options": [
+      "zövq almaq",
+      "dumanlı",
+      "təcrübəli",
+      "qablaşdırmaq"
+    ]
+  },
+  {
+    "id": 457,
+    "deck": "A1 Asudə vaxt və bayram 3",
+    "en": "fairy",
+    "az": "sehirli",
+    "options": [
+      "tanınmış",
+      "etibarlı",
+      "sərt, bərk",
+      "sehirli"
+    ]
+  },
+  {
+    "id": 909,
+    "deck": "A1 Asudə vaxt və bayram 3",
+    "en": "kick",
+    "az": "təpik vurmaq",
+    "options": [
+      "üzmək",
+      "sevindirmək",
+      "əcnəbi",
+      "təpik vurmaq"
+    ]
+  },
+  {
+    "id": 1004,
+    "deck": "A1 Texnologiya və media 1",
+    "en": "phone",
+    "az": "telefon, zəng vurmaq",
+    "options": [
+      "arıq, nazik",
+      "büzüşmək, toplanmaq",
+      "telefon, zəng vurmaq",
+      "yerə enmək"
+    ]
+  },
+  {
+    "id": 1260,
+    "deck": "A1 Texnologiya və media 2",
+    "en": "watch",
+    "az": "baxmaq, izləmək",
+    "options": [
+      "uğur qazanmaq",
+      "baxmaq, izləmək",
+      "bəyanat; təsdiq etmək",
+      "gülümsəmək"
+    ]
+  },
+  {
+    "id": 934,
+    "deck": "A1 Texnologiya və media 2",
+    "en": "listen",
+    "az": "qulaq asmaq",
+    "options": [
+      "tənha, yalnız",
+      "qulaq asmaq",
+      "əhatə etmək; daxil etmək",
+      "parlaq; zirək; zəkalı"
+    ]
+  },
+  {
+    "id": 635,
+    "deck": "A1 Texnologiya və media 2",
+    "en": "call",
+    "az": "çağırmaq, adlandırmaq",
+    "options": [
+      "yerli",
+      "çağırmaq, adlandırmaq",
+      "qışqırmaq",
+      "mühüm, əhəmiyyətli, önəmli"
+    ]
+  },
+  {
+    "id": 198,
+    "deck": "A1 Rənglər və təsvir 1",
+    "en": "dark",
+    "az": "tünd, qara",
+    "options": [
+      "sarışın saçlı",
+      "tünd, qara",
+      "haqlı, sağ",
+      "olmayan, iştirak etməyən"
+    ]
+  },
+  {
+    "id": 102,
+    "deck": "A1 Rənglər və təsvir 1",
+    "en": "bright",
+    "az": "parlaq",
+    "options": [
+      "cansız",
+      "parlaq",
+      "paslı",
+      "ənənəvi"
+    ]
+  },
+  {
+    "id": 3,
+    "deck": "A1 Rənglər və təsvir 1",
+    "en": "big",
+    "az": "böyük",
+    "options": [
+      "böyük",
+      "dəyərli",
+      "zorakı, amansız",
+      "dəyişkən"
+    ]
+  },
+  {
+    "id": 262,
+    "deck": "A1 Rənglər və təsvir 1",
+    "en": "small",
+    "az": "balaca",
+    "options": [
+      "gündəlik",
+      "tənbəl, avara",
+      "daşına bilən",
+      "balaca"
+    ]
+  },
+  {
+    "id": 251,
+    "deck": "A1 Rənglər və təsvir 1",
+    "en": "large",
+    "az": "böyük, geniş",
+    "options": [
+      "böyük, geniş",
+      "mədəni",
+      "ümumi",
+      "böyük, əla"
+    ]
+  },
+  {
+    "id": 1,
+    "deck": "A1 Rənglər və təsvir 1",
+    "en": "long",
+    "az": "uzun",
+    "options": [
+      "bəzəkli",
+      "uzun",
+      "dəbdən düşmüş",
+      "boş, vakant"
+    ]
+  },
+  {
+    "id": 24,
+    "deck": "A1 Rənglər və təsvir 1",
+    "en": "short",
+    "az": "qısa, alçaq",
+    "options": [
+      "qısa, alçaq",
+      "nəhəng, böyük",
+      "şifahi",
+      "nəzakətli"
+    ]
+  },
+  {
+    "id": 2,
+    "deck": "A1 Rənglər və təsvir 1",
+    "en": "tall",
+    "az": "uca, ucaboy",
+    "options": [
+      "həqiqi",
+      "görkəmli",
+      "əla",
+      "uca, ucaboy"
+    ]
+  },
+  {
+    "id": 11,
+    "deck": "A1 Rənglər və təsvir 1",
+    "en": "thick",
+    "az": "qalın, yoğun, kök",
+    "options": [
+      "yumşaq",
+      "zərif, yaxşı, yumşaq bişmiş",
+      "çox",
+      "qalın, yoğun, kök"
+    ]
+  },
+  {
+    "id": 196,
+    "deck": "A1 Rənglər və təsvir 1",
+    "en": "heavy",
+    "az": "ağır",
+    "options": [
+      "çox",
+      "ağır",
+      "köməkcit",
+      "müxtəlif, fərqli"
+    ]
+  },
+  {
+    "id": 189,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "great",
+    "az": "böyük, əla",
+    "options": [
+      "böyük, əla",
+      "yeni",
+      "sarışın, vicdanlı",
+      "əsas, başlıca"
+    ]
+  },
+  {
+    "id": 7,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "nice",
+    "az": "gözəl",
+    "options": [
+      "eleqant",
+      "parlaq",
+      "gözəl",
+      "dinc, sülh şəraitində"
+    ]
+  },
+  {
+    "id": 129,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "fine",
+    "az": "qəşəng, gözəl",
+    "options": [
+      "qəşəng, gözəl",
+      "boş, vakant",
+      "müdrik, ağıllı",
+      "ağır"
+    ]
+  },
+  {
+    "id": 327,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "excellent",
+    "az": "əla",
     "options": [
       "acgöz",
-      "əlverişli",
-      "cavan, gənc",
-      "yüklənə bilən"
+      "əla",
+      "tam",
+      "nəzakətsiz"
+    ]
+  },
+  {
+    "id": 128,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "wonderful",
+    "az": "əla, gözəl",
+    "options": [
+      "əla, gözəl",
+      "əvvəlki",
+      "qorxudulmuş",
+      "diqqətli"
+    ]
+  },
+  {
+    "id": 131,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "terrible",
+    "az": "dəhşətli",
+    "options": [
+      "dəhşətli",
+      "işsiz",
+      "dadlı",
+      "geniş"
+    ]
+  },
+  {
+    "id": 181,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "new",
+    "az": "yeni",
+    "options": [
+      "daşına bilən",
+      "eleqant",
+      "yeni",
+      "maraqsız"
+    ]
+  },
+  {
+    "id": 6,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "beautiful",
+    "az": "qəşəng, gözəl",
+    "options": [
+      "sərin",
+      "qəşəng, gözəl",
+      "yaralı",
+      "tənha, yalnız"
+    ]
+  },
+  {
+    "id": 8,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "pretty",
+    "az": "qəşəng",
+    "options": [
+      "gərgin, əsəbi",
+      "qəşəng",
+      "çirklənmiş",
+      "zərif, yaxşı, yumşaq bişmiş"
+    ]
+  },
+  {
+    "id": 332,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "ugly",
+    "az": "eybəcər, kifir",
+    "options": [
+      "paslı",
+      "boş, azad, bekar, subay, pulsuz",
+      "əla",
+      "eybəcər, kifir"
+    ]
+  },
+  {
+    "id": 35,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "handsome",
+    "az": "yaraşıqlı (kişi)",
+    "options": [
+      "sərin",
+      "yaraşıqlı (kişi)",
+      "məşhur",
+      "unudulmaz"
+    ]
+  },
+  {
+    "id": 521,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "cute",
+    "az": "sevimli, şirin",
+    "options": [
+      "yaralı",
+      "ciddi",
+      "sevimli, şirin",
+      "tarixi"
+    ]
+  },
+  {
+    "id": 28,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "lovely",
+    "az": "sevimli",
+    "options": [
+      "sevimli",
+      "lovğa",
+      "nəhəng, div",
+      "bağlı"
+    ]
+  },
+  {
+    "id": 108,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "strong",
+    "az": "güclü",
+    "options": [
+      "güclü",
+      "yaraşıqlı",
+      "gəlirli, mənfəətli",
+      "cahil"
+    ]
+  },
+  {
+    "id": 171,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "hard",
+    "az": "çətin, ağır",
+    "options": [
+      "sayıla bilməyən",
+      "tənbəl",
+      "çətin, ağır",
+      "rahat, uyğun"
+    ]
+  },
+  {
+    "id": 195,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "easy",
+    "az": "asan",
+    "options": [
+      "geniş",
+      "təcrübəli",
+      "asan",
+      "unudulmaz"
+    ]
+  },
+  {
+    "id": 218,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "difficult",
+    "az": "çətin",
+    "options": [
+      "subay, tək",
+      "tənha, yalnız",
+      "möhtəşəm",
+      "çətin"
+    ]
+  },
+  {
+    "id": 164,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "fast",
+    "az": "sürətli, cəld",
+    "options": [
+      "paxıl",
+      "duzlu",
+      "qadağan olunmuş",
+      "sürətli, cəld"
+    ]
+  },
+  {
+    "id": 325,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "full",
+    "az": "dolu, tox",
+    "options": [
+      "qayğısız",
+      "tərk edilmiş",
+      "dolu, tox",
+      "buzlu"
+    ]
+  },
+  {
+    "id": 501,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "flat",
+    "az": "yastı",
+    "options": [
+      "təvazökar",
+      "zövqlü",
+      "yastı",
+      "söhbətcil"
+    ]
+  },
+  {
+    "id": 147,
+    "deck": "A1 Rənglər və təsvir 2",
+    "en": "straight",
+    "az": "düz, birbaşa",
+    "options": [
+      "cıırıq, cırılmış",
+      "düz, birbaşa",
+      "sabit, dəyişməz",
+      "boş, azad, bekar, subay, pulsuz"
+    ]
+  },
+  {
+    "id": 217,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "same",
+    "az": "eyni",
+    "options": [
+      "məsuliyyətsiz",
+      "pis",
+      "hiyləgər",
+      "eyni"
+    ]
+  },
+  {
+    "id": 68,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "different",
+    "az": "müxtəlif",
+    "options": [
+      "təmiz, səliqəli",
+      "çətin, ağır",
+      "müxtəlif",
+      "ağır"
+    ]
+  },
+  {
+    "id": 92,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "important",
+    "az": "önəmli, vacib",
+    "options": [
+      "ümumi",
+      "önəmli, vacib",
+      "həftəlik",
+      "yerli"
+    ]
+  },
+  {
+    "id": 470,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "special",
+    "az": "xüsusi",
+    "options": [
+      "sabit, dəyişməz",
+      "gözlənilməz",
+      "kor",
+      "xüsusi"
+    ]
+  },
+  {
+    "id": 158,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "strange",
+    "az": "qəribə",
+    "options": [
+      "qəfil, ani",
+      "qayalı",
+      "bişməmiş",
+      "qəribə"
+    ]
+  },
+  {
+    "id": 48,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "famous",
+    "az": "məşhur",
+    "options": [
+      "məşhur",
+      "həftəlik",
+      "sadiq",
+      "münasib"
+    ]
+  },
+  {
+    "id": 353,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "favourite",
+    "az": "sevimli",
+    "options": [
+      "utancaq",
+      "nadir",
+      "qarşılıqlı",
+      "sevimli"
+    ]
+  },
+  {
+    "id": 183,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "rich",
+    "az": "varlı, zəngin",
+    "options": [
+      "varlı, zəngin",
+      "daxili",
+      "güclü",
+      "qızardılmış"
+    ]
+  },
+  {
+    "id": 182,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "poor",
+    "az": "kasıb, yoxsul",
+    "options": [
+      "kasıb, yoxsul",
+      "dinc, sülh şəraitində",
+      "qarşılıqlı",
+      "məyus olmuş"
+    ]
+  },
+  {
+    "id": 208,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "free",
+    "az": "boş, azad, bekar, subay, pulsuz",
+    "options": [
+      "ürəksiz",
+      "boş, azad, bekar, subay, pulsuz",
+      "sadə",
+      "küt"
+    ]
+  },
+  {
+    "id": 414,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "broken",
+    "az": "sınıq, qırıq",
+    "options": [
+      "çirkli",
+      "əvvəlki",
+      "sınıq, qırıq",
+      "yeməli"
+    ]
+  },
+  {
+    "id": 178,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "personal",
+    "az": "şəxsi, özəl",
+    "options": [
+      "cəsur",
+      "şəxsi, özəl",
+      "inkişaf edən",
+      "acgöz"
+    ]
+  },
+  {
+    "id": 991,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "own",
+    "az": "öz, malik olmaq",
+    "options": [
+      "gözləmək, ümid etmək",
+      "öz, malik olmaq",
+      "bölmək; ayırmaq",
+      "qaynadılmış"
+    ]
+  },
+  {
+    "id": 146,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "quiet",
+    "az": "sakit",
+    "options": [
+      "çalışqan",
+      "sakit",
+      "sərt, bərk",
+      "qəmgin"
+    ]
+  },
+  {
+    "id": 421,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "ready",
+    "az": "hazırlanmış, hazır",
+    "options": [
+      "izdihamlı, basabas",
+      "uyğun aidiyyatı olan",
+      "qarlı",
+      "hazırlanmış, hazır"
+    ]
+  },
+  {
+    "id": 33,
+    "deck": "A1 Rənglər və təsvir 3",
+    "en": "fair",
+    "az": "sarışın, vicdanlı",
+    "options": [
+      "taxta, taxtadan",
+      "görünən",
+      "sarışın, vicdanlı",
+      "əsas, başlıca"
     ]
   },
   {
