@@ -16,10 +16,12 @@ describe("səviyyə dəstələri", () => {
     expect(merged[61].deck).toBe("★ Unit 1");
   });
 
-  it("A1 sözlərinin hamısının tanınan mövzusu var", () => {
+  it("A1 və A2 sözlərinin hamısının tanınan mövzusu var", () => {
     const a1 = words.filter((w) => w.deck.startsWith("A1 "));
     expect(a1).toHaveLength(312);
-    expect(a1.filter((w) => !THEMES.includes(themeOf(w.deck) ?? ""))).toEqual([]);
+    const a2 = words.filter((w) => w.deck.startsWith("A2 "));
+    expect(a2).toHaveLength(380);
+    expect([...a1, ...a2].filter((w) => !THEMES.includes(themeOf(w.deck) ?? ""))).toEqual([]);
   });
 
   it("dəstə adı bölünür, göstərilir və mövzu sırası ilə düzülür", () => {

@@ -3,12 +3,12 @@ import { expect, overflow, signIn, test, words } from "./fixtures";
 test("ana səhifədə dəstə cədvəli: seçim, rəqəmdən Təkrar sessiyası", async ({ page, api }) => {
   signIn(api);
   await page.goto("/");
-  await expect(page.getByRole("row", { name: /A2 səviyyəsi/ }).getByRole("cell").last()).toHaveText("0");
-  await page.getByRole("button", { name: /A2 səviyyəsi/ }).click();
+  await expect(page.getByRole("row", { name: /B1 səviyyəsi/ }).getByRole("cell").last()).toHaveText("0");
+  await page.getByRole("button", { name: /B1 səviyyəsi/ }).click();
   await page.getByRole("button", { name: "51-100", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("A2 səviyyəsi 51-100");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("B1 səviyyəsi 51-100");
   expect(await overflow(page)).toBeLessThanOrEqual(0);
-  await page.getByRole("link", { name: "A2 səviyyəsi 51-100: Yeni 20, təkrar et" }).click();
+  await page.getByRole("link", { name: "B1 səviyyəsi 51-100: Yeni 20, təkrar et" }).click();
   await expect(page.getByText("Qalıb: 20")).toBeVisible();
 });
 

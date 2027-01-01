@@ -1,4 +1,4 @@
-// Dəstə adları: «A1 Heyvanlar», «A1 Yemək və içki 2» (mövzu və hissə) və ya «A2 51-100» (hələ mövzusuz).
+// Dəstə adları: «A1 Heyvanlar», «A1 Yemək və içki 2» (mövzu və hissə) və ya «B1 51-100» (hələ mövzusuz).
 // Əsas sözlər words.json-da, sonradan əlavə edilənlər bazadadır; dəstə adı hər ikisində eyni qaydadadır
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -24,10 +24,13 @@ export const categoryLabel = (category: string) =>
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2", "Extra"];
 // Cədvəldə mövzuların sırası
 export const THEMES = [
-  "Salamlaşma və ifadələr", "Əvəzliklər və suallar", "Köməkçi sözlər və yer", "Rəqəmlər və miqdar", "Vaxt və təqvim",
-  "Ailə və insanlar", "Bədən və sağlamlıq", "Hisslər və xasiyyət", "Gündəlik fellər", "Yemək və içki", "Ev və əşyalar",
-  "Geyim və alış-veriş", "Məktəb və dil", "İş və peşələr", "Şəhər və səyahət", "Ölkə və millət", "Heyvanlar",
-  "Təbiət və hava", "Asudə vaxt və bayram", "Texnologiya və media", "Rənglər və təsvir",
+  "Salamlaşma və ifadələr", "Əvəzliklər və suallar", "Köməkçi sözlər və yer", "Bağlayıcı və köməkçi sözlər",
+  "Zərflər", "Rəqəmlər və miqdar", "Vaxt və təqvim", "Ailə və insanlar", "Bədən və sağlamlıq", "Hisslər və xasiyyət",
+  "Hisslər", "Xasiyyət", "Fikir və ünsiyyət", "Düşüncə və məqsəd", "Gündəlik fellər", "Birləşmələr və frazal fellər",
+  "Yemək və içki", "Ev və əşyalar", "Geyim və alış-veriş", "Məktəb və dil", "İş və peşələr", "Şəhər və səyahət",
+  "Ölkə və millət", "Ölkə və cəmiyyət", "Heyvanlar", "Təbiət və hava", "Asudə vaxt və bayram", "Asudə vaxt və idman",
+  "İncəsənət və media", "Texnologiya və media", "Texnologiya və internet", "Rənglər və təsvir", "Təsvir",
+  "Forma və material",
 ];
 const RANGE = /^(.*) (\d+-\d+)$/;
 const THEMED = new RegExp(`^(${LEVELS.join("|")}) (\\D+?)(?: (\\d+))?$`);

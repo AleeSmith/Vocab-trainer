@@ -22,12 +22,12 @@ test("Təkrar: düzgün cavabdan sonra qiymət düymələri çıxır və kart ya
 
 test("Təkrar cədvəli: qrup açılır və dəstədən sessiya başlayır", async ({ page }) => {
   await page.goto("/review");
-  await expect(page.getByRole("row", { name: /A2 səviyyəsi/ }).getByRole("cell")).toHaveText(["20", "0", "0"]);
-  await page.getByRole("button", { name: "A2 səviyyəsi: dəstələri göstər" }).click();
+  await expect(page.getByRole("row", { name: /B1 səviyyəsi/ }).getByRole("cell")).toHaveText(["20", "0", "0"]);
+  await page.getByRole("button", { name: "B1 səviyyəsi: dəstələri göstər" }).click();
   await page.getByRole("button", { name: "51-100", exact: true }).click();
   await expect(page.getByText("Qalıb: 20")).toBeVisible();
   const prompt = (await page.locator("p[lang=en]").innerText()).trim();
-  expect(words.some((w) => w.deck === "A2 51-100" && w.en === prompt)).toBe(true);
+  expect(words.some((w) => w.deck === "B1 51-100" && w.en === prompt)).toBe(true);
   await page.getByRole("button", { name: "← Cədvəl" }).click();
   expect(await overflow(page)).toBeLessThanOrEqual(0);
 });
